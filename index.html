@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz OPSL — Raccolta Completa</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-2: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #38bdf8;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #0284c7;
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.12);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.12);
+      --warn: #d97706;
+      --warn-bg: rgba(217, 119, 6, 0.12);
+      --shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .brand h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand h1 span.tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.18);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .brand p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button, select, input[type="text"] {
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card .label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .stat-card .value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .stat-card .sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.12rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--text);
+      outline: none;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+
+    .toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    .toggles label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .mode-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .sec-item {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sec-item:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .sec-item .sec-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .sec-item .sec-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    /* Quiz View */
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .badge.orig {
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .badge.notes {
+      color: #a78bfa;
+      border-color: rgba(167, 139, 250, 0.4);
+      background: rgba(167, 139, 250, 0.1);
+    }
+
+    .badge.num {
+      color: #fbbf24;
+      border-color: rgba(251, 191, 36, 0.4);
+      background: rgba(251, 191, 36, 0.1);
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin: 14px 0 18px;
+      line-height: 1.6;
+    }
+
+    .q-table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table.q-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    table.q-table th, table.q-table td {
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    table.q-table th {
+      background: var(--bg-card-2);
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--text);
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.14s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    .opt-btn .opt-key {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.15);
+    }
+
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .opt-btn.correct .opt-key {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .opt-btn.wrong .opt-key {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .explanation-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.09);
+      border-left: 4px solid var(--accent);
+      font-size: 0.92rem;
+    }
+
+    .explanation-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent);
+    }
+
+    .quiz-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .q-map {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .map-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .map-dot.current { outline: 2px solid var(--primary); color: var(--text); }
+    .map-dot.ok { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+    .map-dot.ko { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+    .map-dot.ans { background: rgba(59, 130, 246, 0.18); border-color: var(--primary); color: var(--accent); }
+
+    .hidden { display: none !important; }
+
+    /* Browser / Catalog */
+    .catalog-item {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+
+    .catalog-item:last-child { border-bottom: none; }
+
+    .kbd-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+      text-align: right;
+    }
+
+    @media (max-width: 600px) {
+      .brand h1 { font-size: 1.25rem; }
+      .q-text { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Quiz OPSL — Raccolta Completa <span class="tag">165 Quesiti</span></h1>
+        <p>Operations &amp; Supply Chain Management • 70 Originali d'Esame + 95 Appunti del Corso</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-sm" id="btnHome" onclick="showView('home')">🏠 Home</button>
+        <button class="btn btn-sm" id="btnCatalog" onclick="showView('catalog')">📚 Esplora Quesiti</button>
+        <button class="btn btn-sm" id="btnTheme" onclick="toggleTheme()">☀️ Tema</button>
+        <button class="btn btn-sm btn-danger" onclick="resetProgress()">🗑️ Azzera Dati</button>
+      </div>
+    </header>
+
+    <!-- HOME VIEW -->
+    <div id="viewHome">
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <div class="card">
+        <h2>Avvia Sessione di Studio o Simulazione</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="filterSource">Fonte Quesiti</label>
+            <select id="filterSource">
+              <option value="all">Tutti i quesiti (165)</option>
+              <option value="orig">Solo Originali d'Esame (Domande 1–70)</option>
+              <option value="notes">Solo Integrazione Appunti (Domande 71–165)</option>
+              <option value="num">Solo Esercizi Numerici &amp; Tabelle (18)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filterSection">Capitolo / Area Tematica</label>
+            <select id="filterSection">
+              <option value="all">Tutte le aree del programma</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filterStatus">Stato Avanzamento</label>
+            <select id="filterStatus">
+              <option value="all">Tutti</option>
+              <option value="unanswered">Non ancora svolti</option>
+              <option value="wrong">Sbagliati da ripassare</option>
+              <option value="flagged">Segnalibri salvati</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toggles">
+          <label><input type="checkbox" id="chkShuffleQ" checked /> Mescola ordine domande</label>
+          <label><input type="checkbox" id="chkShuffleOpt" /> Mescola ordine opzioni</label>
+          <label><input type="checkbox" id="chkInstant" checked /> Correzione immediata con spiegazione</label>
+        </div>
+
+        <div class="mode-buttons">
+          <button class="btn btn-primary" onclick="startQuiz('custom')">▶️ Avvia Allenamento Filtrato</button>
+          <button class="btn" onclick="startQuiz('exam')">🎓 Simulazione Esame (30 Quesiti • 45 min)</button>
+          <button class="btn" onclick="startQuiz('errors')">🔁 Ripassa Errori (<span id="errCountBtn">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Avanzamento per Capitolo e Area Tematica</h2>
+        <div class="sections-grid" id="sectionsGrid"></div>
+      </div>
+    </div>
+
+    <!-- QUIZ PLAYER VIEW -->
+    <div id="viewQuiz" class="hidden">
+      <div class="card">
+        <div class="quiz-topbar">
+          <div class="badges" id="quizBadges"></div>
+          <div class="badges">
+            <span class="badge" id="quizTimer">⏱️ 00:00</span>
+            <button class="btn btn-sm" id="btnFlag" onclick="toggleFlagCurrent()">🔖 Segnalibro</button>
+            <button class="btn btn-sm" onclick="finishQuiz()">🏁 Termina</button>
+          </div>
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-fill" id="quizProgressFill" style="width: 0%"></div>
+        </div>
+
+        <div class="q-text" id="questionText"></div>
+        <div id="questionTableWrap"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="explanation-box hidden" id="explanationBox">
+          <strong>Spiegazione &amp; Riferimento</strong>
+          <div id="explanationText"></div>
+        </div>
+
+        <div class="quiz-nav">
+          <button class="btn" id="btnPrev" onclick="prevQuestion()">⬅️ Precedente</button>
+          <span id="quizScoreLive" style="font-weight:700; font-size:0.9rem; color:var(--text-muted)"></span>
+          <button class="btn btn-primary" id="btnNext" onclick="nextQuestion()">Successiva ➡️</button>
+        </div>
+
+        <div class="kbd-hint">Scorciatoie: tasti <b>A–F</b> o <b>1–6</b> per rispondere • <b>← / →</b> o <b>Invio</b> per navigare</div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:0.98rem;">Mappa Sessione</h2>
+        <div class="q-map" id="questionMap"></div>
+      </div>
+    </div>
+
+    <!-- SUMMARY VIEW -->
+    <div id="viewSummary" class="hidden">
+      <div class="card">
+        <h2>Riepilogo Sessione Completata</h2>
+        <div class="stats-grid" id="summaryStats"></div>
+        <div class="mode-buttons" style="margin-top:16px;">
+          <button class="btn btn-primary" onclick="showView('home')">🏠 Torna alla Dashboard</button>
+          <button class="btn" id="btnRetryWrongSession" onclick="retrySessionErrors()">🔁 Ripassa gli errori di questa sessione</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Revisione Risposte della Sessione</h2>
+        <div id="summaryReviewList"></div>
+      </div>
+    </div>
+
+    <!-- CATALOG VIEW -->
+    <div id="viewCatalog" class="hidden">
+      <div class="card">
+        <h2>Archivio Completo (165 Quesiti)</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="catSearch">Cerca parola chiave o numero domanda</label>
+            <input type="text" id="catSearch" placeholder="Es. Kraljic, ATP, EOQ, Ferdows, Incoterms, FIAMM..." oninput="renderCatalog()" />
+          </div>
+          <div class="field">
+            <label for="catSection">Filtra per Sezione</label>
+            <select id="catSection" onchange="renderCatalog()">
+              <option value="all">Tutte le sezioni</option>
+            </select>
+          </div>
+        </div>
+        <div class="toggles">
+          <label><input type="checkbox" id="chkShowSolutions" checked onchange="renderCatalog()" /> Mostra risposta corretta e spiegazione</label>
+        </div>
+        <div id="catalogCount" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:10px;"></div>
+        <div id="catalogList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SECTIONS = {
+      "1": "1. Supply Chain Management, Strategie e Modelli di Riferimento",
+      "2": "2. Sistemi Produttivi, Layout e Scheduling",
+      "3": "3. Pianificazione della Produzione e Capacità (MPCS, MRP, CRP)",
+      "4": "4. Gestione delle Scorte e Logiche Look-Back",
+      "5": "5. Distribuzione Fisica, Reti Logistiche, VMI, Trasporti e Incoterms",
+      "A": "Area A: Fondamenti Operations, Slack, Stevens, Cooper-Lambert-Pagh, SCOR e Clarks",
+      "B": "Area B: Progettazione Processi, Matrice Prodotto-Processo, Layout, Lean e SMED",
+      "C": "Area C: Distinta Base (DiBa), MPS, ATP, MRP, CRP e Sequencing",
+      "D": "Area D: Progettazione Supply Network, Localizzazione, Risk Pooling e Ferdows",
+      "E": "Area E: Approvvigionamento, Supplier Management, TCO, Kraljic, Olsen-Ellram e FIAMM",
+      "F": "Area F: Gestione Materiali nel Network (VMI, CR, Consignment Stock, CPFR) e Warehousing",
+      "G": "Area G: Trasporti, Incoterms e Logistica Inversa",
+      "H": "Area H: Sostenibilità, Economia Circolare (10R, LCA) e Sistemi Informativi",
+      "I": "Area I: Esercizi Numerici Aggiuntivi dai Modelli degli Appunti"
+    };
+
+    const TBL_JOBS = `<div class="q-table-wrap"><table class="q-table"><thead><tr><th>Lavoro</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody><tr><td><b>Giorni di lavorazione (run time)</b></td><td>9</td><td>11</td><td>8</td><td>12</td><td>7</td><td>5</td></tr><tr><td><b>Numero giorno di ricevimento</b></td><td>39</td><td>42</td><td>47</td><td>48</td><td>37</td><td>55</td></tr><tr><td><b>Numero giorno di consegna</b></td><td>71</td><td>81</td><td>75</td><td>98</td><td>86</td><td>108</td></tr></tbody></table></div>`;
+
+    const TBL_DIBA = `<div class="q-table-wrap"><table class="q-table"><thead><tr><th>Livello</th><th>Codice</th><th>Coeff. di impiego</th></tr></thead><tbody><tr><td>0</td><td>Prodotto A (PFA)</td><td>1 pezzo</td></tr><tr><td>1</td><td>Semilavorato (SL)</td><td>5 pezzi</td></tr><tr><td>..2</td><td>Materia Prima 1 (MP1)</td><td>4 grammi</td></tr><tr><td>..2</td><td>Materia Prima 2 (MP2)</td><td>7 grammi</td></tr><tr><td>1</td><td>Materia Prima 2 (MP2)</td><td>0,01 chilogrammi</td></tr><tr><td>0</td><td>Prodotto B (PFB)</td><td>1 pezzo</td></tr><tr><td>1</td><td>Semilavorato (SL)</td><td>3 pezzi</td></tr><tr><td>..2</td><td>Materia Prima 1 (MP1)</td><td>4 grammi</td></tr><tr><td>..2</td><td>Materia Prima 2 (MP2)</td><td>0,01 chilogrammi</td></tr><tr><td>1</td><td>Materia Prima 1 (MP1)</td><td>14 grammi</td></tr></tbody></table></div>`;
+
+    const TBL_EOQ = `<div class="q-table-wrap"><table class="q-table"><thead><tr><th>Mese</th><th>Gen</th><th>Feb</th><th>Mar</th><th>Apr</th><th>Mag</th><th>Giu</th><th>Lug</th><th>Ago</th><th>Set</th><th>Ott</th><th>Nov</th><th>Dic</th><th>U.M.</th></tr></thead><tbody><tr><td><b>Consumi codice A</b></td><td>20</td><td>30</td><td>15</td><td>10</td><td>35</td><td>20</td><td>10</td><td>10</td><td>30</td><td>20</td><td>50</td><td>20</td><td>pezzi</td></tr></tbody></table></div>`;
+
+    const TBL_AIR = `<div class="q-table-wrap"><table class="q-table"><thead><tr><th>Parametro</th><th>Valore</th><th>Unità di misura</th></tr></thead><tbody><tr><td>Domanda media annua (Da)</td><td>100</td><td>pz</td></tr><tr><td>Deviazione standard giornaliera</td><td>2</td><td>pz</td></tr><tr><td>Coefficiente z per livello servizio 97%</td><td>1,88</td><td>—</td></tr><tr><td>Costo del prodotto trasportato (p)</td><td>10.000</td><td>€/pz</td></tr><tr><td>Tasso di interesse (i)</td><td>15%</td><td>—</td></tr><tr><td>LT produzione (LTp)</td><td>5</td><td>giorni</td></tr><tr><td>Tariffa nolo</td><td>100</td><td>€</td></tr><tr><td>LT trasporto (LTt)</td><td>5</td><td>giorni</td></tr><tr><td>Lotto minimo trasportato (Lminimo)</td><td>300</td><td>pezzi</td></tr></tbody></table></div>`;
+
+    const QUESTIONS = [
+      {id:1,sec:"1",num:false,q:"Il supply chain management comprende:",opts:["Il network immediato di un'impresa","Il network a valle di un'impresa centrale","Il network a monte di un'impresa centrale","Tutte le risposte a, b, c sono corrette","Nessuna delle precedenti"],ans:3,exp:"Il Supply Chain Management integra in modo sistemico i flussi fisici e informativi a monte (fornitori), interni (network immediato) e a valle (canali distributivi e clienti) dell'impresa focale."},
+      {id:2,sec:"1",num:false,q:"Quale tra le seguenti affermazioni è falsa?",opts:["La gestione dei materiali si riferisce al flusso dei materiali e informazioni nel network immediato dell'impresa focale","La logistica integrata si sovrappone e comprende la gestione dei materiali","Il supply chain management è spesso considerato sinonimo di logistica integrata","L'approvvigionamento e gestione dei fornitori comprende la gestione dei materiali"],ans:3,exp:"L'approvvigionamento riguarda la gestione dei fornitori a monte e non comprende la gestione dei materiali interna/distributiva; è il SCM a comprendere tutte e tre le aree."},
+      {id:3,sec:"1",num:false,q:"La logistica:",opts:["Si occupa della gestione dei flussi di materiali e delle informazioni che collegano l'impresa ai canali distributivi fino ai clienti finali (comprende la distribuzione fisica)","Si sovrappone alla gestione dei materiali poiché comprende la pianificazione della produzione","Si sovrappone alla gestione dei materiali poiché comprende la gestione degli scambi con fornitori diretti dell'impresa"],ans:0,exp:"Nella tassonomia di riferimento del corso, la logistica (distribuzione fisica) governa i flussi di materiali e informazioni verso i canali distributivi e i clienti finali."},
+      {id:4,sec:"1",num:false,q:"Quale tra le seguenti affermazioni è falsa?",opts:["Il supply network di un'azienda è l'insieme di tutte le possibili supply chain","Alcuni clienti di secondo livello possono essere anche riforniti direttamente dall'azienda centrale","Con il termine logistica integrata si intende la gestione del network a valle","La logistica integrata comprende la distribuzione fisica"],ans:2,exp:"La logistica integrata non si limita al solo network a valle (distribuzione fisica), ma integra anche la gestione dei materiali e i flussi interni/a monte."},
+      {id:5,sec:"1",num:false,q:"Il modello di Fisher (1997) identifica un «MATCH» per:",opts:["Solo per prodotti «functional» e supply chain «responsive»","Solo per prodotti «innovative» e supply chain «efficient»","Prodotti «functional» e supply chain «responsive» + Prodotti «innovative» e supply chain «efficient»","Prodotti «functional» e supply chain «efficient» + Prodotti «innovative» e supply chain «responsive»"],ans:3,exp:"Secondo Fisher (1997), i prodotti funzionali (domanda prevedibile, margini contenuti) richiedono una supply chain efficiente, mentre i prodotti innovativi (domanda incerta, alti margini) richiedono una supply chain reattiva (responsive)."},
+      {id:6,sec:"1",num:false,q:"Il modello di Fisher (1997) NON identifica un «MATCH» per:",opts:["Prodotti «functional» e supply chain «efficient» + Prodotti «innovative» e supply chain «responsive»","Prodotti «functional» e supply chain «responsive» + Prodotti «innovative» e supply chain «efficient»","Solo per prodotti «functional» e supply chain «responsive»","Solo per prodotti «innovative» e supply chain «efficient»"],ans:1,exp:"Entrambe le combinazioni incrociate (prodotti functional con SC responsive e prodotti innovative con SC efficient) generano un mismatch nella matrice di Fisher."},
+      {id:7,sec:"1",num:false,q:"Il modello di Cooper, Lambert e Pagh (1997) identifica i seguenti business processes: 1) Gestione delle relazioni con clienti, 2) Gestione servizio clienti, 3) Gestione della domanda, 4) Evasione degli ordini, 5) Gestione del flusso produttivo, 6) Approvvigionamento/acquisto, 7) Sviluppo prodotto e commercializzazione. Indicare di seguito il business process mancante nella lista precedente:",opts:["Logistica inversa","Flusso informativo","Struttura organizzativa","Nessuno"],ans:0,exp:"L'ottavo business process del framework di Cooper, Lambert e Pagh (1997) è la gestione dei resi / logistica inversa (Returns)."},
+      {id:8,sec:"1",num:false,q:"Il modello di Cooper, Lambert e Pagh (1997) identifica i seguenti management components: 1) pianificazione e controllo, 2) struttura organizzativa, 3) flusso dei materiali e prodotti, 4) flusso informativo, 6) struttura del prodotto. Indicare di seguito il componente mancante nella lista precedente:",opts:["Organizzazione del lavoro","Logistica inversa","Procurement","Sviluppo prodotto","Nessuna delle precedenti"],ans:0,exp:"Tra le management components del modello figurano pianificazione e controllo, struttura organizzativa, flusso dei materiali, flusso informativo, organizzazione del lavoro, struttura del prodotto, cultura/atteggiamenti, potere/leadership e rischi/ricompense."},
+      {id:9,sec:"1",num:false,q:"La classificazione di Fujimoto (1997) delle strategie di approvvigionamento prende in considerazione:",opts:["Il punto di vista del cliente e quello del fornitore","Il punto di vista del cliente","Il punto di vista del fornitore","Nessuno dei precedenti"],ans:0,exp:"Fujimoto incrocia la prospettiva del cliente (numero di fornitori per componente: single, dual, multi sourcing) con quella del fornitore (fornitori dedicati vs fornitori indipendenti/multi-cliente)."},
+      {id:10,sec:"1",num:false,q:"Secondo il modello di Ferdows:",opts:["Per una «contributor factory» la motivazione della localizzazione è la vicinanza ai mercati di sbocco","Per una «contributor factory» la motivazione della localizzazione è l'utilizzo della manodopera a basso costo","Per una «contributor factory» la motivazione della localizzazione è la presenza di know-how e skills"],ans:0,exp:"Nella matrice di Ferdows, Server e Contributor factory condividono come driver primario di localizzazione la vicinanza ai mercati di sbocco, ma la Contributor factory possiede competenze e autonomia strategica superiori."},
+      {id:11,sec:"1",num:false,q:"Le aziende make to stock realizzano:",opts:["Le fasi di progettazione, acquisto su previsione; le fasi di fabbricazione, montaggio su ordine del cliente","La fase di progettazione su previsione; le fasi di acquisto, fabbricazione, montaggio su ordine del cliente","Le fasi di progettazione, acquisto, fabbricazione, montaggio su previsione","Le fasi di progettazione, acquisto, fabbricazione, montaggio su ordine del cliente","Le fasi di progettazione, acquisto e fabbricazione su previsione; la fase di montaggio su ordine del cliente"],ans:2,exp:"Nel Make to Stock (MTS) il decoupling point è posizionato a valle della produzione: progettazione, acquisto, fabbricazione e montaggio avvengono tutti su previsione."},
+      {id:12,sec:"1",num:false,q:"Le aziende make to order realizzano:",opts:["Le fasi di progettazione, acquisto, fabbricazione, montaggio su previsione","Le fasi di progettazione, acquisto su previsione, le fasi di fabbricazione, montaggio su ordine del cliente","La fase di progettazione su previsione, le fasi di acquisto, fabbricazione e montaggio su ordine del cliente","Le fasi di progettazione, acquisto, fabbricazione, montaggio su ordine del cliente"],ans:2,exp:"Nel Make to Order (MTO) la progettazione è già definita a catalogo (su previsione), mentre acquisto dei materiali, fabbricazione e montaggio partono solo dopo l'ordine del cliente."},
+      {id:13,sec:"1",num:false,q:"Quale delle seguenti affermazioni è falsa?",opts:["La flessibilità alle richieste dei clienti aumenta passando da una modalità di risposta al mercato Make to stock a Engineer to order","Con il termine logistica integrata si intende la gestione del network a valle","La logistica integrata comprende la distribuzione fisica"],ans:1,exp:"La logistica integrata non riguarda esclusivamente il network a valle, ma coordina l'intero flusso dei materiali dall'ingresso fino alla distribuzione fisica."},
+      {id:14,sec:"1",num:false,q:"Rispetto al rapporto P-D ratio:",opts:["Se P-time è superiore a D-time allora le attività devono essere gestite con una logica push","Se P-time è superiore a D-time allora le attività devono essere gestite con una logica pull","Se D-time è superiore a P-time allora le attività devono essere gestite con una logica push"],ans:0,exp:"Quando il tempo di attraversamento produttivo/logistico (P-time) eccede il tempo di consegna accettato dal cliente (D-time), almeno le fasi a monte devono essere avviate su previsione con logica push."},
+      {id:15,sec:"2",num:false,q:"Le produzioni per processo:",opts:["Sono definite anche produzioni a ciclo tecnologico obbligato","Sono definite anche produzioni a ciclo di produzione variabile","I cicli tecnologici sono diversi per ogni componente","Nessuna delle precedenti"],ans:0,exp:"Nelle produzioni per processo (es. chimica, siderurgia, cartiere) la sequenza delle trasformazioni fisico-chimiche è fissa: sono dette a ciclo tecnologico obbligato."},
+      {id:16,sec:"2",num:false,q:"Le produzioni per parti:",opts:["Sono definite anche produzioni a ciclo tecnologico obbligato","I cicli tecnologici non presentano varianti","I cicli tecnologici sono diversi per ogni componente","Nessuna delle precedenti"],ans:2,exp:"Nelle produzioni per parti (manifatturiero discreto) ogni componente segue un proprio ciclo tecnologico di lavorazione e assemblaggio con possibili varianti."},
+      {id:17,sec:"2",num:false,q:"Rispetto ai sistemi produttivi di mass production, quale delle seguenti affermazioni è corretta?",opts:["I sistemi di mass production sono caratterizzati da processi a flusso","I sistemi di mass production prevedevano la possibilità di scelta delle opzioni nei prodotti da parte dei clienti","I sistemi di mass production sono caratterizzati da processi per lotti e code"],ans:0,exp:"La mass production classica (fordismo) si basa su prodotti standardizzati ad altissimi volumi realizzati tramite processi a flusso continuo/linea."},
+      {id:18,sec:"2",num:false,q:"Un layout per prodotto è caratterizzato da:",opts:["Alta varietà e bassi volumi","Alta varietà e flusso del processo continuo","Alti volumi e bassa varietà","Alti volumi e flusso del processo intermittente"],ans:2,exp:"Nel layout per prodotto (in linea) le macchine sono disposte secondo la sequenza delle operazioni del prodotto: è ideale per alti volumi e bassa varietà."},
+      {id:19,sec:"2",num:false,q:"All'interno di un processo organizzativo per reparti troveremo:",opts:["Alta varietà e bassi volumi","Alti volumi e bassa varietà","Alta varietà e flusso del processo continuo","Alti volumi e flusso del processo intermittente"],ans:0,exp:"Il processo per reparti (job shop) raggruppa macchine omogenee per funzione ed è adatto a elevata varietà di prodotti e bassi volumi."},
+      {id:20,sec:"2",num:false,q:"Le celle sono:",opts:["Un sistema produttivo a flusso","Un sistema produttivo a lotti per i prodotti dimensionali","Un sistema produttivo per la produzione singola","Un sistema produttivo a lotti per prodotti integrali"],ans:3,exp:"Le celle di produzione sono sistemi a lotti dedicati a famiglie di prodotti discreti/integrali raggruppati per affinità tecnologica (Group Technology)."},
+      {id:21,sec:"2",num:false,q:"I vantaggi di un layout a celle sono:",opts:["Vicinanza delle stazioni di lavoro che permettono di accelerare i tempi di lavorazione","Miglioramento della flessibilità del personale","Ottenimento di una varietà di prodotto molto alta e paragonabile alla varietà ottenuta da un layout a postazione fissa","Le affermazioni a e c sono entrambe vere","Le affermazioni b e c sono entrambe vere","Le affermazioni a e b sono entrambe vere"],ans:5,exp:"Il layout a celle (spesso a U) riduce distanze e tempi di attraversamento (a) e favorisce la polivalenza degli operatori tramite job rotation (b), mentre la varietà resta media (legata alla famiglia)."},
+      {id:22,sec:"2",num:false,q:"Quale delle seguenti affermazioni è falsa?",opts:["La group technology consente le sottofabbriche focalizzate","La group technology identifica le somiglianze tra i componenti che compongono i prodotti","La group technology favorisce bassi tempi di set up","Tutte le precedenti"],ans:3,exp:"Le affermazioni a, b e c descrivono tutte proprietà vere della Group Technology; nella formulazione originale del test 'Tutte le precedenti' funge da risposta di chiusura (nessuna delle tre è falsa)."},
+      {id:23,sec:"2",num:false,q:"La job rotation è una caratteristica essenziale di:",opts:["Job shop","Celle di produzione","Linee dedicate","Linee mixate"],ans:1,exp:"Nelle celle di produzione gli operatori sono polivalenti e ruotano sulle diverse stazioni della cella (job rotation) bilanciando il carico al variare della domanda."},
+      {id:24,sec:"2",num:false,q:"L'indice di flusso di un sistema produttivo è molto basso nel:",opts:["Job shop","Celle","Linee","È uguale in tutti i precedenti casi"],ans:0,exp:"Nel job shop i percorsi dei lotti tra i reparti sono intrecciati e non lineari, determinando un indice di flusso molto basso rispetto alle celle e alle linee."},
+      {id:25,sec:"2",num:false,q:"Quale delle seguenti affermazioni è falsa?",opts:["Nelle linee mixate, il set up si fa ad ogni cambio prodotto","Nelle linee dedicate non c'è set up di prodotto","Le linee ad ondate successive non utilizzano necessariamente il set up mascherato"],ans:0,exp:"Nelle linee mixate (mixed-model) i tempi di attrezzaggio tra varianti sono azzerati o mascherati proprio per produrre lotti unitari in sequenza mista senza fermare la linea."},
+      {id:26,sec:"2",num:false,q:"Quale delle seguenti affermazioni è falsa?",opts:["La flessibilità alle richieste dei clienti aumenta passando da una modalità di risposta al mercato Make to stock a engineer to order","Il tempo di consegna al cliente diminuisce passando da una modalità di risposta al mercato Make to stock a engineer to order","Le modalità di risposta al mercato sono legate al posizionamento del decoupling point","Le modalità di risposta al mercato sono legate al rapporto P:D ratio"],ans:1,exp:"Passando da MTS a ETO il decoupling point arretra verso monte, quindi il tempo di consegna al cliente (D-time) aumenta anziché diminuire."},
+      {id:27,sec:"2",num:false,q:"Il takt time si esprime come:",opts:["Tempo lavorativo disponibile settimanalmente / domanda media prevista giornalmente","Tempo di set up giornaliero / domanda media prevista giornalmente","Tempo lavorativo disponibile giornalmente / domanda media prevista giornalmente","Tempo di set up settimanale / domanda media prevista giornalmente","Nessuna delle precedenti"],ans:2,exp:"Il Takt Time è il ritmo della domanda di mercato: Tempo lavorativo disponibile giornalmente / Domanda media prevista giornalmente."},
+      {id:28,sec:"2",num:true,q:"Indicare la sequenza corretta delle attività rispetto al criterio del longest operation next per i lavori indicati in tabella:",table:TBL_JOBS,opts:["A, C, B, E, D, F","F, E, C, A, B, D","D, B, A, C, E, F","E, A, B, C, D, F","Nessuna delle precedenti"],ans:2,exp:"Ordinando per run time decrescente (Longest Operation Next): D (12 gg) → B (11 gg) → A (9 gg) → C (8 gg) → E (7 gg) → F (5 gg)."},
+      {id:29,sec:"2",num:true,q:"Rispetto ai dati seguenti, calcolare il tempo totale di attraversamento con tecnica earliest due date:",table:TBL_JOBS,opts:["188","158","184","206","Nessuna delle precedenti"],ans:0,exp:"Sequenza EDD (data consegna crescente): A (71, p=9), C (75, p=8), B (81, p=11), E (86, p=7), D (98, p=12), F (108, p=5). Tempi di completamento cumulati: 9 + 17 + 28 + 35 + 47 + 52 = 188 giorni."},
+      {id:30,sec:"2",num:false,q:"Critical ratio:",opts:["Se il critical ratio = 1 allora la sequenza delle attività è in anticipo rispetto a quanto programmato","Se il critical ratio è minore di 1 allora la sequenza delle attività è in anticipo rispetto a quanto programmato","Se il critical ratio > 1 allora la sequenza delle attività è in anticipo rispetto a quanto programmato"],ans:2,exp:"CR = Tempo disponibile alla consegna / Tempo residuo di lavorazione. Se CR > 1 il tempo disponibile supera quello necessario, quindi l'ordine è in anticipo."},
+      {id:31,sec:"3",num:false,q:"Nell'ambito dello schema MPCS, quale delle seguenti affermazioni è falsa?",opts:["Il demand management dà l'input al production plan e al MPS","L'MRP dà l'input al rough-cut capacity planning","Lo shop floor system riguarda la gestione di breve termine degli ordini di produzione","L'input/output analysis si applica a consuntivo"],ans:1,exp:"L'input al Rough-Cut Capacity Planning (RCCP) proviene dall'MPS, mentre l'MRP alimenta il Capacity Requirements Planning (CRP)."},
+      {id:32,sec:"3",num:false,q:"Nell'ambito dello schema MPCS, quale delle seguenti affermazioni è falsa?",opts:["Il demand management dà l'input solo al MPS","L'MRP dà l'input al CRP","Lo shop floor system si trova nella fase di back end","Il vendor system riguarda gli ordini di acquisto"],ans:0,exp:"Il Demand Management fornisce input sia al Production Plan (livello aggregato) sia al Master Production Schedule (MPS)."},
+      {id:33,sec:"3",num:false,q:"Rispetto alla tecnica CRP:",opts:["La regola per gli ordini aperti considera un periodo LT = K che inizia in i − k e termina in i − 1","La regola per gli ordini aperti considera un periodo LT = K che inizia in i + k e termina in i − 1","La regola per gli ordini aperti considera un periodo LT = K che inizia in i − k e termina in i + 1","La regola per gli ordini aperti considera un periodo LT = K che inizia in i e termina in i + k − 1","Nessuna delle precedenti"],ans:3,exp:"Nel CRP gli ordini aperti (già rilasciati) impegnano capacità a partire dal periodo corrente i fino al periodo i + k − 1 (per k periodi di lead time residuo)."},
+      {id:34,sec:"3",num:false,q:"Relativamente alle tecniche Rough Cut Capacity Planning quale affermazione è vera:",opts:["La tecnica dei profili di risorse è la più semplice, in quanto richiede meno dati di input","La tecnica dei profili di risorse utilizza i dati MRP come input","Nella tecnica dei fattori aggregati e delle distinte di capacità, i fabbisogni di capacità avvengono in periodi diversi da quello in cui è emesso l'ordine MPS"],ans:2,exp:"La tecnica più semplice è CPOF (fattori aggregati) e tutte le tecniche RCCP usano i dati MPS (non MRP); nel confronto tra le tecniche RCCP, solo i profili di risorse sfasano i fabbisogni nel tempo rispetto al periodo MPS."},
+      {id:35,sec:"3",num:true,q:"Rispetto ai seguenti dati (riportati in tabella), quale delle seguenti opzioni identifica la corretta implosione ai prodotti finiti (del codice MP1)?",table:TBL_DIBA,opts:["PFA 20 gr, PFB 12 gr","PFA 20 gr, PFB 26 gr","PFA 4 gr, PFB 18 gr","PFA 4 gr, PFB 14 gr","Nessuna delle precedenti"],ans:1,exp:"Per PFA: 5 pz SL × 4 g MP1 = 20 g. Per PFB: (3 pz SL × 4 g MP1) + 14 g MP1 diretti = 12 + 14 = 26 g."},
+      {id:36,sec:"4",num:false,q:"Nel modello di Harris per il calcolo del lotto economico, relativamente al grafico costi-quantità:",opts:["I costi del tenere (o delle scorte) è una curva che non passa per l'origine","Nei costi del tenere, le scorte medie a magazzino sono calcolate come Q/3","I costi dell'ordinare sono un'iperbole","I costi dell'ordinare non dipendono da Q"],ans:2,exp:"Nel modello EOQ il costo annuo di emissione ordini C_ord = (Da / Q) · cp è un'iperbole equilatera decrescente con Q, mentre il costo di mantenimento (Q/2)·p·i è una retta uscente dall'origine."},
+      {id:37,sec:"4",num:true,q:"Considerando i seguenti parametri, calcolare il lotto economico (EOQ): Prezzo del bene: 110 €/pz; Costo preparazione dell'ordine: 20 €; Tasso rendimento: 5%.",table:TBL_EOQ,opts:["EOQ = 31 pezzi","EOQ = 44 pezzi","EOQ = 110 pezzi","EOQ = 244 pezzi","Nessuna delle precedenti"],ans:1,exp:"Da = 20+30+15+10+35+20+10+10+30+20+50+20 = 270 pz/anno. EOQ = √(2 · 270 · 20 / (110 · 0,05)) = √(10.800 / 5,5) = √1963,64 ≈ 44,31 → 44 pezzi."},
+      {id:38,sec:"4",num:false,q:"Nell'ambito delle logiche di produzione look back, quale delle seguenti affermazioni è falsa?",opts:["Il single-bin system è un esempio di applicazione di un P system","Il two-bin system è un esempio di applicazione di un Q system","Nel two-bin system, ci sono due contenitori. La somma del livello dei due contenitori rappresenta il ROP","Nel single-bin system, si riordina per ripristinare il livello massimo (T) indicato sul contenitore"],ans:2,exp:"Nel two-bin system il punto di riordino (ROP) corrisponde alla capacità del solo secondo contenitore (di riserva), non alla somma dei due contenitori."},
+      {id:39,sec:"4",num:false,q:"Nell'ambito delle logiche di produzione look back, quale delle seguenti affermazioni è falsa?",opts:["È sempre possibile acquistare il lotto economico","Se i costi dell'ordinare sono uguali a zero, si ordina il consumo medio moltiplicato per il lead time","Se ci sono sconti quantità, si calcola prima di tutto il lotto economico con il prezzo più basso","Tutte le precedenti sono false"],ans:0,exp:"Non è sempre possibile acquistare l'EOQ teorico a causa di vincoli di lotto minimo, capacità di stoccaggio, deperibilità o scaglioni di sconto."},
+      {id:40,sec:"4",num:false,q:"Quale delle seguenti affermazioni è vera?",opts:["Le scorte di sicurezza cautelano da eventuali ritardi di fornitura o in produzione","Le scorte di sicurezza si utilizzano come alternativa al lead time di sicurezza","Le scorte di sicurezza crescono al crescere del lead time ma più lentamente","Tutte le precedenti"],ans:3,exp:"Tutte e tre le affermazioni sono corrette: le SS proteggono da variabilità di domanda e ritardi, sono alternative al safety lead time e crescono proporzionalmente a √LT."},
+      {id:41,sec:"4",num:false,q:"Quale delle seguenti affermazioni è vera?",opts:["Il lead time di sicurezza cautela dalla incertezza della domanda","Il lead time di sicurezza fa aumentare le scorte","Il lead time di sicurezza si applica solo alle materie prime","Tutte le precedenti"],ans:1,exp:"Il lead time di sicurezza cautela dall'incertezza nei tempi di consegna/produzione e, anticipando l'arrivo della merce, fa aumentare il livello medio delle scorte."},
+      {id:42,sec:"4",num:true,q:"Calcolare la scorta di sicurezza e il ROP considerando i seguenti parametri: Lotto economico = 15 pz; Lead time di fornitura = 5 giorni; Z = 1,29; Sigma giornaliera = 1,889822; Consumo durante il lead time = 2 pz/giorno; Costo emissione dell'ordine = 0.",opts:["SS = 5,45 e ROP = 15,45","SS = 5,45 e ROP = 10","SS = 3,39 e ROP = 10","SS = 3,39 e ROP = 13,39","Nessuna delle precedenti"],ans:0,exp:"SS = Z · σ · √LT = 1,29 · 1,889822 · √5 = 5,45 pz. ROP = d · LT + SS = (2 · 5) + 5,45 = 15,45 pz."},
+      {id:43,sec:"4",num:true,q:"Un distributore di lavatrici intende gestire le scorte con il metodo del punto di riordino. Il costo di emissione degli ordini è nullo, il lead time di fornitura del produttore è 1 settimana, il livello di servizio che il distributore vuole garantire è 95% (safety factor = 1,65). Le vendite medie settimanali sono 118 pezzi con una deviazione standard di 10,33. Quale affermazione è falsa?",opts:["s = 135","Le scorte di sicurezza sono pari a 17","La quantità da ordinare è pari a 118 pezzi","S è diverso da s"],ans:3,exp:"SS = 1,65 · 10,33 · √1 ≈ 17 pz; s = 118 + 17 = 135 pz. Poiché il costo di emissione ordini è nullo, il livello obiettivo S coincide con il punto di riordino s (S = s), quindi 'S è diverso da s' è falsa."},
+      {id:44,sec:"5",num:false,q:"Quale delle seguenti affermazioni è vera?",opts:["Nella strategia di consegna diretta con stoccaggio decentralizzato i resi e le sostituzioni sono gestiti direttamente dal produttore a monte","La strategia di consegna indiretta tramite warehousing è adatta per prodotti ad altissima rotazione","Nella strategia di consegna diretta con stoccaggio centralizzato si sfrutta l'effetto risk pooling","Tutte le precedenti"],ans:2,exp:"Accentrarne le scorte in un unico punto a monte (drop shipping / stoccaggio centralizzato) permette di aggregare la variabilità della domanda sfruttando il risk pooling."},
+      {id:45,sec:"5",num:false,q:"Quale delle seguenti affermazioni è falsa?",opts:["I costi di trasporto sono sempre più bassi per i sistemi distributivi centralizzati","Un sistema distributivo centralizzato è tipicamente più conveniente rispetto a uno decentralizzato per il basso livello di scorte di sicurezza, e per i bassi costi di trasporto in ingresso al deposito","La centralizzazione dei depositi è una buona scelta se l'incertezza della domanda è molto elevata","La centralizzazione dei depositi è una buona scelta se gli ordini dei clienti sono sufficientemente grandi da permettere economie di scala nei trasporti in uscita dal deposito"],ans:0,exp:"Nei sistemi centralizzati i costi di trasporto primario (in ingresso) sono bassi, ma i costi di trasporto secondario (in uscita verso i clienti) sono generalmente più elevati."},
+      {id:46,sec:"5",num:false,q:"Quale tra le seguenti affermazioni è falsa?",opts:["L'andamento relativo della domanda nei vari mercati serviti è in grado di influenzare i benefici dell'effetto risk pooling","Nelle decisioni di assegnazione e capacità delle facilities la simulazione permette di valutare a grande livello di dettaglio il comportamento e le prestazioni di ben definite configurazioni possibili del supply network","Il metodo dei trasporti è un approccio quantitativo che permette di risolvere i problemi di assegnazione dei clienti o mercati alle fonti di approvvigionamento, siano esse stabilimenti produttivi o depositi, tenendo conto delle necessità dei clienti e della capacità massima delle facilities","Il pipeline mapping mappa i supply network"],ans:3,exp:"Il pipeline mapping mappa il profilo tempo-valore (accumulo di scorte e lead time lungo le fasi logistiche), non la configurazione geografica del supply network."},
+      {id:47,sec:"5",num:false,q:"Quale tra le seguenti affermazioni è falsa?",opts:["Il centro di massa di un supply network è solitamente posizionato in prossimità della location ottimale","Il centro di massa di un supply network permette di individuare un luogo nella carta geografica che è un ottimo punto di partenza per l'analisi delle distanze pesate","Il metodo dei punteggi pesati permette di confrontare alcune location alternative su numerosi criteri di selezione e non solo sulla base di considerazioni di costo","Tutte le precedenti sono false"],ans:0,exp:"Il centro di massa (baricentro) fornisce un punto teorico ideale che può cadere in zone non edificabili o prive di infrastrutture: è solo un punto di partenza e non coincide necessariamente con la location ottimale."},
+      {id:48,sec:"5",num:false,q:"Secondo il modello di Ferdows, negli stabilimenti con il ruolo di fonte (Source):",opts:["Il costo della manodopera è relativamente basso ma le infrastrutture sono sufficientemente sviluppate e affidabili","Il management locale non ha responsabilità per quanto concerne gli approvvigionamenti e la selezione dei fornitori","Le attività di miglioramento dei prodotti e dei processi produttivi condotte in loco sono trascurabili se non del tutto assenti","Nessuna delle precedenti"],ans:0,exp:"Lo stabilimento Source è localizzato per accedere a fattori produttivi a basso costo (manodopera), ma a differenza dell'Offshore possiede infrastrutture affidabili e autonomia tecnica su fornitori e processi."},
+      {id:49,sec:"5",num:false,q:"Quale tra le seguenti affermazioni è vera?",opts:["Grazie al transhipment è possibile avere i vantaggi del risk pooling senza la necessità di warehousing","Il Ce.Di è rifornito da un unico fornitore","Il cross docking è sinonimo di transhipment quando ci si riferisce agli scambi tra punti vendita","Con la strategia distributiva di consegna indiretta tramite deposito tipicamente l'aggregazione delle scorte è inferiore rispetto a quella che si ha con la consegna diretta con stoccaggio decentralizzato dove le scorte sono distribuite presso i punti vendita"],ans:0,exp:"Il transhipment consente scambi orizzontali tra depositi periferici o negozi dello stesso livello, ottenendo i benefici del risk pooling senza accentrare le scorte in un magazzino centrale."},
+      {id:50,sec:"5",num:false,q:"Un Supplier hub:",opts:["Raggruppa carichi di lavoro provenienti da diversi fornitori di prodotti diversi verso un cliente","Raggruppa carichi di lavoro provenienti da diversi fornitori di prodotti diversi verso più clienti","Raggruppa carichi di lavoro provenienti da diversi fornitori di prodotti uguali verso un cliente","Raggruppa carichi di lavoro provenienti da diversi fornitori di prodotti uguali verso più clienti"],ans:0,exp:"Il Supplier Hub (tipico dell'automotive) consolida componenti diversi provenienti da più fornitori per alimentarli sincronizzati verso un unico stabilimento cliente."},
+      {id:51,sec:"5",num:false,q:"Relativamente alle modalità di trasporto quale affermazione è vera?",opts:["Il trasporto navale è molto costoso","Il trasporto su gomma full truckload prevede una tariffa sul pieno carico indipendentemente dal riempimento del camion","Il trasporto aereo è utilizzabile per prodotti a basso valore specifico per unità di peso","Il trasporto ferroviario ha bassa incertezza sui tempi di consegna"],ans:1,exp:"Nel trasporto Full Truckload (FTL) si acquista l'intera capacità del mezzo a tariffa fissa per tratta, indipendentemente dal grado di riempimento effettivo."},
+      {id:52,sec:"5",num:false,q:"Un Ce.Di:",opts:["Raggruppa carichi di lavoro provenienti da diversi fornitori di prodotti diversi verso più clienti","Raggruppa carichi di lavoro provenienti da diversi fornitori di prodotti diversi verso un cliente","Raggruppa carichi di lavoro provenienti da diversi fornitori di prodotti uguali verso un cliente","Raggruppa carichi di lavoro provenienti da diversi fornitori di prodotti uguali verso più clienti","Nessuna delle precedenti"],ans:0,exp:"Un Centro Distributivo (Ce.Di) riceve prodotti eterogenei da numerosi fornitori e li consolida per rifornire più punti vendita o clienti."},
+      {id:53,sec:"5",num:false,q:"Quale tra le seguenti affermazioni è falsa?",opts:["Con il DRP un sistema centrale, sulla base dei fabbisogni dei punti vendita, del livello delle scorte, delle politiche di riordino e dei lead time, propone una serie di piani di spedizione dei prodotti integrati e tra loro coerenti, che indicano quanti prodotti ciascun membro del network distributivo deve spedire e quando, al fine di soddisfare la domanda finale","In un deposito i costi di movimentazione (handling) sono proporzionali al flusso annuo di merci che attraversa il deposito","Il modulo Service & Stock Planning del software DPM costruisce per ogni deposito una curva «Stock to Service» (STS), che indica come varia il livello di servizio al variare delle quantità vendute","Il dato di input fondamentale di un sistema DRP è la stima della domanda dei clienti finali ai punti vendita, detta sell-out"],ans:2,exp:"La curva Stock to Service (STS) mette in relazione il livello di servizio garantito con il livello di scorte detenute a magazzino (non con le quantità vendute)."},
+      {id:54,sec:"5",num:false,q:"Quale tra le seguenti affermazioni è falsa?",opts:["Nel DRP ci può essere \"nervosismo\" nei piani a fronte di scostamenti della domanda delle previsioni","Il DRP può essere integrato all'MRP II","Il DRP si applica solitamente a network distributivi di elevate dimensioni","Nel DRP la tecnica che consente di stabilizzare i piani delle spedizioni dei fornitori anche a fronte di errori nelle previsioni della domanda si chiama \"order add back\""],ans:3,exp:"Nel DRP la stabilizzazione dei piani di spedizione a fronte di scostamenti previsionali si ottiene tramite i Firm Planned Orders (FPO) e i time fence, non 'order add back'."},
+      {id:55,sec:"5",num:false,q:"Quale delle seguenti affermazioni è vera?",opts:["Nel VMI il cliente manda al fornitore i dati sulle previsioni di vendita","Nel VMI un potenziale comportamento opportunistico da parte del cliente consiste nel fornire previsioni di vendita «gonfiate»","Il VMI min-max dà come vantaggio aggiuntivo una maggiore flessibilità nel gestire i trasporti","Tutte le precedenti"],ans:3,exp:"Tutte le affermazioni sono corrette: nel VMI il cliente trasmette le previsioni (con possibile rischio di sovrastima opportunistica), mentre la banda min-max permette al fornitore di ottimizzare i carichi di trasporto."},
+      {id:56,sec:"5",num:false,q:"In un sistema VMI un punto vendita condivide:",opts:["I dati di sell-in e i livelli di scorte attuali","I dati di sell-out e le previsioni di vendita future","I dati di sell-out e i livelli di scorte attuali","I dati di sell-in e le previsioni di vendita future"],ans:1,exp:"Nel Vendor Managed Inventory (VMI) il cliente condivide con il fornitore i dati di vendita al consumo (sell-out) e le proprie previsioni di vendita future (mentre nel CR invia solo i dati POS di sell-out)."},
+      {id:57,sec:"5",num:true,q:"Un'azienda ha un ROS = 25%. Quale tra le seguenti affermazioni è vera?",opts:["L'impatto sul margine operativo di ogni euro di aumento delle vendite è pari a quello di circa 4 euro risparmiati negli acquisti","Se il ROS fosse pari al 20% l'effetto leva degli acquisti sarebbe minore","L'impatto sul margine operativo di ogni euro di diminuzione del costo degli acquisti è pari a quello di 4 euro di incremento del fatturato","Nessuna delle precedenti"],ans:2,exp:"Con ROS = 25% (0,25), ogni 1 € di fatturato aggiuntivo genera 0,25 € di margine operativo, mentre 1 € di risparmio sugli acquisti genera 1 € di margine operativo: rapporto 1 / 0,25 = 4 € di fatturato."},
+      {id:58,sec:"5",num:false,q:"Quale tra le seguenti affermazioni è falsa?",opts:["Il total cost of ownership confronta i vari fornitori e decide il più conveniente sulla base del costo primario","Il vendor grid si usa in fase di selezione dei fornitori","La definizione del capitolato di acquisto è la prima fase del processo di approvvigionamento e selezione dei fornitori","L'expediting è un'attività operativa nel processo di approvvigionamento e gestione dei fornitori"],ans:0,exp:"Il Total Cost of Ownership (TCO) non si basa sul solo costo primario (prezzo d'acquisto), ma include tutti i costi accessori, logistici, di qualità, gestione e dismissione."},
+      {id:59,sec:"5",num:false,q:"Quale delle seguenti affermazioni è falsa?",opts:["Con gli e-catalogue per clienti il cliente può facilmente confrontare le offerte di diversi fornitori","I marketplace orizzontali forniscono beni e servizi ad aziende di differenti settori","Nei keiretsu il fornitore è considerato un partner junior","Nei keiretsu i kyoryoku kai esistono anche tra i fornitori di primo livello dell'azienda leader e quelli di secondo livello"],ans:2,exp:"Nei keiretsu giapponesi i fornitori sono integrati come partner strategici di lungo periodo con relazioni cooperative (a differenza del modello occidentale tradizionale in cui erano trattati come subordinati/junior)."},
+      {id:60,sec:"5",num:false,q:"Quale delle seguenti affermazioni è falsa?",opts:["Il Vendor Managed Inventory, se non viene gestito adeguatamente, può far sorgere comportamenti opportunistici","L'effetto Forrester è fondamentalmente causato dal desiderio di ottimizzazione locale dei singoli attori della supply chain","Il Continuous Replenishment permette all'azienda cliente e fornitore di coprogettare le promozioni e di allineare le attività di pianificazione e previsione della domanda","Il Collaborative Planning Forecasting and Replenishment (CPFR) è una pratica particolarmente sviluppata nel settore della GDO"],ans:2,exp:"La coprogettazione delle promozioni e la pianificazione congiunta della domanda caratterizzano il CPFR, non il Continuous Replenishment."},
+      {id:61,sec:"5",num:false,q:"La logistica inversa si occupa della gestione di:",opts:["Tutte le successive","Resi provenienti dalla produzione","Resi provenienti dalla distribuzione","Resi provenienti dal cliente","Nessuna delle precedenti"],ans:0,exp:"La reverse logistics gestisce i flussi di ritorno provenienti da tutte le fasi: scarti/resi di produzione, invenduti/resi dalla distribuzione e resi/fine vita dal cliente finale."},
+      {id:62,sec:"5",num:false,q:"INCOTERMS: si consideri il caso di EX-WORKS.",opts:["È una forma di contratto che permette al cliente di scegliere il vettore di trasporto mentre il fornitore si fa carico della preparazione della documentazione della merce","È una forma di contratto nella quale il fornitore è responsabile fino al carico della merce sulla nave","È una forma di contratto che attribuisce al cliente la massima responsabilità","Nessuna delle precedenti"],ans:2,exp:"Con la resa EXW (Franco Fabbrica) il venditore mette la merce a disposizione nei propri locali e il cliente si assume tutti i costi e rischi di carico, trasporto, dogana e assicurazione."},
+      {id:63,sec:"5",num:false,q:"Il drop shipping è:",opts:["La consegna diretta con stoccaggio centralizzato","Il cross-docking","Lo scambio di merci tra due attori allo stesso livello del supply network","La consegna indiretta tramite deposito"],ans:0,exp:"Nel drop shipping il dettagliante raccoglie l'ordine ma le scorte restano centralizzate presso il produttore/grossista, che spedisce direttamente al cliente finale."},
+      {id:64,sec:"5",num:true,q:"Calcolare i costi totali (sommando costi della scorta di ciclo, costi della scorta di sicurezza, costi della scorta in transito e costo del trasporto) per un vettore aereo con i seguenti parametri:",table:TBL_AIR,opts:["26.500 €","29.500 € (variante d'esame: 34.000 €)","32.500 €","31.000 € (variante d'esame: 25.000 €)","Nessuna delle precedenti"],ans:1,exp:"Costo mantenimento unitario p·i = 10.000 · 0,15 = 1.500 €/pz/anno; trasporto = 100 pz · 100 € = 10.000 €. Con SS = ⌈1,88·2·√5⌉ = 9 pz, scorta in transito = 100·(5/250) = 2 pz e ciclo = 2 pz (13 pz tot.), si ottiene 13·1.500 + 10.000 = 29.500 € (34.000 € usando √(LTp+LTt) → SS = 12 pz)."},
+      {id:65,sec:"5",num:false,q:"Quale delle seguenti non è una certificazione di sostenibilità:",opts:["ISO 14000","ISO 50001","ISO 8000","ISO 9001"],ans:3,exp:"La ISO 9001 è lo standard internazionale per i Sistemi di Gestione per la Qualità, mentre ISO 14000 (ambiente) e ISO 50001 (energia) riguardano la sostenibilità."},
+      {id:66,sec:"5",num:false,q:"Quale affermazione è falsa?",opts:["Nel delocalizzare la rete di fornitura FIAMM ha calcolato la scorta di copertura","Nel delocalizzare la rete di fornitura FIAMM ha delocalizzato gli stampi solo dopo avere costruito una scorta adeguata","Nel delocalizzare la rete di fornitura a seguito della delocalizzazione dello stabilimento produttivo, FIAMM ha delocalizzato gli stampi via aereo","Nel delocalizzare la rete di fornitura una priorità è ridurre il costo di trasporto degli stampi e degli impianti"],ans:3,exp:"Nel caso FIAMM in India la priorità assoluta era azzerare il rischio di fermi linea ai clienti automotive: per questo gli stampi sono stati spediti via aereo (nonostante il costo elevato) dopo aver accumulato la scorta di copertura."},
+      {id:67,sec:"5",num:false,q:"Relativamente ai sistemi informativi, quale affermazione è falsa?",opts:["I sistemi gestionali aziendali prendono il nome di ERP - Enterprise Resource Planning","Il Material Requirements Planning (MRP) rappresenta una fase importante di integrazione dei processi esterni all'azienda","I sistemi informativi Advanced Planning & Scheduling sono considerati il principale sistema evolutivo in grado di mappare la supply chain","SRM significa Supplier Relationship Management"],ans:1,exp:"L'MRP riguarda la pianificazione interna dei fabbisogni di produzione e acquisto dell'azienda, non l'integrazione dei processi esterni lungo la supply chain."},
+      {id:68,sec:"5",num:false,q:"In tema di sistemi informativi, quale \"onda\" del cambiamento è la più sfidante (definita nel libro: terza onda)?",opts:["Disegnare ecosistemi cooperativi","Implementare tecnologie abilitanti incluse di solito nel termine \"Industry 4.0\"","Condividere le informazioni tra attori del supply network","Implementare un MES"],ans:0,exp:"La terza onda del cambiamento digitale nei sistemi informativi di supply chain consiste nel progettare ecosistemi cooperativi aperti tra gli attori della rete."},
+      {id:69,sec:"5",num:false,q:"Quale affermazione è falsa:",opts:["Il supplier quality non include il marketing di acquisto","Il supplier quality non include la gestione della specifica di acquisto","Il supplier quality non include auditing di sorveglianza","Il supplier quality non include il sourcing planning"],ans:1,exp:"Il Supplier Quality presidia la conformità tecnica alle specifiche di acquisto e gli audit di sorveglianza, mentre marketing d'acquisto e sourcing planning spettano al procurement strategico."},
+      {id:70,sec:"5",num:false,q:"Relativamente alle modalità di risposta al mercato:",opts:["Nel Purchase to Order il decoupling point è molto a monte nel processo produttivo","Il Make to Stock e il Delivery to Stock sono la stessa cosa","Il grado di customizzazione del prodotto è massimo nel Make to Order","Nel Make to Stock le attività sono fatte prevalentemente su ordine"],ans:0,exp:"Nel Purchase to Order (PTO) solo la progettazione è su previsione, mentre acquisto, fabbricazione e montaggio sono su ordine: il decoupling point è posizionato molto a monte."},
+      {id:71,sec:"A",num:false,q:"Nell'ambito dell'analisi dei processi di trasformazione input-output, quale distinzione tra efficacia ed efficienza è corretta?",opts:["L'efficacia è un indicatore strettamente economico calcolato come rapporto tra output e input, mentre l'efficienza è un indicatore qualitativo","L'efficacia misura la capacità di raggiungere con successo gli obiettivi prefissati (indicatori qualitativi), mentre l'efficienza riguarda il modo economico in cui vengono impiegate le risorse (rapporto quantità di output / quantità di input)","L'efficacia e l'efficienza coincidono nelle aziende manifatturiere capital-intensive","L'efficienza si riferisce esclusivamente alle risorse trasformanti, mentre l'efficacia alle sole risorse trasformate"],ans:1,exp:"L'efficacia valuta il grado di raggiungimento degli obiettivi ('fare le cose giuste'), mentre l'efficienza misura il rapporto output/input nell'uso delle risorse ('fare le cose nel modo giusto')."},
+      {id:72,sec:"A",num:false,q:"Nel modello di input-trasformazione-output di un processo produttivo, quali tra i seguenti elementi rientrano tra le «risorse trasformanti»?",opts:["Materie prime, informazioni e clienti","Lavoratori, strutture tecnologiche e impiantistica","Solo i semilavorati e i prodotti finiti","Esclusivamente i macchinari automatizzati"],ans:1,exp:"Le risorse trasformanti (facilities e staff) sono gli impianti, i macchinari e il personale che eseguono la trasformazione sulle risorse trasformate (materiali, informazioni, clienti)."},
+      {id:73,sec:"A",num:false,q:"Secondo il modello di Slack (2004), cosa si intende per supply network totale («from dirt to dirt»)?",opts:["L'insieme dei soli fornitori e clienti di primo livello a diretto contatto con l'impresa centrale","L'insieme di tutte le imprese dal punto di origine (materie prime grezze) al punto di consumo finale","La sola rete di logistica inversa per il recupero dei rifiuti","I soli stabilimenti di proprietà dell'impresa focale e i suoi terzisti dedicati"],ans:1,exp:"Il supply network totale abbraccia l'intera catena del valore dall'estrazione delle materie prime originarie fino al consumatore finale."},
+      {id:74,sec:"A",num:false,q:"Quali sono i «5 rights» che sintetizzano gli obiettivi della funzione approvvigionamento e gestione dei fornitori?",opts:["Prezzo giusto, tempo giusto, quantità giusta, qualità giusta e fonte di acquisto giusta","Prezzo giusto, luogo giusto, imballaggio giusto, vettore giusto e cliente giusto","Tempo giusto, lotto economico giusto, scorta di sicurezza giusta, forecast giusto e layout giusto","Qualità totale, zero difetti, consegna JIT, pagamento differito e certificazione ISO"],ans:0,exp:"I 5 rights del procurement sono: right price, right time, right quantity, right quality e right source."},
+      {id:75,sec:"A",num:false,q:"Cosa descrive il Modello di Stevens nell'evoluzione dei processi logistici e di supply chain?",opts:["Il passaggio dalla produzione artigianale alla produzione di massa a lotti e code","Il percorso evolutivo da una situazione in cui commerciali, produzione e acquisti operano come entità quasi indipendenti, a un'integrazione interna fino all'integrazione esterna con clienti e fornitori","La suddivisione dei fornitori in quattro quadranti in base al potere contrattuale","La classificazione degli stabilimenti esteri in base all'apporto strategico"],ans:1,exp:"Il modello a 4 stadi di Stevens descrive la transizione da funzioni aziendali isolate (silos) all'integrazione interna e infine all'integrazione esterna end-to-end con fornitori e clienti."},
+      {id:76,sec:"A",num:false,q:"Perché nel paradigma del Demand Pipeline Management il flusso continuo tende a rimpiazzare il movimento discontinuo tra punti di stoccaggio successivi?",opts:["Perché aumentando la dimensione dei lotti si saturano meglio i magazzini intermedi","Perché operando con lotti di dimensione sempre inferiore si rendono più rapidi i tempi di attraversamento e si eliminano le scorte intermedie tra processi e attori","Perché i prodotti funzionali richiedono sempre magazzini decentralizzati ad alta capacità","Perché elimina completamente la necessità di sistemi informativi integrati"],ans:1,exp:"Riducendo progressivamente la dimensione dei lotti fino al flusso continuo si abbattono i tempi di attraversamento (lead time) e si eliminano i buffer intermedi."},
+      {id:77,sec:"A",num:false,q:"Nel caso aziendale Clarks, quale differenza intercorre tra terzisti dedicati e terzisti non dedicati?",opts:["I terzisti dedicati operano solo nella distribuzione finale, mentre i non dedicati producono scarpe","I terzisti dedicati producono esclusivamente per Clarks, mentre i terzisti non dedicati producono anche per altre aziende e scelgono in autonomia i fornitori di materie prime","I terzisti dedicati causano asimmetria informativa nella rete di vendita, mentre i non dedicati sono proprietari dei negozi","Non esiste alcuna differenza operativa tra terzisti dedicati e non dedicati"],ans:1,exp:"Nel caso Clarks i terzisti dedicati lavorano in esclusiva sotto il controllo dell'azienda, mentre i non dedicati servono più brand e gestiscono autonomamente l'acquisto delle materie prime."},
+      {id:78,sec:"A",num:false,q:"Nel modello di Cooper, Lambert e Pagh (1997), quali sono i tre elementi fondamentali messi in relazione per realizzare il Supply Chain Management?",opts:["Strategia competitiva, layout produttivo e controllo qualità","Business processes, management components (leve di cambiamento) e supply chain structure","Plan, Source e Make","Approvvigionamento, produzione e distribuzione fisica"],ans:1,exp:"Il framework di Cooper, Lambert e Pagh integra: 1) la struttura del supply network, 2) gli 8 business processes e 3) le management components."},
+      {id:79,sec:"A",num:false,q:"Nel modello di Cooper, Lambert e Pagh (1997), quale tra le seguenti management components è considerata difficile da modificare nel breve periodo?",opts:["Il flusso informativo","La pianificazione e controllo","Cultura e atteggiamenti (oltre a potere/leadership e rischi/ricompense)","L'organizzazione del lavoro operativo"],ans:2,exp:"Le componenti comportamentali e manageriali (cultura e atteggiamenti, struttura di potere/leadership, sistema di rischi e ricompense) sono strutturali e lente da modificare nel breve periodo."},
+      {id:80,sec:"A",num:false,q:"Secondo il modello SCOR (Supply Chain Operations Reference), quali sono i 6 processi base che descrivono qualunque supply chain?",opts:["Plan, Source, Make, Deliver, Return ed Enable","Design, Buy, Produce, Store, Ship e Recycle","Forecast, Order, Manufacture, Assemble, Distribute e Service","CRM, SRM, MRP, DRP, ERP e MES"],ans:0,exp:"I 6 processi principali del modello SCOR sono Plan, Source, Make, Deliver, Return ed Enable."},
+      {id:81,sec:"A",num:false,q:"Nel modello SCOR, qual è la differenza tra i primi 3 livelli gerarchici e il 4° livello?",opts:["I primi 3 livelli (Major Processes, Process Categories, Process Elements) sono indipendenti dal settore, mentre il 4° livello (Improvement Tools/Activities) tiene conto delle specificità del settore e dell'azienda","I primi 3 livelli riguardano solo la logistica interna, mentre il 4° riguarda i fornitori","I primi 3 livelli descrivono lo stato futuro (TO-BE), mentre il 4° descrive lo stato corrente (AS-IS)","Il modello SCOR è articolato esclusivamente su 2 livelli standardizzati"],ans:0,exp:"I livelli 1–3 dello SCOR sono standardizzati e cross-sector, mentre il livello 4 riguarda le pratiche implementative specifiche della singola impresa."},
+      {id:82,sec:"B",num:false,q:"Nella matrice prodotto-processo, cosa accade se un processo produttivo si posiziona lontano dalla diagonale principale?",opts:["Si massimizza contemporaneamente la flessibilità di prodotto e l'efficienza di costo","Si verifica un disallineamento rispetto alla corrispondenza naturale volume-varietà che causa un aumento dei costi","Si passa automaticamente a una produzione continua a flusso ininterrotto","Si riducono i tempi di set-up a zero"],ans:1,exp:"Allontanarsi dalla diagonale comporta o eccessiva rigidità/costi fissi per bassi volumi (sotto la diagonale) o inefficienza operativa per alti volumi (sopra la diagonale)."},
+      {id:83,sec:"B",num:false,q:"Cos'è un «processo a fungo» nella classificazione dei processi produttivi?",opts:["Un processo in cui molte materie prime convergono in un unico prodotto finito standard","Un processo in cui la lavorazione iniziale è uguale per molti prodotti, i quali si differenziano soltanto nella fase finale","Un processo artigianale a postazione fissa con elevata manodopera","Un processo continuo tipico delle centrali elettriche"],ans:1,exp:"Nel processo a fungo (struttura divergente a valle) le fasi a monte sono comuni e standardizzate, mentre la differenziazione avviene solo nelle fasi finali."},
+      {id:84,sec:"B",num:false,q:"Quale delle seguenti affermazioni confronta correttamente la prevalenza dei costi e la reversibilità dell'investimento tra layout per prodotto e layout job shop / postazione fissa?",opts:["Nel layout per prodotto prevalgono i costi variabili e l'investimento è facilmente reversibile","Nel layout job shop prevalgono i costi fissi di supervisione, mentre nel layout per prodotto prevalgono i costi variabili di manodopera diretta","Nel layout per prodotto prevalgono i costi fissi e i costi connessi sono irreversibili; nel job shop prevalgono i costi variabili (manodopera diretta, energia, materiali ausiliari) e nel layout a postazione fissa i costi sono raramente irreversibili","In tutti i tipi di layout l'incidenza tra costi fissi e costi variabili è identica"],ans:2,exp:"Le linee per prodotto richiedono impianti dedicati ad alti costi fissi e bassa reversibilità, mentre job shop e postazione fissa hanno struttura di costo prevalentemente variabile e flessibile."},
+      {id:85,sec:"B",num:false,q:"Quali sono i due principali svantaggi del layout funzionale (job shop / produzione per reparti)?",opts:["Elevata duplicazione dei macchinari e scarsa specializzazione tecnica degli operatori","Accumulo di semilavorati (WIP) o clienti in attesa e basso utilizzo dei macchinari","Totale rigidità al cambio di mix produttivo e costi fissi irreversibili","Impossibilità di supervisionare processi complessi"],ans:1,exp:"Nel job shop i lotti attendono in coda davanti ai reparti generando elevato WIP e tempi di attraversamento lunghi, con bassa saturazione media delle risorse."},
+      {id:86,sec:"B",num:false,q:"Quale vantaggio specifico offre la disposizione a U tipica del layout a celle?",opts:["Permette di lavorare esclusivamente un unico prodotto standardizzato su grandi volumi","La vicinanza delle stazioni di lavoro accelera i tempi eliminando le code e favorisce la flessibilità del personale (job rotation) con pochi spostamenti","Elimina completamente la necessità di attrezzature e macchinari dedicati alla famiglia di prodotti","Rende la modifica del layout completamente gratuita"],ans:1,exp:"La forma a U avvicina ingresso e uscita della cella, consentendo a uno o più operatori polivalenti di gestire più stazioni con spostamenti minimi."},
+      {id:87,sec:"B",num:false,q:"Cosa si intende per strategia di «postponement»?",opts:["Anticipare l'assemblaggio finale su previsione per avere tutte le varianti pronte a magazzino","Spostare la personalizzazione/differenziazione del prodotto il più a valle possibile (vicino al cliente finale) per ridurre il rischio di scorte elevate e stock-out","Rimandare gli ordini ai fornitori fino a quando il magazzino materie prime è completamente vuoto","Posticipare la manutenzione programmata degli impianti nei periodi di picco"],ans:1,exp:"Il postponement ritarda il punto di differenziazione del prodotto verso valle, mantenendo a monte moduli standard e riducendo l'incertezza delle previsioni per singola variante."},
+      {id:88,sec:"B",num:false,q:"In cosa consiste l'azienda «Delivery to Stock (DTS)»?",opts:["Un'azienda che progetta, acquista e assembla esclusivamente dopo l'ordine del cliente","Un'azienda che consegna/riposiziona i beni direttamente sulle mensole dei negozi su previsione della domanda e organizza anche il ritiro della merce rimasta invenduta","Un'azienda che opera esclusivamente su commessa ingegneristica (ETO)","Un'azienda che produce semilavorati su previsione e assembla su ordine (ATO)"],ans:1,exp:"Nel Delivery to Stock (tipico di prodotti freschi/editoria/beni a scaffale) il produttore rifornisce direttamente gli scaffali dei punti vendita su previsione e ritira l'invenduto."},
+      {id:89,sec:"B",num:false,q:"Qual è la sequenza corretta delle modalità di risposta al mercato ordinata per tempo di consegna al cliente e personalizzazione crescenti (spostamento del decoupling point verso monte)?",opts:["ETO → PTO → MTO → ATO → MTS","MTS → ATO → MTO → PTO → ETO","MTS → MTO → ATO → ETO → PTO","ATO → MTS → PTO → MTO → ETO"],ans:1,exp:"Spostando il decoupling point verso monte crescono lead time di consegna e personalizzazione: MTS → ATO → MTO → PTO → ETO."},
+      {id:90,sec:"B",num:false,q:"Quali sono le tre leve principali per introdurre flessibilità produttiva e seguire la domanda di mercato?",opts:["Aumento della dimensione dei lotti, incremento delle scorte di sicurezza e layout a postazione fissa","Standardizzazione della componentistica (struttura a clessidra), standardizzazione del processo (group technology) e linee flessibili con frazionamento dei lotti e set-up ridotti","Eliminazione del decoupling point, logica puramente push e mass production","Esternalizzazione totale della produzione, single sourcing da monopolista e trasporto aereo"],ans:1,exp:"Le tre leve della flessibilità sono: standardizzazione componenti (modularità), standardizzazione processi (Group Technology) e linee flessibili con set-up ridotti (SMED)."},
+      {id:91,sec:"B",num:false,q:"Nell'ambito del Lean Management, cos'è l'Heijunka?",opts:["Un dispositivo meccanico che arresta automaticamente la macchina in caso di difetto","Il livellamento del mix e dei volumi di produzione per realizzare piccole quantità con mix vario ogni giorno, mantenendo omogeneo il livello delle scorte","Il cartellino fisico utilizzato per segnalare il prelievo dei materiali a bordo linea","L'addetto che rifornisce i carrelli a bordo linea secondo frequenza prestabilita"],ans:1,exp:"Heijunka significa livellamento della produzione (sia dei volumi sia del mix di modelli) per evitare picchi e fluttuazioni lungo la supply chain."},
+      {id:92,sec:"B",num:false,q:"Secondo la metodologia SMED (Single Minute Exchange of Die), come si riducono i tempi di attrezzaggio?",opts:["Aumentando i set-up interni (eseguiti a macchina ferma) e riducendo quelli esterni","Convertendo il più possibile i set-up interni (senza valore aggiunto, a macchina ferma) in set-up esterni (eseguibili a macchinario in funzione)","Raggruppando la produzione in lotti annuali per eliminare ogni cambio formato","Effettuando i cambi stampo esclusivamente durante le pause sindacali"],ans:1,exp:"Lo SMED separa i set-up interni (IED) da quelli esterni (OED) e converte quante più operazioni possibili in set-up esterni eseguiti a macchina in marcia."},
+      {id:93,sec:"B",num:false,q:"Da quali componenti è formato il tempo totale di attraversamento (Lead Time) di produzione?",opts:["Esclusivamente dal tempo di lavorazione effettiva (run time)","Dal tempo a valore aggiunto (run time) e dal tempo non a valore aggiunto o MUDA (tempo di attrezzaggio, tempo di movimentazione e tempo di coda)","Dalla somma del demand time e del takt time","Dal solo tempo di approvvigionamento delle materie prime dai fornitori"],ans:1,exp:"Il Lead Time di produzione comprende il tempo di lavorazione (valore aggiunto) più i tempi di coda, movimentazione e attrezzaggio (sprechi / MUDA)."},
+      {id:94,sec:"B",num:false,q:"Nel calcolo del Takt Time, cosa viene incluso e cosa viene escluso dal «tempo lavorativo disponibile giornalmente» al numeratore?",opts:["Comprende pause e manutenzioni programmate; esclude set-up e guasti","Comprende set-up, guasti e attività non programmate; non comprende pause, fermi macchina e manutenzioni programmate","Comprende tutte le 24 ore solari senza alcuna detrazione","Comprende esclusivamente il tempo netto di funzionamento a regime senza considerare i guasti"],ans:1,exp:"Dal turno lordo si detraggono solo le fermate pianificate (pause sindacali, manutenzioni programmate), mentre set-up e guasti restano inclusi nel tempo disponibile."},
+      {id:95,sec:"B",num:false,q:"Nell'organizzazione Lean di linea, qual è il ruolo del «water-spider» in relazione al supermarket?",opts:["È il supervisore della qualità che blocca la linea in caso di non conformità","È l'operatore logistico che prepara i carrelli dal supermarket e rifornisce i materiali a bordo linea vicino agli operatori in base alla frequenza assegnata, garantendo il flusso continuo","È il software ERP che elabora l'esplosione della distinta base","È il responsabile commerciale che raccoglie i cartellini kanban dai clienti finali"],ans:1,exp:"Il water-spider (mizusumashi) gestisce i rifornimenti ciclici dal supermarket a bordo linea evitando che gli operatori di montaggio abbandonino la postazione."},
+      {id:96,sec:"C",num:false,q:"Nella struttura di una Distinta Base (DiBa), come vengono classificati i codici in base al numero di codici figlio?",opts:["I codici senza figli sono prodotti finiti; quelli con 1 figlio sono materie prime","I componenti senza codice figlio sono materie prime; i codici con 1 codice figlio si ottengono per fabbricazione; i codici con 2 o più codici figlio si ottengono per assemblaggio","I codici con 1 figlio sono sempre codici fantasma","Tutti i codici di livello 1 si ottengono esclusivamente per acquisto esterno"],ans:1,exp:"Nella DiBa: 0 figli = materia prima/componente d'acquisto; 1 figlio = lavorazione/fabbricazione; ≥ 2 figli = assemblaggio."},
+      {id:97,sec:"C",num:false,q:"Qual è la differenza tra un'interrogazione di «esplosione» e una di «implosione» della distinta base?",opts:["L'esplosione è una lettura bottom-up (da figlio a padre), mentre l'implosione è una lettura top-down (da padre a figlio)","L'esplosione è una lettura top-down (dato un codice padre si investigano i codici figlio), mentre l'implosione è una lettura bottom-up (dato un codice figlio si investigano i codici padre, utile ad esempio in caso di indisponibilità di un componente a magazzino)","L'esplosione riguarda solo le materie prime, mentre l'implosione riguarda solo i codici fantasma","Non vi è alcuna differenza: entrambi restituiscono l'elenco delle versioni commerciali del prodotto"],ans:1,exp:"L'esplosione scende dal prodotto finito ai componenti (top-down); l'implosione (where-used) risale dal componente ai prodotti finiti che lo impiegano (bottom-up)."},
+      {id:98,sec:"C",num:false,q:"Cosa sono i «codici fantasma» in una distinta base e nel diagramma di flusso logistico?",opts:["Codici di materie prime obsolete non più utilizzabili in produzione","Codici presenti in distinta base per rappresentare la struttura logica e l'impiego nel ciclo, ma che non vengono fisicamente gestiti a magazzino (non generano scorta)","Prodotti finiti destinati esclusivamente ai mercati esteri","Errori di codifica nel sistema informativo ERP"],ans:1,exp:"I codici fantasma (phantom) servono a semplificare la struttura logica della distinta (es. sotto-assiemi transitori) ma hanno lead time zero e non transitano a magazzino."},
+      {id:99,sec:"C",num:false,q:"Nelle distinte di pianificazione, come si distinguono la «super bill» e la «modular bill» e qual è il vantaggio principale del loro utilizzo?",opts:["La super bill raggruppa i codici comuni a tutte le versioni, mentre la modular bill raggruppa i codici specifici delle opzioni alternative; il vantaggio è ridurre i parametri da stimare e aumentare la precisione della previsione operando sul prodotto medio aggregato","La super bill contiene solo i prodotti finiti venduti in loss, mentre la modular bill contiene i ricambi","La super bill si usa solo nel job shop, mentre la modular bill si usa nei processi continui","Servono unicamente a calcolare il costo del trasporto internazionale"],ans:0,exp:"Le planning bill separano i componenti comuni (super bill) dalle opzioni (modular bill), consentendo di prevedere la domanda aggregata con minor errore statistico."},
+      {id:100,sec:"C",num:false,q:"Nel Piano Principale di Produzione (MPS), confrontando la strategia ad inseguimento e la strategia a livellamento:",opts:["La strategia ad inseguimento mantiene costante la capacità produttiva e genera elevate scorte, mentre il livellamento minimizza le scorte","La strategia ad inseguimento minimizza le scorte (MPS(i) = p(i)) ma espone ad alto rischio di stock-out in caso di errori previsionali; la strategia a livellamento mantiene costante il volume produttivo facilitando la gestione operativa ma genera maggiori scorte e possibili rotture di stock se non corretta","Entrambe le strategie impongono di produrre esclusivamente multipli fissi di un lotto minimo","La strategia a livellamento si applica solo quando la disponibilità iniziale è nulla"],ans:1,exp:"L'inseguimento (chase) adegua la produzione alle previsioni minimizzando le scorte ma variando la capacità; il livellamento (level) stabilizza la capacità ma richiede scorte di compensazione."},
+      {id:101,sec:"C",num:false,q:"Come si calcola l'Available to Promise (ATP) nel primo periodo e nei periodi successivi in cui compare un nuovo ordine MPS?",opts:["Nel primo periodo ATP(1) = d(0) + MPS(1) − ∑ ordini (fino al successivo MPS); nei periodi i > 1 con nuovo ordine MPS, per cautela non si somma la disponibilità a magazzino: ATP(i) = MPS(i) − ∑ ordini","In tutti i periodi ATP(i) = d(i) + previsioni(i)","L'ATP si calcola sottraendo la scorta di sicurezza dalle previsioni di vendita","L'ATP viene calcolato una sola volta all'inizio dell'anno e non viene mai aggiornato"],ans:0,exp:"Nel periodo 1 l'ATP include la disponibilità iniziale d(0); nei periodi successivi con lotto MPS > 0, per prudenza considera solo MPS(i) meno gli ordini cliente fino al lotto MPS successivo."},
+      {id:102,sec:"C",num:false,q:"Quando gli ordini acquisiti dai clienti in un periodo superano le previsioni di vendita nella tabella MPS, come viene calcolata la disponibilità a fine periodo d(i)?",opts:["d(i) = MPS(i) + d(i−1) − previsioni(i)","d(i) = MPS(i) + d(i−1) − max[previsioni(i), ordini(i)]","d(i) = MPS(i) − min[previsioni(i), ordini(i)]","d(i) = d(i−1) − ordini(i) − SS"],ans:1,exp:"Per non sottostimare il consumo effettivo di scorte, il fabbisogno consumato nel periodo è il massimo tra previsioni di vendita e ordini clienti già acquisiti."},
+      {id:103,sec:"C",num:false,q:"Nell'algoritmo MRP, qual è la differenza tra «domanda indipendente» e «domanda dipendente»?",opts:["La domanda indipendente riguarda le materie prime, mentre la domanda dipendente riguarda i prodotti finiti","Gli articoli a domanda indipendente sono i prodotti finiti (la cui domanda dipende dal mercato/previsioni), mentre gli articoli a domanda dipendente sono i semilavorati e le materie prime il cui fabbisogno deriva direttamente dagli ordini dei prodotti finiti","La domanda dipendente è gestita con logiche look-back, mentre quella indipendente con MRP","Non esiste alcuna distinzione tra i due concetti"],ans:1,exp:"La domanda indipendente viene stimata dal mercato (prodotti finiti e ricambi), mentre quella dipendente viene calcolata deterministicamente esplodendo la distinta base."},
+      {id:104,sec:"C",num:false,q:"Nell'ambito dell'MRP, qual è la differenza tra «fabbisogno netto» e «ordine pianificato»?",opts:["Sono identici sia per quantità sia per collocazione temporale nella tabella MRP","Il fabbisogno netto è il quantitativo mancante nel periodo considerato (FLi − Gi−1 − OAi), mentre l'ordine pianificato si ottiene traslando indietro nel tempo il fabbisogno netto di un numero di periodi pari al lead time (più eventuale lead time di sicurezza)","L'ordine pianificato è già stato inviato al fornitore, mentre il fabbisogno netto è un ordine aperto","Il fabbisogno netto include sempre il lotto economico, mentre l'ordine pianificato no"],ans:1,exp:"Il fabbisogno netto indica quanto manca nel periodo i; l'ordine pianificato (OP) ne anticipa il lancio di LT (+ LT_sicurezza) periodi e applica eventuali politiche di lottizzazione."},
+      {id:105,sec:"C",num:false,q:"Nel modello del lotto economico (EOQ) di Harris, cosa esprime l'indicatore TBO (Economic Time Between Orders)?",opts:["Il tempo massimo di ritardo tollerato dal cliente prima dello stock-out","L'intervallo di tempo economico tra due ordini successivi (periodo di copertura), pari a EOQ / Da","Il lead time di trasporto internazionale via mare","Il tempo di attrezzaggio medio di una linea mixed-model"],ans:1,exp:"Il TBO (Time Between Orders) rappresenta il tempo medio che intercorre tra due ordini consecutivi di dimensione EOQ: TBO = EOQ / Da."},
+      {id:106,sec:"C",num:false,q:"Nel calcolo del lotto economico in presenza di sconti quantità su fasce di prezzo (p1 < p2 < p3), perché nella funzione del Costo Totale Annuo (TAC) occorre includere anche il costo di acquisto Cac = p · Da?",opts:["Perché il costo annuo di acquisto p · Da non è più costante ma varia al variare del prezzo unitario associato alla quantità ordinata Q","Perché in presenza di sconti il costo di preparazione ordini diventa nullo","Perché il tasso di mantenimento a scorta diventa negativo","Perché la domanda annua Da cresce automaticamente con lo sconto"],ans:0,exp:"Nel modello base con prezzo fisso p·Da è una costante ininfluente per l'ottimo; con sconti quantità p dipende da Q, quindi p·Da va incluso nel TAC."},
+      {id:107,sec:"C",num:false,q:"Tra le tecniche di Rough-Cut Capacity Planning (RCCP), qual è il limite principale del metodo dei fattori aggregati (CPOF) rispetto al metodo delle distinte di capacità (Capacity Bill)?",opts:["Il metodo CPOF non utilizza gli ordini MPS come dato di input","Il metodo CPOF ripartisce il carico sui centri di lavoro usando un coefficiente storico aggregato fj che può diventare impreciso se cambia il mix produttivo, mentre la Capacity Bill usa i tempi standard reali tkj di ciascun prodotto","Il metodo CPOF richiede l'operation setback chart, mentre la Capacity Bill no","Il metodo CPOF è una tecnica a capacità finita"],ans:1,exp:"Il CPOF usa quote storiche medie fj per centro di lavoro: se il mix dei prodotti nell'MPS cambia rispetto al passato, la stima del carico diventa distorta."},
+      {id:108,sec:"C",num:false,q:"Secondo la regola CRP per gli «ordini pianificati» (OP) di un codice con lead time k emesso nel periodo i, in quali periodi si generano i fabbisogni di capacità?",opts:["Dal periodo i − k al periodo i − 1 inclusi","Dal periodo i al periodo i + k − 1 inclusi","Esclusivamente nel periodo i + k","Dal periodo i + 1 al periodo i + k inclusi"],ans:1,exp:"Un ordine pianificato lanciato nel periodo i con durata k impegna capacità produttiva nei k periodi da i fino a i + k − 1 (prima della consegna in i + k)."},
+      {id:109,sec:"C",num:false,q:"Nel sequencing delle lavorazioni, quale effetto collaterale produce la regola «Shortest Operation Next» (SON) e come viene mitigato?",opts:["Riduce drasticamente i set-up ma penalizza i lavori brevi; viene mitigata con il Critical Ratio","Smaltisce rapidamente i lavori piccoli ma aumenta l'attesa dei lavori lunghi e incrementa il numero di set-up; viene spesso applicata con «troncamento» (processando comunque il lavoro quando l'attesa supera una soglia)","È una regola a capacità finita che non genera mai ritardi di consegna","Dà sempre priorità al cliente con il maggior numero di solleciti"],ans:1,exp:"La regola SON (o SPT) minimizza il flow time medio ma può causare starvation dei lavori lunghi; il troncamento fissa un tempo massimo d'attesa oltre il quale il lavoro passa in testa."},
+      {id:110,sec:"C",num:false,q:"Come si definisce lo «slack time» utilizzato nelle regole di priorità Least Slack Time (LST)?",opts:["Il rapporto tra il tempo di lavorazione residuo e il numero di stazioni","La differenza per ciascun ordine tra il tempo mancante alla data di consegna e il tempo residuo di completamento","La somma del tempo di coda e del tempo di movimentazione","Il tempo medio di permanenza dei lavori in una stazione"],ans:1,exp:"Slack Time = (Data di consegna − Data corrente) − Tempo di lavorazione residuo. La regola LST dà priorità all'ordine con margine di scorrimento minimo."},
+      {id:111,sec:"C",num:false,q:"Quali sono i tre indicatori principali utilizzati per valutare le prestazioni di una regola di sequencing?",opts:["EOQ, ROP e TBO","Tempo medio di attraversamento (average flow time), numero medio di lavori in una stazione (rapporto tra tempo totale di attraversamento e tempo di lavorazione reale) e indicatori di ritardo","ROS, ROA e indice di rotazione del magazzino","Takt time, SMED e OEE"],ans:1,exp:"Le regole di sequencing si valutano tramite tempo medio di attraversamento, numero medio di job nel sistema (WIP) e metriche di ritardo (lateness/tardiness)."},
+      {id:112,sec:"D",num:false,q:"Nel metodo della distanza pesata (centro di massa) per la localizzazione di una facility, quali assunzioni stanno alla base del modello?",opts:["Che i costi fissi di costruzione siano identici in tutto il mondo e che il trasporto avvenga solo via aerea","Che il costo di trasporto cresca linearmente con la quantità trasportata e con la distanza percorsa (euclidea o stradale)","Che la domanda nei vari mercati sia perfettamente correlata negativamente","Che gli stabilimenti abbiano capacità produttiva infinita"],ans:1,exp:"Il modello del baricentro assume costi di trasporto proporzionali al prodotto tra quantità movimentata (peso) e distanza percorsa."},
+      {id:113,sec:"D",num:false,q:"Quando è particolarmente indicato l'utilizzo del «metodo del punto di pareggio» nelle decisioni di localizzazione?",opts:["Quando si vogliono valutare esclusivamente fattori qualitativi come clima sindacale e immagine del luogo","Quando si intende confrontare localizzazioni alternative sulla base dei costi totali (fissi e variabili) per definire la convenienza al variare dei volumi movimentati stimati","Quando si devono assegnare i clienti ai depositi rispettando i vincoli di capacità massima","Quando si vuole calcolare il baricentro geografico dei fornitori"],ans:1,exp:"La break-even analysis di localizzazione confronta le rette di costo totale CT(Q) = CF + cv·Q di più siti per individuare il sito ottimo per ciascun intervallo di volume."},
+      {id:114,sec:"D",num:false,q:"In relazione all'effetto «risk pooling», come influisce il coefficiente di correlazione ρA,B tra le domande di due mercati A e B sui benefici della centralizzazione delle scorte?",opts:["Quanto più alta è la correlazione positiva tra le domande dei due mercati, tanto minori sono i benefici ottenibili dalla centralizzazione delle scorte di sicurezza","Quanto più alta è la correlazione positiva, tanto maggiori sono i risparmi sulle scorte di sicurezza","La correlazione tra le domande non ha alcun effetto sul livello delle scorte di sicurezza aggregate","L'effetto risk pooling esiste solo se ρA,B = +1"],ans:0,exp:"La deviazione standard aggregata è √(σA² + σB² + 2ρσAσB): se ρ → +1 i picchi coincidono e il risparmio si annulla; se ρ ≤ 0 i picchi si compensano massimizzando il beneficio."},
+      {id:115,sec:"D",num:false,q:"Secondo il modello di Ferdows (1997), quale differenza caratterizza uno stabilimento «Outpost factory» rispetto a una «Lead factory»?",opts:["Entrambi sono localizzati per accedere a manodopera a basso costo, ma la Lead factory ha un apporto strategico maggiore","Entrambi sono localizzati per accedere a know-how e skills locali, ma l'Outpost opera principalmente come collettore di informazioni tecnologiche (basso apporto strategico), mentre la Lead factory crea nuovi processi, prodotti e tecnologie per l'intero network (alto apporto strategico)","L'Outpost rifornisce il mercato locale, mentre la Lead factory è dedicata solo all'assemblaggio finale","Non c'è differenza: i due termini sono sinonimi"],ans:1,exp:"Entrambi puntano all'accesso a competenze e distretti tecnologici, ma l'Outpost funge da antenna informativa mentre la Lead factory guida l'innovazione globale dell'azienda."},
+      {id:116,sec:"D",num:false,q:"Sempre secondo il modello di Ferdows, cosa distingue una «Server factory» da una «Contributor factory»?",opts:["Entrambi mirano alla prossimità al mercato di sbocco, ma la Server factory effettua solo piccole modifiche per adattare prodotti/processi alle specifiche locali, mentre la Contributor factory ha maggiore autonomia ed effettua interventi rilevanti di miglioramento e riprogettazione","La Server factory è localizzata vicino ai centri di ricerca, mentre la Contributor factory cerca solo manodopera a basso costo","La Server factory esporta tutta la produzione, mentre la Contributor rifornisce solo il mercato interno","La Contributor factory non ha alcuna responsabilità sulla selezione dei fornitori locali"],ans:0,exp:"Entrambe servono i mercati locali/regionali, ma la Contributor factory ha responsabilità estese su R&D locale, ingegneria di processo e gestione fornitori."},
+      {id:117,sec:"E",num:false,q:"Nel processo di approvvigionamento e gestione dei fornitori, quale distinzione terminologica tra Sourcing, Buying e Procurement è corretta?",opts:["Sourcing indica le fasi 2-3 (ricerca, qualifica, selezione e negoziazione); Buying (tipico della GDO) copre l'intero processo esclusa la fase 1 di definizione specifiche; Procurement comprende tutte le 6 fasi più le attività logistiche di supporto in ingresso","Procurement riguarda solo l'emissione degli ordini, mentre Buying include la progettazione congiunta con i fornitori","Sourcing e Expediting sono sinonimi e indicano esclusivamente il sollecito delle consegne","Buying comprende la gestione strategica delle categorie, mentre Sourcing riguarda solo il post-acquisto"],ans:0,exp:"Sourcing copre selezione e negoziazione; Buying esclude la definizione tecnica delle specifiche (tipico retail/GDO); Procurement abbraccia l'intero ciclo più la logistica in ingresso."},
+      {id:118,sec:"E",num:false,q:"Nel processo di gestione dei fabbisogni di acquisto, come si differenziano «straight rebuy», «modified rebuy» e «new task»?",opts:["Straight rebuy è il riordino identico per fornitore e condizioni (gestito dagli approvvigionamenti); modified rebuy comporta variazioni di fonte entro l'albo o di condizioni logistiche/commerciali (gestito dall'ufficio acquisti); new task è il primo acquisto di una nuova referenza con ricerca e selezione della fonte","Straight rebuy richiede sempre una gara d'appalto internazionale, mentre new task è un riordino automatico kanban","Modified rebuy riguarda solo gli acquisti indiretti, mentre straight rebuy riguarda solo gli impianti","Tutti e tre i casi vengono gestiti esclusivamente dal Supplier Quality"],ans:0,exp:"La complessità crescente va dallo straight rebuy (ripetitivo), al modified rebuy (rinegoziazione/cambio fornitore in albo), fino al new task (nuovo codice e scouting)."},
+      {id:119,sec:"E",num:false,q:"Nella qualifica dei fornitori e nell'alimentazione dell'Albo Fornitori, come vengono tipicamente classificati i fornitori qualificati?",opts:["Solo in base al prezzo più basso offerto","In livelli di affidabilità, ad esempio Livello A (certificati ISO 9001 + audit superato), Livello B (non certificati ma audit superato) e Livello C (altri)","Esclusivamente in base alla distanza geografica dallo stabilimento","Unicamente in base al fatturato annuo del fornitore"],ans:1,exp:"L'albo fornitori segmenta i partner qualificati in classi (A, B, C) in base a certificazioni di sistema qualità e superamento degli audit tecnici."},
+      {id:120,sec:"E",num:false,q:"Tra i ruoli organizzativi del procurement, quali attività competono all'«Ingegneria degli acquisti»?",opts:["Rilascio degli OdA, tracking delle consegne e registrazione delle entrate merci","Interfaccia tecnica tra acquisti, ufficio tecnico e R&D nello sviluppo nuovo prodotto, aggiornamento delle specifiche di acquisto (progetti di cost saving) e redazione dei capitolati","Autorizzazione amministrativa dei pagamenti e negoziazione degli sconti finanziari","Pianificazione delle consegne ai clienti finali nei punti vendita"],ans:1,exp:"L'Ingegneria degli acquisti collega R&D, produzione e fornitori per definire capitolati, standardizzare componenti e guidare progetti di value engineering."},
+      {id:121,sec:"E",num:false,q:"Nel modello di internazionalizzazione degli acquisti di Rugman (1985), qual è la sequenza corretta dei quattro stadi evolutivi?",opts:["Global Sourcing → IPO → Importazione tramite intermediari → Local Sourcing","Local/domestic sourcing → Importazione tramite intermediari → International Purchasing Offices (IPO) → Global Sourcing (GS)","International Purchasing Offices → Local Sourcing → Outsourcing Model → Global Sourcing","Importazione diretta → Reshoring → Nearshoring → Global Sourcing"],ans:1,exp:"Rugman individua 4 stadi progressivi: acquisti domestici, importazione tramite intermediari/trading company, apertura di IPO locali e infine Global Sourcing integrato."},
+      {id:122,sec:"E",num:false,q:"Nel caso aziendale della delocalizzazione del supplier network FIAMM in India (2005), quali due criteri sono stati incrociati per prioritizzare i lotti di trasferimento degli stampi e delle attrezzature?",opts:["Distanza geografica dei fornitori e tasso di cambio valutario","Analisi ABC del valore d'acquisto annuo (Classe A = 55% del valore totale) e complessità tecnologica (tecnologie non trasferibili, critiche e non critiche)","Dimensione dei lotti di produzione e livello di certificazione ambientale ISO 14000","Numero di dipendenti del fornitore e anzianità contrattuale"],ans:1,exp:"FIAMM ha costruito una matrice incrociando l'importanza economica (analisi ABC sul valore d'acquisto) con la trasferibilità/criticità tecnologica dei processi."},
+      {id:123,sec:"E",num:false,q:"Sempre nel caso FIAMM in India, quale condizione doveva soddisfare la scorta di copertura nel network (Scopertura) prima di smontare e trasferire uno stampo via aerea?",opts:["Scopertura ≥ Stecnica + Tvalidazione + Ttrasferimento (circa 6 settimane medie) per evitare fermi impianto durante spedizione, riavvio e omologazione delle case auto","Scopertura = 0 per applicare rigorosamente il Just in Time","Scopertura ≥ 52 settimane per coprire l'intero fabbisogno annuale","Non era prevista alcuna scorta di copertura poiché gli stampi venivano duplicati in loco"],ans:0,exp:"Prima dello smontaggio dello stampo occorreva accumulare una scorta pari almeno alla somma di scorta tecnica, tempo di trasferimento e tempo di riavvio/omologazione (PPAP)."},
+      {id:124,sec:"E",num:false,q:"Secondo la classificazione congiunta di Fujimoto (1997) e la griglia della dipendenza di Scott e Westbrook (1991), quale equilibrio di potere si genera nel caso di «Multi sourcing da fornitori dedicati»?",opts:["Interdipendenza reciproca ideale per la cooperazione","Dipendenza del cliente (elevato potere contrattuale del fornitore)","Dipendenza del fornitore (elevato potere contrattuale del cliente)","Indipendenza reciproca con totale assenza di potere contrattuale"],ans:2,exp:"Attenzione al quadrante: quando i fornitori sono dedicati (lavorano quasi solo per quel cliente) mentre il cliente usa più fornitori (multi sourcing), il potere contrattuale è in mano al cliente (dipendenza del fornitore)."},
+      {id:125,sec:"E",num:false,q:"Nella Matrice di Kraljic (1983), quali strategie sono raccomandate rispettivamente per gli «acquisti collo di bottiglia» e per gli «acquisti leva»?",opts:["Collo di bottiglia: mettere in concorrenza i fornitori per ridurre il prezzo; Leva: sole sourcing","Collo di bottiglia (alta difficoltà di gestione, bassa importanza strategica): eliminarli se possibile oppure sole sourcing e collaborazione per garantire la continuità di fornitura; Leva (bassa difficoltà di gestione, alta importanza strategica): sfruttare il potere contrattuale per ridurre il prezzo mettendo in concorrenza i fornitori (dual sourcing)","Collo di bottiglia: riassortimento automatico «vuoto per pieno»; Leva: partnership di co-sviluppo decennali","Entrambe le categorie vanno gestite con lo stesso approccio amministrativo minimo"],ans:1,exp:"Per i colli di bottiglia l'obiettivo primario è garantire la continuità di fornitura; per gli articoli leva (molti fornitori disponibili e alto impatto economico) si massimizza la competizione sul prezzo."},
+      {id:126,sec:"E",num:false,q:"Nella matrice 3×3 di Olsen ed Ellram (1997) per l'analisi delle relazioni con i fornitori, quale piano d'azione è previsto per le celle 1-2-4 (alta/media attrattività relativa del fornitore e bassa/media forza della relazione)?",opts:["Ridurre le risorse allocate alla relazione per dirottarle altrove","Rafforzare la relazione (aumentando i volumi ordinati o coinvolgendo il fornitore nello sviluppo prodotto/analisi del valore)","Cambiare immediatamente fornitore","Mantenere lo status quo senza alcun intervento"],ans:1,exp:"Nelle celle 1-2-4 il fornitore è molto attrattivo ma la relazione è ancora debole: la strategia è investire per rafforzare il legame e il coinvolgimento tecnico."},
+      {id:127,sec:"F",num:false,q:"Qual è la differenza sostanziale tra Vendor Managed Inventory (VMI) e Continuous Replenishment (CR)?",opts:["Nel VMI il cliente condivide con il fornitore le proprie previsioni di vendita e i livelli di scorta, mentre nel CR il cliente invia al fornitore i dati POS sulle vendite reali affinché sia il fornitore stesso a elaborare le previsioni","Nel CR la merce resta di proprietà del fornitore fino al prelievo, mentre nel VMI non vi è alcuno scambio informativo","Il VMI si applica solo ai prodotti innovativi, mentre il CR si applica solo alle materie prime","Non esiste alcuna differenza: sono due sigle diverse per indicare lo stesso software"],ans:0,exp:"Nel VMI è il cliente a trasmettere le proprie previsioni di vendita; nel CR il cliente trasmette direttamente i dati POS (sell-out) e il fornitore elabora autonomamente le previsioni."},
+      {id:128,sec:"F",num:false,q:"Qual è il principale limite teorico evidenziato dagli studiosi per il Continuous Replenishment (CR) rispetto al VMI?",opts:["L'impossibilità di utilizzare codici a barre nei punti vendita","Il fatto che le previsioni di vendita vengono elaborate a monte dal fornitore anziché dai membri a valle che conoscono meglio le dinamiche del mercato finale","L'aumento esponenziale degli errori umani di data entry","L'impossibilità di ridurre l'effetto Forrester"],ans:1,exp:"Nel CR il fornitore elabora il forecast pur essendo più lontano dal consumatore finale rispetto al retailer, che conosce meglio promozioni locali e trend di negozio."},
+      {id:129,sec:"F",num:false,q:"Come funziona il «conto deposito» (Consignment Stock) e in cosa differisce dal Continuous Replenishment?",opts:["Il fornitore invia la merce presso il deposito del cliente mantenendone la proprietà fino al momento del prelievo; a differenza del CR, il fornitore riceve i dati relativi ai prelievi dal magazzino anziché i dati POS delle vendite ai consumatori","Il cliente paga la merce in anticipo prima che lasci lo stabilimento del fornitore","Il fornitore consegna la merce solo quando il cliente invia un ordine scritto tradizionale","Il conto deposito vieta al fornitore di monitorare il livello delle scorte presso il cliente"],ans:0,exp:"Nel Consignment Stock la proprietà della merce passa al cliente solo al momento del prelievo/utilizzo, e il flusso informativo riguarda i prelievi di magazzino anziché i dati POS."},
+      {id:130,sec:"F",num:false,q:"Nel modello CPFR (Collaborative Planning, Forecasting and Replenishment) sviluppato dal VICS nel 1998, quante sono le fasi di implementazione e quali sono le tre macro-aree in cui si articolano?",opts:["6 fasi articolate in Plan, Source e Make","9 fasi articolate nelle tre macro-aree Planning, Forecasting e Replenishment","4 fasi articolate in Raccolta dati, Scelta modello, Elaborazione e Controllo","3 fasi articolate in Sell-in, Sell-out e Stock-out"],ans:1,exp:"Il modello CPFR standard VICS si articola in 9 step raggruppati nelle tre macro-fasi: Planning (fasi 1–2), Forecasting (fasi 3–8) e Replenishment (fase 9)."},
+      {id:131,sec:"F",num:false,q:"All'interno di un deposito tradizionale (warehousing), quale attività incide maggiormente sui costi operativi del deposito (circa il 50%)?",opts:["Ricevimento della merce (15%)","Spedizione della merce ai clienti (15%)","Stoccaggio fisico (20%)","Prelievo della merce dai punti di stoccaggio / Picking (50%)"],ans:3,exp:"Il picking (prelievo frazionato delle referenze per preparare gli ordini) è l'attività più labor-intensive e assorbe circa il 50% dei costi operativi di magazzino."},
+      {id:132,sec:"F",num:false,q:"A cosa serve lo «spaghetti chart» nell'analisi delle attività di stoccaggio e movimentazione in un deposito o stabilimento?",opts:["A calcolare il lotto economico di riordino delle materie prime","A mappare visivamente gli spostamenti degli operatori all'interno del plant per evidenziare inefficienze, misurare i metri percorsi e riprogettare i percorsi in modo più razionale","A pianificare i turni dei trasportatori su gomma a carico parziale","A verificare la qualità delle materie prime in accettazione"],ans:1,exp:"Lo spaghetti chart traccia sulla planimetria le traiettorie fisiche di operatori e materiali per individuare incroci, ritorni a vuoto e sprechi di movimentazione."},
+      {id:133,sec:"F",num:false,q:"Qual è la differenza funzionale tra un Centro di Consolidamento (Ce.Ra.) e un Centro di Smistamento?",opts:["Il Ce.Ra. raggruppa piccole consegne provenienti da diversi fornitori di prodotti uguali per formare grandi carichi verso più clienti; il Centro di Smistamento suddivide grandi quantità provenienti da un fornitore in piccole consegne per clienti localizzati in un'area limitata","Il Ce.Ra. opera esclusivamente per un solo cliente, mentre il Centro di Smistamento opera per un solo fornitore","Il Ce.Ra. è un magazzino di stoccaggio di lungo termine, mentre il Centro di Smistamento è un impianto produttivo","Non c'è alcuna differenza tra le due tipologie di deposito"],ans:0,exp:"Il Centro di Raccolta/Consolidamento (Ce.Ra.) aggrega piccoli lotti di prodotti omogenei in carichi completi; il Centro di Smistamento (break-bulk) fraziona grandi carichi verso destinazioni locali."},
+      {id:134,sec:"F",num:false,q:"Nel cross-docking tramite Transit Point, qual è il tempo massimo tipico di permanenza della merce e quando è possibile bypassare completamente l'area di picking/sorting?",opts:["Permanenza fino a 30 giorni; si bypassa il picking quando i prodotti sono fragili","Permanenza fino a 12-15 ore al massimo; si bypassa il picking/sorting quando i bancali arrivano già predisposti dallo stesso fornitore per ciascun singolo cliente","Permanenza di almeno una settimana; si bypassa il picking solo per il trasporto navale","Permanenza di 48 ore; il picking non può mai essere bypassato"],ans:1,exp:"Nel Transit Point la merce sosta al massimo 12–15 ore senza stoccaggio; se i pallet sono già pre-allestiti per punto vendita dal fornitore (pre-allocated cross-docking), si salta anche il sorting."},
+      {id:135,sec:"F",num:false,q:"Quale condizione economica deve essere verificata affinché l'adozione del «transshipment» tra due depositi risulti conveniente?",opts:["La somma dei costi di gestione delle scorte nei due depositi con transshipment più i costi di trasporto tra i due depositi deve essere inferiore alla somma dei costi di gestione delle scorte nei due depositi senza transshipment","Il costo di trasporto tra i due depositi deve essere uguale a zero","I due depositi devono appartenere a due aziende concorrenti","La domanda nei due punti vendita deve essere identica in ogni periodo"],ans:0,exp:"Il transshipment è economicamente vantaggioso quando il risparmio sui costi di mantenimento e stock-out nei due depositi supera il costo aggiuntivo del trasporto laterale tra i depositi."},
+      {id:136,sec:"F",num:false,q:"Quale strategia distributiva è più indicata per prodotti a bassa rotazione, alto valore unitario, grande varietà di configurazioni e domanda imprevedibile?",opts:["Consegna diretta con stoccaggio decentralizzato presso i punti vendita","Consegna diretta con stoccaggio centralizzato presso il fornitore (Drop Shipping)","Consegna indiretta tramite numerosi depositi periferici","Delivery to stock su scaffale"],ans:1,exp:"Per articoli alto-vendenti di nicchia/alto valore e domanda erratica, il Drop Shipping evita di immobilizzare capitale in molteplici punti vendita sfruttando il risk pooling."},
+      {id:137,sec:"G",num:false,q:"Cos'è la «polizza di carico» (Bill of Lading) nel settore dei trasporti?",opts:["La fattura commerciale emessa dal fornitore per il pagamento delle materie prime","Il documento rappresentativo della merce caricata su una nave sulla base di un contratto di trasporto, contenente porto di imbarco/sbarco, data, vettore, descrizione/valore della merce e condizioni di resa","Il certificato di origine doganale rilasciato dalla Camera di Commercio","La polizza assicurativa obbligatoria per il trasporto su gomma a carico parziale"],ans:1,exp:"La Bill of Lading (B/L) è il titolo rappresentativo delle merci imbarcate nel trasporto marittimo e attesta l'avvenuta presa in carico da parte del vettore."},
+      {id:138,sec:"G",num:false,q:"Cosa consente di ottenere la tecnica della «matrice dei risparmi» e l'adozione del «giro del latte» (milk run)?",opts:["Di eliminare completamente i depositi centrali sostituendoli con il trasporto aereo","Di ottimizzare il routing e lo scheduling delle consegne massimizzando i risparmi chilometrici e consolidando in un unico mezzo a pieno carico le spedizioni destinate a più clienti (o i ritiri da più fornitori)","Di calcolare il punto di pareggio tra due stabilimenti produttivi","Di determinare il safety factor z per il livello di servizio desiderato"],ans:1,exp:"L'algoritmo di Clarke-Wright (matrice dei risparmi) accorpa tragitti punto-punto in giri multi-stop (milk run) per saturare i mezzi e ridurre i km percorsi."},
+      {id:139,sec:"G",num:false,q:"Nell'ambito degli Incoterms, quale differenza intercorre tra le rese navali FAS (Free Alongside Ship) e FOB (Free On Board)?",opts:["Nel FAS il fornitore è responsabile fino allo scarico della merce sulla banchina del porto (il carico sulla nave spetta al cliente), mentre nel FOB il fornitore è responsabile anche delle operazioni di carico della merce a bordo della nave","Nel FOB il cliente paga lo sdoganamento all'export, mentre nel FAS lo paga il fornitore","Il FAS si usa per il trasporto aereo, mentre il FOB per il trasporto ferroviario","Nel FOB il fornitore paga anche il trasporto principale e l'assicurazione fino al porto di destinazione"],ans:0,exp:"Con FAS (Franco Lungo Bordo) la consegna avviene sulla banchina sottobordo; con FOB (Franco a Bordo) il venditore sostiene costi e rischi fino al caricamento sulla nave."},
+      {id:140,sec:"G",num:false,q:"Sempre negli Incoterms, cosa distingue i termini CFR/CPT dai termini CIF/CIP?",opts:["Nei termini CFR e CPT il fornitore paga il trasporto principale ma non l'assicurazione della merce (a carico del cliente), mentre nei termini CIF e CIP il fornitore si fa carico anche dei costi di assicurazione della merce","Nei termini CIF e CIP il cliente ha la massima responsabilità fin dallo stabilimento del fornitore","CFR e CIF si usano per il trasporto stradale, mentre CPT e CIP si usano solo per il trasporto navale","Nei termini CIF e CIP il fornitore paga anche i dazi di importazione nel paese di destinazione"],ans:0,exp:"La lettera 'I' in CIF e CIP indica Insurance: oltre al trasporto principale pagato (come in CFR/CPT), il venditore stipula anche la copertura assicurativa."},
+      {id:141,sec:"G",num:false,q:"Qual è l'unica differenza tra i termini Incoterms DDU (Delivered Duty Unpaid) e DDP (Delivered Duty Paid)?",opts:["Nel DDP il fornitore sostiene tutti i costi e rischi inclusi lo sdoganamento e le tasse di importazione nel paese di destinazione, mentre nel DDU la documentazione doganale e le tasse di importazione sono a carico del cliente","Il DDU si applica solo via nave, mentre il DDP si applica solo via aereo","Nel DDU il trasporto principale è pagato dal cliente","Nel DDP l'assicurazione della merce è a carico del cliente"],ans:0,exp:"Il DDP rappresenta il massimo livello di obbligazione per il venditore, che si fa carico anche dello sdoganamento all'importazione e dei relativi dazi/tasse."},
+      {id:142,sec:"G",num:false,q:"Nella logistica inversa, cosa distingue le opzioni di ripristino «Rinnovo (Refurbish)», «Cannibalizzazione» e «Riciclo»?",opts:["Il rinnovo riporta il prodotto a livelli qualitativi superiori al nuovo; la cannibalizzazione fonde i materiali; il riciclo rivende il prodotto intatto","Il rinnovo (refurbish) ripristina l'uso del prodotto ma a livelli qualitativi/prestazionali inferiori al nuovo; la cannibalizzazione estrae parti funzionanti di un prodotto per riutilizzarle in un altro; il riciclo recupera il valore dei materiali costituenti","Sono tre sinonimi per indicare lo smaltimento in discarica","La cannibalizzazione si applica solo ai resi da produzione, mentre il rinnovo solo ai resi da distribuzione"],ans:1,exp:"Nella gerarchia del recupero: Refurbish riporta a funzionalità accettabile (< nuovo); Cannibalizzazione recupera singoli componenti funzionanti; Riciclo recupera la materia prima."},
+      {id:143,sec:"G",num:false,q:"Nella gestione dei resi, qual è il vantaggio principale di un network decentralizzato con «preponement» (anticipo della valutazione dei resi nei punti vendita)?",opts:["Elimina ogni lavoro aggiuntivo per il personale dei punti vendita","Riduce i tempi di risposta ai clienti identificando subito i prodotti intatti (subito rivendibili) o irrimediabilmente guasti (da scartare), accorciando così le code presso l'unità centrale di test","Massimizza le economie di scala centralizzando tutti i test in un unico polo nazionale","Riduce a zero i costi di trasporto dei resi"],ans:1,exp:"Anticipando il filtraggio (gatekeeping/preponement) nei punti vendita si evitano trasporti inutili verso il centro di test e si accelera sia la rimessa in vendita sia il rimborso al cliente."},
+      {id:144,sec:"H",num:false,q:"Nel framework della Triple Bottom Line (1998), quali sono le tre dimensioni complementari che un'impresa deve massimizzare simultaneamente e cosa accade combinando solo economia e ambiente?",opts:["Profit, Planet e People; combinando solo economia e ambiente si migliora l'efficienza energetica e la tecnologia green, ma non si escludono effetti negativi sulla sostenibilità sociale","Costo, Qualità e Tempo; combinando economia e ambiente si ottiene sempre il commercio equosolidale","Environment, Social e Governance; combinando economia e ambiente si garantisce sempre la crescita economica","Riduzione, Riuso e Riciclo; combinando economia e ambiente si elimina qualsiasi impatto ambientale"],ans:0,exp:"La Triple Bottom Line integra le 3P (Profit, Planet, People); l'intersezione tra sola dimensione economica e ambientale genera eco-efficienza ma non garantisce l'equità sociale."},
+      {id:145,sec:"H",num:false,q:"Cos'è il GRI (Global Reporting Initiative) e su quali categorie di performance si articola la sua struttura di reporting?",opts:["È una certificazione obbligatoria per gli edifici sostenibili divisa in acqua, aria e suolo","È una organizzazione non-profit che promuove un modello standard di reportistica di sostenibilità articolato in tre categorie di performance: Economica, Sociale e Ambientale","È un software ERP per il calcolo delle emissioni di CO2 nei trasporti","È un'eco-etichetta dedicata esclusivamente alla pesca sostenibile"],ans:1,exp:"Il GRI definisce gli standard internazionali più diffusi per il bilancio di sostenibilità secondo le tre dimensioni Economica, Sociale e Ambientale."},
+      {id:146,sec:"H",num:false,q:"Qual è l'ambito di applicazione delle certificazioni SA 8000, OHSAS 18001 e LEED?",opts:["SA 8000 riguarda aspetti sociali ed etici (lavoro minorile, lavoro forzato, diritti); OHSAS 18001 riguarda salute e sicurezza dei lavoratori; LEED riguarda la sostenibilità energetica e ambientale degli edifici lungo il loro ciclo di vita","SA 8000 riguarda l'efficienza energetica; OHSAS 18001 riguarda la gestione ambientale; LEED riguarda la tracciabilità del cacao","Tutte e tre sono certificazioni di qualità del prodotto finito","Sono standard obbligatori per ottenere la certificazione B-Corp"],ans:0,exp:"SA 8000 certifica la responsabilità sociale (Social Accountability), OHSAS 18001 (ora ISO 45001) la sicurezza sul lavoro e LEED la sostenibilità degli edifici."},
+      {id:147,sec:"H",num:false,q:"Cosa si intende per «greenwashing» nelle pratiche di approvvigionamento e marketing?",opts:["Il lavaggio industriale ecologico dei contenitori riutilizzabili in un circuito chiuso","Un ambientalismo di facciata in cui l'azienda investe più nel miglioramento della propria immagine \"green\" (es. tramite etichette di bassa qualità) che nell'implementazione reale di pratiche sostenibili nella supply chain","La certificazione dell'impronta carbonica rilasciata dal Carbon Trust","La compensazione delle emissioni tramite impianti eolici"],ans:1,exp:"Il greenwashing consiste nel comunicare un'immagine ecologica ingannevole o sproporzionata rispetto al reale impegno operativo lungo la filiera."},
+      {id:148,sec:"H",num:false,q:"Nel «Green Warehousing», perché si preferiscono edifici di maggiori dimensioni e layout innovativi a U con banchine di carico e scarico sullo stesso lato o lati opposti del semicerchio?",opts:["Per aumentare il numero di carrelli elevatori a combustione interna","Perché edifici più grandi sono energeticamente più efficienti riducendo la dispersione termica verso l'esterno e il layout a U minimizza le perdite di calore durante le operazioni di carico/scarico","Per evitare di dover installare sistemi di illuminazione a LED","Per eliminare la suddivisione in aree a temperatura differenziata"],ans:1,exp:"Volumi ampi hanno un miglior rapporto superficie/volume (minori dispersioni termiche) e il layout a U concentra le baie limitando correnti d'aria e perdite energetiche."},
+      {id:149,sec:"H",num:false,q:"Quali sono i cinque accorgimenti principali per sviluppare il «Green Packaging»?",opts:["Ridurre (imballi più leggeri/meno voluminosi), Riciclare, Riutilizzare, Diminuire le sostanze nocive allo smaltimento e Utilizzare materiali compostabili o biodegradabili","Aumentare lo spessore del cartone, usare plastica vergine, sigillare termicamente, etichettare a colori e incenerire","Usare solo imballi metallici, evitare il riuso, aumentare il volume, eliminare i codici a barre e stoccare all'aperto","Ridurre i costi di trasporto, aumentare le scorte di sicurezza, usare il cross-docking, applicare il VMI e adottare l'EDI"],ans:0,exp:"Le 5 leve del Green Packaging agiscono su riduzione di peso/volume, riciclabilità, riutilizzo in circuito chiuso, riduzione di sostanze tossiche e biodegradabilità."},
+      {id:150,sec:"H",num:false,q:"Nel «Butterfly Diagram» dell'economia circolare, qual è la differenza tra cicli biologici (lato sinistro) e cicli tecnici (lato destro)?",opts:["I cicli biologici riguardano nutrienti organici non tossici progettati per rientrare nella biosfera o generare energia (digestione anaerobica), mentre i cicli tecnici riguardano materiali non biodegradabili il cui valore viene preservato tramite riuso, riparazione, rigenerazione e riciclo","I cicli biologici seguono il modello lineare cradle-to-grave, mentre i cicli tecnici seguono il modello cradle-to-cradle","I cicli tecnici si applicano solo al settore alimentare, mentre i cicli biologici all'automotive","Non vi è differenza: entrambi prevedono l'incenerimento immediato dei rifiuti"],ans:0,exp:"Il diagramma a farfalla della Ellen MacArthur Foundation distingue i flussi rigenerativi biologici (biosfera) dai flussi restaurativi tecnici (tecnosfera)."},
+      {id:151,sec:"H",num:false,q:"Nella gerarchia delle «Strategie Circolari 10R» (in ordine di circolarità decrescente), qual è la differenza tra «Rigenerare», «Riproporre» e «Riciclare»?",opts:["Rigenerare usa parti scartate per produrre articoli con le stesse funzionalità (es. Renault); Riproporre recupera parti scartate per un nuovo prodotto con funzionalità differenti (es. borse Freitag da teloni); Riciclare processa i materiali per ottenerne altri con proprietà uguali, minori (downcycling) o migliori (upcycling)","Rigenerare corrisponde al recupero energetico nei termovalorizzatori; Riproporre equivale a riparare; Riciclare significa rifiutare il prodotto","Il riciclo ha un livello di circolarità e innovazione superiore al rifiutare e al ripensare","Downcycling e upcycling sono sinonimi di riparazione"],ans:0,exp:"Nella scala 10R: Remanufacture (Rigenerare) mantiene la funzione originaria; Repurpose (Riproporre) cambia funzione d'uso; Recycle (Riciclare) recupera il materiale."},
+      {id:152,sec:"H",num:false,q:"Quali sono le quattro fasi della metodologia Life Cycle Assessment (LCA)?",opts:["Plan, Do, Check, Act","1) Definizione dello scopo, obiettivo e ambito; 2) Analisi dell'inventario (raccolta dati su materiali, energia ed emissioni); 3) Valutazione degli impatti ambientali; 4) Interpretazione dei risultati e miglioramento","1) Estrazione materie prime; 2) Produzione; 3) Consumo; 4) Discarica","1) Qualifica fornitori; 2) Negoziazione; 3) Evasione ordini; 4) Vendor rating"],ans:1,exp:"Secondo le norme ISO 14040/14044, l'LCA si articola in: Goal & Scope Definition, Life Cycle Inventory (LCI), Life Cycle Impact Assessment (LCIA) e Interpretation."},
+      {id:153,sec:"H",num:false,q:"Nell'evoluzione dei sistemi informativi per il Supply Chain Management (quattro fasi), cosa caratterizza la Fase 4 rispetto alla Fase 3?",opts:["Nella Fase 4 si introduce per la prima volta il calcolo dell'MRP","Nella Fase 4 si rompe la catena del valore lineare e si realizza informaticamente la visione della «piazza», creando ecosistemi cooperativi con condivisione dei dati tra tutti gli attori del network e intelligenza collettiva","Nella Fase 4 i processi tornano indipendenti per evitare rischi informatici","Nella Fase 4 si eliminano tutti i sistemi specialistici di logistica"],ans:1,exp:"Nella Fase 4 si passa dalla linearità cliente-fornitore a piattaforme reticolari collaborative ('piazza digitale') con visibilità condivisa end-to-end."},
+      {id:154,sec:"H",num:false,q:"Nella «Matrice dell'orlo del caos» (che incrocia continuità/maturità dei processi sull'asse x e discontinuità/strutturazione dei sistemi informativi sull'asse y), quali rischi corrono le aziende posizionate nello «Stallo strutturale» e nella «Frenesia informativa»?",opts:["Nello Stallo strutturale c'è pericolo di estinzione per fossilizzazione (processi rigidi e strumenti chiusi minacciati dalle perturbazioni), mentre nella Frenesia informativa c'è pericolo di estinzione per disgregazione (processi destrutturati e strumenti informali)","Entrambe rappresentano la configurazione ideale di opportunità evolutiva","Lo Stallo strutturale indica assenza totale di sistemi informativi, mentre la Frenesia informativa indica eccesso di formalizzazione","Non comportano alcun rischio competitivo nel lungo periodo"],ans:0,exp:"Troppa rigidità porta allo stallo strutturale (fossilizzazione); troppa destrutturazione porta alla frenesia informativa (disgregazione). L'equilibrio dinamico sta sull'orlo del caos."},
+      {id:155,sec:"H",num:false,q:"Tra le tre leve di intervento per gestire la complessità aziendale (risposta strategica, gestionale e organizzativa), quali quattro caratteristiche definiscono la «risposta organizzativa»?",opts:["Separazione, allineamento, coesione e controllo","Interconnessione (organizzazione circolare), Ridondanza (organizzazione olografica), Condivisione (organizzazione cellulare tramite sistema informativo) e Riconfigurazione (organizzazione olonica)","Efficacia, efficienza, flessibilità e puntualità","Centralizzazione, decentralizzazione, outsourcing e offshoring"],ans:1,exp:"I quattro pilastri della risposta organizzativa alla complessità sono Interconnessione, Ridondanza, Condivisione e Riconfigurazione (impresa olonico-virtuale)."},
+      {id:156,sec:"I",num:true,q:"(Esercizio su Takt Time) Una linea di assemblaggio lavora su 1 turno giornaliero di 8 ore (480 minuti). Durante il turno sono previste due pause sindacali da 15 minuti ciascuna e 20 minuti di manutenzione programmata, mentre in media si verificano 25 minuti di set-up e guasti non programmati. Se la domanda media giornaliera prevista è di 215 pezzi, qual è il Takt Time della linea?",opts:["2,00 minuti/pezzo (120 secondi/pezzo)","1,88 minuti/pezzo (113 secondi/pezzo)","2,23 minuti/pezzo (134 secondi/pezzo)","2,09 minuti/pezzo (125,5 secondi/pezzo)","Nessuna delle precedenti"],ans:0,exp:"Tempo disponibile = 480 − (2×15) − 20 = 430 min (set-up e guasti non si detraggono). Takt Time = 430 / 215 = 2,00 minuti/pezzo = 120 secondi/pezzo."},
+      {id:157,sec:"I",num:true,q:"(Esercizio su MPS e Livellamento) Un'azienda pianifica la produzione di un articolo su un orizzonte di 4 periodi con le seguenti previsioni di vendita: p(1) = 40, p(2) = 55, p(3) = 45, p(4) = 60. La disponibilità iniziale a magazzino è d(0) = 20 pezzi e si desidera mantenere una scorta di sicurezza costante SS = 10 pezzi. Applicando la formula della strategia a livellamento con scorta di sicurezza, quale quantità costante MPS(i) deve essere prodotta in ciascun periodo?",opts:["45 pezzi/periodo","47,5 pezzi/periodo","50 pezzi/periodo","52,5 pezzi/periodo","Nessuna delle precedenti"],ans:1,exp:"Fabbisogno totale = ∑p(i) = 40+55+45+60 = 200 pz. MPS(i) = [∑p(i) + SS − d(0)] / N = (200 + 10 − 20) / 4 = 190 / 4 = 47,5 pezzi/periodo."},
+      {id:158,sec:"I",num:true,q:"(Esercizio su Available to Promise - ATP) Nel Piano Principale di Produzione di un prodotto finito, la disponibilità iniziale è d(0) = 15 pezzi. Gli ordini MPS pianificati sono: MPS(1) = 50, MPS(2) = 0, MPS(3) = 60, MPS(4) = 0. Gli ordini già acquisiti dai clienti sono: ordini(1) = 30, ordini(2) = 20, ordini(3) = 25, ordini(4) = 10. Quali sono i valori corretti di ATP(1) e ATP(3)?",opts:["ATP(1) = 15 e ATP(3) = 25","ATP(1) = 35 e ATP(3) = 35","ATP(1) = 20 e ATP(3) = 40","ATP(1) = 15 e ATP(3) = 40","Nessuna delle precedenti"],ans:0,exp:"ATP(1) = d(0) + MPS(1) − [ordini(1)+ordini(2)] = 15 + 50 − (30+20) = 15 pz. ATP(3) = MPS(3) − [ordini(3)+ordini(4)] = 60 − (25+10) = 25 pz."},
+      {id:159,sec:"I",num:true,q:"(Esercizio su MRP e Nettificazione) Per un componente X il fabbisogno lordo nel periodo 4 è FL(4) = 120 pezzi. La giacenza alla fine del periodo 3 è G(3) = 35 pezzi e nel periodo 4 è previsto un ordine aperto in arrivo di OA(4) = 25 pezzi. Sapendo che il lead time di fornitura del componente X è di 2 periodi e che si adotta un lead time di sicurezza di 1 periodo, quanto vale il fabbisogno netto nel periodo 4 e in quale periodo deve essere lanciato l'ordine pianificato?",opts:["Fabbisogno netto = 60 pezzi; ordine pianificato lanciato nel periodo 2","Fabbisogno netto = 60 pezzi; ordine pianificato lanciato nel periodo 1","Fabbisogno netto = 85 pezzi; ordine pianificato lanciato nel periodo 1","Fabbisogno netto = 60 pezzi; ordine pianificato lanciato nel periodo 4","Nessuna delle precedenti"],ans:1,exp:"FN(4) = FL(4) − G(3) − OA(4) = 120 − 35 − 25 = 60 pz. Anticipando di LT + LT_sic = 2 + 1 = 3 periodi, l'ordine va lanciato nel periodo 4 − 3 = 1."},
+      {id:160,sec:"I",num:true,q:"(Esercizio su EOQ e TBO) Un materiale ha una domanda annua Da = 1.600 unità, un costo di preparazione dell'ordine cp = 50 €, un prezzo unitario p = 20 € e un tasso di mantenimento a scorta i = 10%. Quali sono rispettivamente il lotto economico (EOQ) e l'intervallo economico tra due ordini (TBO) espresso in mesi (su base 12 mesi/anno)?",opts:["EOQ = 200 unità; TBO = 1,5 mesi","EOQ = 283 unità; TBO = 2,12 mesi","EOQ = 400 unità; TBO = 3,0 mesi","EOQ = 283 unità; TBO = 0,18 mesi","Nessuna delle precedenti"],ans:1,exp:"EOQ = √(2 · 1.600 · 50 / (20 · 0,10)) = √80.000 ≈ 282,84 → 283 unità. TBO = (282,84 / 1.600) × 12 mesi = 2,12 mesi."},
+      {id:161,sec:"I",num:true,q:"(Esercizio su Rough-Cut Capacity Planning — Metodo CPOF) Un'azienda produce nel periodo 1 un volume MPS(1) = 200 unità del prodotto K, il cui tempo standard totale è tk = 1,5 ore/unità. Dai dati storici risulta che il centro di lavorazione Fresatura assorbe una quota aggregata fj = 40% del carico totale. Qual è la capacità produttiva allocata al centro Fresatura nel periodo 1?",opts:["300 ore","120 ore","80 ore","500 ore","Nessuna delle precedenti"],ans:1,exp:"Carico totale = MPS(1) · tk = 200 × 1,5 = 300 ore. Capacità Fresatura = 300 × 0,40 = 120 ore."},
+      {id:162,sec:"I",num:true,q:"(Esercizio su Sequencing — Critical Ratio) Al giorno 20 un centro di lavoro deve scegliere quale ordine processare per primo secondo la regola del Critical Ratio (CR). L'ordine Alfa ha data di consegna al giorno 32 e tempo di lavorazione residuo di 8 giorni; l'ordine Beta ha data di consegna al giorno 26 e tempo di lavorazione residuo di 10 giorni; l'ordine Gamma ha data di consegna al giorno 35 e tempo di lavorazione residuo di 15 giorni. Quale ordine ha la massima priorità secondo il CR e in quale stato si trova?",opts:["Ordine Alfa (CR = 1,5), in anticipo sul programma","Ordine Beta (CR = 0,6), in ritardo rispetto al programma","Ordine Gamma (CR = 1,0), perfettamente in linea con il programma","Ordine Beta (CR = 1,67), in anticipo sul programma","Nessuna delle precedenti"],ans:1,exp:"CR_Alfa = (32−20)/8 = 1,50; CR_Beta = (26−20)/10 = 0,60; CR_Gamma = (35−20)/15 = 1,00. Ha priorità massima il CR più basso: Beta (CR = 0,6 < 1, in ritardo)."},
+      {id:163,sec:"I",num:true,q:"(Esercizio su Centro di Massa / Distanza Pesata) Un'impresa deve individuare il centro di massa per un nuovo deposito che serve due punti: il Fornitore 1 situato alle coordinate (10, 20) con massa trasportata pari a 300 e il Cliente 1 situato alle coordinate (50, 60) con massa trasportata pari a 100. Quali sono le coordinate (xcm, ycm) del centro di massa?",opts:["(30, 40)","(20, 30)","(40, 50)","(15, 25)","Nessuna delle precedenti"],ans:1,exp:"x_cm = (10×300 + 50×100)/(300+100) = 8.000/400 = 20; y_cm = (20×300 + 60×100)/400 = 12.000/400 = 30 → (20, 30)."},
+      {id:164,sec:"I",num:true,q:"(Esercizio su Effetto Leva degli Acquisti) Un'azienda manifatturiera presenta un fatturato di 10.000.000 € e un margine operativo di 800.000 € (ROS = 8%). Se l'ufficio acquisti riesce a ottenere un risparmio sui costi dei materiali pari a 120.000 € a parità di altre condizioni, di quanto dovrebbe aumentare il fatturato per generare lo stesso incremento di margine operativo?",opts:["960.000 €","1.500.000 €","120.000 €","1.200.000 €","Nessuna delle precedenti"],ans:1,exp:"ΔFatturato = ΔMargine / ROS = 120.000 € / 0,08 = 1.500.000 €."},
+      {id:165,sec:"I",num:true,q:"(Esercizio su Total Cost of Ownership - TCO) Per l'acquisto di 1.000 tonnellate di materia prima, il Fornitore X offre un prezzo unitario netto di 100 €/t, costi logistici pari a 12.000 €, costi accessori di smaltimento impurità pari a 5.000 € e un coefficiente di difettosità del prodotto finito pari al 104% (+4% difetti). Il Fornitore Y offre un prezzo unitario netto di 105 €/t, costi logistici pari a 10.000 €, costi accessori nulli e un coefficiente di qualità ottimo pari al 100%. Quale fornitore risulta più conveniente secondo il TCO e a quanto ammonta il suo costo totale?",opts:["Fornitore X con TCO = 117.000 €","Fornitore Y con TCO = 115.000 €","Fornitore X con TCO = 121.680 €","Fornitore Y con TCO = 119.600 €","Nessuna delle precedenti"],ans:1,exp:"TCO_X = (1.000×100 + 12.000 + 5.000) × 1,04 = 117.000 × 1,04 = 121.680 €. TCO_Y = (1.000×105 + 10.000) × 1,00 = 115.000 €. Conviene Y (115.000 €)."}
+    ];
+
+    const STORAGE_KEY = "quiz_opsl_state_v1";
+    const THEME_KEY = "quiz_opsl_theme_v1";
+
+    let state = {
+      history: {}, // { [id]: { correct: boolean, lastChoice: number } }
+      flagged: {}  // { [id]: true }
+    };
+
+    let session = {
+      questions: [],
+      index: 0,
+      answers: {}, // { [idx]: { chosenOrigIdx: number, isCorrect: boolean } }
+      instant: true,
+      isExam: false,
+      seconds: 0,
+      maxSeconds: 0,
+      timerId: null
+    };
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && typeof saved === "object") {
+          state.history = saved.history || {};
+          state.flagged = saved.flagged || {};
+        }
+      } catch (e) {}
+      if (localStorage.getItem(THEME_KEY) === "light") {
+        document.body.classList.add("light");
+      }
+      updateThemeBtn();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("light");
+      localStorage.setItem(THEME_KEY, document.body.classList.contains("light") ? "light" : "dark");
+      updateThemeBtn();
+    }
+
+    function updateThemeBtn() {
+      document.getElementById("btnTheme").textContent = document.body.classList.contains("light") ? "🌙 Scuro" : "☀️ Chiaro";
+    }
+
+    function resetProgress() {
+      if (!confirm("Vuoi davvero azzerare tutte le statistiche, gli errori salvati e i segnalibri?")) return;
+      state = { history: {}, flagged: {} };
+      saveState();
+      renderHome();
+    }
+
+    function initSelects() {
+      const sel1 = document.getElementById("filterSection");
+      const sel2 = document.getElementById("catSection");
+      Object.entries(SECTIONS).forEach(([k, v]) => {
+        const opt1 = document.createElement("option");
+        opt1.value = k;
+        opt1.textContent = v;
+        sel1.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = k;
+        opt2.textContent = v;
+        sel2.appendChild(opt2);
+      });
+    }
+
+    function showView(name) {
+      stopTimer();
+      ["viewHome", "viewQuiz", "viewSummary", "viewCatalog"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      if (name === "home") {
+        document.getElementById("viewHome").classList.remove("hidden");
+        renderHome();
+      } else if (name === "quiz") {
+        document.getElementById("viewQuiz").classList.remove("hidden");
+      } else if (name === "summary") {
+        document.getElementById("viewSummary").classList.remove("hidden");
+      } else if (name === "catalog") {
+        document.getElementById("viewCatalog").classList.remove("hidden");
+        renderCatalog();
+      }
+    }
+
+    function renderHome() {
+      const total = QUESTIONS.length;
+      const answeredIds = Object.keys(state.history);
+      const completed = answeredIds.length;
+      const correct = answeredIds.filter(id => state.history[id].correct).length;
+      const wrong = answeredIds.filter(id => !state.history[id].correct).length;
+      const acc = completed > 0 ? Math.round((correct / completed) * 100) : 0;
+
+      document.getElementById("errCountBtn").textContent = wrong;
+
+      document.getElementById("statsGrid").innerHTML = `
+        <div class="stat-card">
+          <div class="label">Quesiti Totali</div>
+          <div class="value">${total}</div>
+          <div class="sub">70 Esame + 95 Appunti</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Svolti</div>
+          <div class="value">${completed} <span style="font-size:1rem;color:var(--text-muted)">/ ${total}</span></div>
+          <div class="sub">${Math.round((completed / total) * 100)}% del programma</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Precisione</div>
+          <div class="value" style="color:var(--success)">${acc}%</div>
+          <div class="sub">${correct} corrette su ${completed}</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Da Ripassare</div>
+          <div class="value" style="color:var(--danger)">${wrong}</div>
+          <div class="sub">${Object.keys(state.flagged).length} segnalibri</div>
+        </div>
+      `;
+
+      const grid = document.getElementById("sectionsGrid");
+      grid.innerHTML = "";
+      Object.entries(SECTIONS).forEach(([secKey, secTitle]) => {
+        const qs = QUESTIONS.filter(q => q.sec === secKey);
+        const done = qs.filter(q => state.history[q.id]).length;
+        const ok = qs.filter(q => state.history[q.id] && state.history[q.id].correct).length;
+        const pct = qs.length ? Math.round((done / qs.length) * 100) : 0;
+
+        const div = document.createElement("div");
+        div.className = "sec-item";
+        div.innerHTML = `
+          <div class="sec-title">${secTitle}</div>
+          <div>
+            <div class="sec-meta">
+              <span>${done}/${qs.length} svolti (${ok} ok)</span>
+              <span>${pct}%</span>
+            </div>
+            <div class="progress-bar" style="margin-top:6px;">
+              <div class="progress-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+        div.onclick = () => {
+          document.getElementById("filterSource").value = "all";
+          document.getElementById("filterSection").value = secKey;
+          document.getElementById("filterStatus").value = "all";
+          startQuiz("custom");
+        };
+        grid.appendChild(div);
+      });
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startQuiz(mode) {
+      let pool = [...QUESTIONS];
+      const src = document.getElementById("filterSource").value;
+      const sec = document.getElementById("filterSection").value;
+      const st = document.getElementById("filterStatus").value;
+      const shuffleQ = document.getElementById("chkShuffleQ").checked;
+      const shuffleOpt = document.getElementById("chkShuffleOpt").checked;
+      const instant = document.getElementById("chkInstant").checked;
+
+      if (mode === "errors") {
+        pool = pool.filter(q => state.history[q.id] && !state.history[q.id].correct);
+        if (!pool.length) {
+          alert("Nessun errore salvato da ripassare! Ottimo lavoro.");
+          return;
+        }
+      } else if (mode === "exam") {
+        pool = shuffle(pool).slice(0, 30);
+      } else {
+        if (src === "orig") pool = pool.filter(q => q.id <= 70);
+        if (src === "notes") pool = pool.filter(q => q.id > 70);
+        if (src === "num") pool = pool.filter(q => q.num);
+        if (sec !== "all") pool = pool.filter(q => q.sec === sec);
+        if (st === "unanswered") pool = pool.filter(q => !state.history[q.id]);
+        if (st === "wrong") pool = pool.filter(q => state.history[q.id] && !state.history[q.id].correct);
+        if (st === "flagged") pool = pool.filter(q => state.flagged[q.id]);
+        if (shuffleQ) pool = shuffle(pool);
+      }
+
+      if (!pool.length) {
+        alert("Nessun quesito corrisponde ai filtri selezionati.");
+        return;
+      }
+
+      const prepared = pool.map(q => {
+        const mappedOpts = q.opts.map((text, idx) => ({ text, origIdx: idx }));
+        return {
+          ...q,
+          displayOpts: (shuffleOpt && mode !== "exam") ? shuffle(mappedOpts) : mappedOpts
+        };
+      });
+
+      session = {
+        questions: prepared,
+        index: 0,
+        answers: {},
+        instant: mode === "exam" ? false : instant,
+        isExam: mode === "exam",
+        seconds: 0,
+        maxSeconds: mode === "exam" ? 45 * 60 : 0,
+        timerId: null
+      };
+
+      showView("quiz");
+      startTimer();
+      renderQuestion();
+    }
+
+    function startTimer() {
+      stopTimer();
+      updateTimerLabel();
+      session.timerId = setInterval(() => {
+        session.seconds++;
+        updateTimerLabel();
+        if (session.isExam && session.seconds >= session.maxSeconds) {
+          alert("Tempo scaduto per la simulazione d'esame!");
+          finishQuiz();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (session.timerId) {
+        clearInterval(session.timerId);
+        session.timerId = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function updateTimerLabel() {
+      const el = document.getElementById("quizTimer");
+      if (session.isExam) {
+        const rem = Math.max(0, session.maxSeconds - session.seconds);
+        el.textContent = `⏳ ${formatTime(rem)}`;
+      } else {
+        el.textContent = `⏱️ ${formatTime(session.seconds)}`;
+      }
+    }
+
+    function renderQuestion() {
+      const q = session.questions[session.index];
+      const total = session.questions.length;
+      const ansObj = session.answers[session.index];
+
+      document.getElementById("quizProgressFill").style.width = `${((session.index + 1) / total) * 100}%`;
+
+      const srcBadge = q.id <= 70
+        ? `<span class="badge orig">Originale d'Esame #${q.id}</span>`
+        : `<span class="badge notes">Appunti #${q.id}</span>`;
+      const numBadge = q.num ? `<span class="badge num">Esercizio / Tabella</span>` : "";
+
+      document.getElementById("quizBadges").innerHTML = `
+        <span class="badge">Quesito ${session.index + 1} di ${total}</span>
+        ${srcBadge}
+        ${numBadge}
+        <span class="badge">${SECTIONS[q.sec]}</span>
+      `;
+
+      const btnFlag = document.getElementById("btnFlag");
+      btnFlag.textContent = state.flagged[q.id] ? "🔖 Salvato" : "🔖 Segnalibro";
+
+      document.getElementById("questionText").textContent = `Domanda ${q.id}. ${q.q}`;
+      document.getElementById("questionTableWrap").innerHTML = q.table || "";
+
+      const letters = ["A", "B", "C", "D", "E", "F"];
+      const optList = document.getElementById("optionsList");
+      optList.innerHTML = "";
+
+      q.displayOpts.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        if (ansObj) {
+          if (session.instant) {
+            btn.disabled = true;
+            if (opt.origIdx === q.ans) btn.classList.add("correct");
+            else if (opt.origIdx === ansObj.chosenOrigIdx) btn.classList.add("wrong");
+          } else {
+            if (opt.origIdx === ansObj.chosenOrigIdx) btn.classList.add("selected");
+          }
+        }
+        btn.innerHTML = `<span class="opt-key">${letters[i]}</span><span>${opt.text}</span>`;
+        btn.onclick = () => selectAnswer(opt.origIdx);
+        optList.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("explanationBox");
+      if (ansObj && session.instant) {
+        expBox.classList.remove("hidden");
+        document.getElementById("explanationText").textContent = q.exp;
+      } else {
+        expBox.classList.add("hidden");
+      }
+
+      const answeredCount = Object.keys(session.answers).length;
+      const correctCount = Object.values(session.answers).filter(a => a.isCorrect).length;
+      document.getElementById("quizScoreLive").textContent = session.instant
+        ? `Punteggio: ${correctCount}/${answeredCount}`
+        : `Risposte date: ${answeredCount}/${total}`;
+
+      document.getElementById("btnPrev").disabled = session.index === 0;
+      document.getElementById("btnNext").textContent = session.index === total - 1 ? "Termina 🏁" : "Successiva ➡️";
+
+      renderQuestionMap();
+    }
+
+    function selectAnswer(origIdx) {
+      const q = session.questions[session.index];
+      if (session.instant && session.answers[session.index]) return;
+
+      const isCorrect = origIdx === q.ans;
+      session.answers[session.index] = { chosenOrigIdx: origIdx, isCorrect };
+
+      state.history[q.id] = { correct: isCorrect, lastChoice: origIdx };
+      saveState();
+      renderQuestion();
+    }
+
+    function toggleFlagCurrent() {
+      const q = session.questions[session.index];
+      if (state.flagged[q.id]) delete state.flagged[q.id];
+      else state.flagged[q.id] = true;
+      saveState();
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (session.index > 0) {
+        session.index--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (session.index < session.questions.length - 1) {
+        session.index++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function renderQuestionMap() {
+      const map = document.getElementById("questionMap");
+      map.innerHTML = "";
+      session.questions.forEach((q, idx) => {
+        const dot = document.createElement("button");
+        dot.className = "map-dot";
+        if (idx === session.index) dot.classList.add("current");
+        const ans = session.answers[idx];
+        if (ans) {
+          if (session.instant) dot.classList.add(ans.isCorrect ? "ok" : "ko");
+          else dot.classList.add("ans");
+        }
+        dot.textContent = idx + 1;
+        dot.onclick = () => {
+          session.index = idx;
+          renderQuestion();
+        };
+        map.appendChild(dot);
+      });
+    }
+
+    function finishQuiz() {
+      stopTimer();
+      const total = session.questions.length;
+      const answered = Object.keys(session.answers).length;
+      const correct = Object.values(session.answers).filter(a => a.isCorrect).length;
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const grade30 = ((correct / total) * 30).toFixed(1);
+
+      document.getElementById("summaryStats").innerHTML = `
+        <div class="stat-card">
+          <div class="label">Corrette</div>
+          <div class="value" style="color:var(--success)">${correct} / ${total}</div>
+          <div class="sub">${answered} risposte date</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Percentuale</div>
+          <div class="value">${pct}%</div>
+          <div class="sub">Tempo: ${formatTime(session.seconds)}</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Voto Stimato</div>
+          <div class="value" style="color:var(--accent)">${grade30} / 30</div>
+          <div class="sub">${Number(grade30) >= 18 ? "Esame Superato" : "Insufficiente"}</div>
+        </div>
+      `;
+
+      const hasErrors = session.questions.some((q, idx) => !session.answers[idx] || !session.answers[idx].isCorrect);
+      document.getElementById("btnRetryWrongSession").disabled = !hasErrors;
+
+      const revList = document.getElementById("summaryReviewList");
+      revList.innerHTML = "";
+      session.questions.forEach((q, idx) => {
+        const ans = session.answers[idx];
+        const statusHtml = !ans
+          ? `<span style="color:var(--warn);font-weight:700;">⚪ Non risposta</span>`
+          : ans.isCorrect
+            ? `<span style="color:var(--success);font-weight:700;">✅ Corretta</span>`
+            : `<span style="color:var(--danger);font-weight:700;">❌ Errata (hai scelto: ${q.opts[ans.chosenOrigIdx]})</span>`;
+
+        const item = document.createElement("div");
+        item.className = "catalog-item";
+        item.innerHTML = `
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+            <strong>Domanda ${q.id}</strong>
+            ${statusHtml}
+          </div>
+          <div style="margin-bottom:6px;">${q.q}</div>
+          <div style="color:var(--success);font-size:0.9rem;margin-bottom:4px;"><b>Risposta esatta:</b> ${q.opts[q.ans]}</div>
+          <div style="color:var(--text-muted);font-size:0.86rem;">${q.exp}</div>
+        `;
+        revList.appendChild(item);
+      });
+
+      showView("summary");
+    }
+
+    function retrySessionErrors() {
+      const wrongQs = session.questions.filter((q, idx) => !session.answers[idx] || !session.answers[idx].isCorrect);
+      if (!wrongQs.length) return;
+      session = {
+        questions: wrongQs,
+        index: 0,
+        answers: {},
+        instant: true,
+        isExam: false,
+        seconds: 0,
+        maxSeconds: 0,
+        timerId: null
+      };
+      showView("quiz");
+      startTimer();
+      renderQuestion();
+    }
+
+    function renderCatalog() {
+      const term = document.getElementById("catSearch").value.trim().toLowerCase();
+      const sec = document.getElementById("catSection").value;
+      const showSol = document.getElementById("chkShowSolutions").checked;
+
+      const filtered = QUESTIONS.filter(q => {
+        if (sec !== "all" && q.sec !== sec) return false;
+        if (!term) return true;
+        const hay = `${q.id} ${q.q} ${q.opts.join(" ")} ${q.exp}`.toLowerCase();
+        return hay.includes(term);
+      });
+
+      document.getElementById("catalogCount").textContent = `Visualizzati ${filtered.length} quesiti su ${QUESTIONS.length}`;
+      const list = document.getElementById("catalogList");
+      list.innerHTML = "";
+
+      const letters = ["a", "b", "c", "d", "e", "f"];
+      filtered.forEach(q => {
+        const div = document.createElement("div");
+        div.className = "catalog-item";
+        const optsHtml = q.opts.map((o, i) => {
+          const isOk = showSol && i === q.ans;
+          return `<div style="padding:3px 0;${isOk ? "color:var(--success);font-weight:700;" : "color:var(--text-muted);"}">${letters[i]}. ${o} ${isOk ? "✓" : ""}</div>`;
+        }).join("");
+
+        div.innerHTML = `
+          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <span class="badge ${q.id <= 70 ? "orig" : "notes"}">${q.id <= 70 ? "Originale #" + q.id : "Appunti #" + q.id}</span>
+            <span class="badge">${SECTIONS[q.sec]}</span>
+          </div>
+          <div style="font-weight:700;margin-bottom:8px;">Domanda ${q.id}. ${q.q}</div>
+          ${q.table || ""}
+          <div style="font-size:0.9rem;margin-bottom:8px;">${optsHtml}</div>
+          ${showSol ? `<div style="font-size:0.86rem;color:var(--accent);background:rgba(56,189,248,0.08);padding:8px 12px;border-radius:8px;"><b>Spiegazione:</b> ${q.exp}</div>` : ""}
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    document.addEventListener("keydown", e => {
+      if (document.getElementById("viewQuiz").classList.contains("hidden")) return;
+      if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+
+      const key = e.key.toLowerCase();
+      const mapKey = { "1": 0, "a": 0, "2": 1, "b": 1, "3": 2, "c": 2, "4": 3, "d": 3, "5": 4, "e": 4, "6": 5, "f": 5 };
+      if (key in mapKey) {
+        const q = session.questions[session.index];
+        const idx = mapKey[key];
+        if (q.displayOpts[idx]) selectAnswer(q.displayOpts[idx].origIdx);
+      } else if (e.key === "ArrowRight" || e.key === "Enter") {
+        e.preventDefault();
+        nextQuestion();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prevQuestion();
+      }
+    });
+
+    loadState();
+    initSelects();
+    renderHome();
+  </script>
+</body>
+</html>
