@@ -1338,7 +1338,7 @@ function openBrowse() {
     }).join("")}
     ${filtered.length > 60 ? `<div class="sub" style="text-align:center">Mostrati i primi 60 risultati su ${filtered.length}. Affina la ricerca per filtrare ulteriormente.</div>` : ""}
   `;
-}
+
 
   // 2. Sincronizza l'input solo se modificato dall'esterno (senza toccare focus e cursore mentre scrivi)
   const searchInp = document.getElementById("browse-search");
