@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Quiz OPSL">
+<meta name="apple-mobile-web-app-title" content="Quiz Fisica Tecnica">
 <meta name="theme-color" content="#2563eb">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='40' font-family='system-ui,sans-serif' font-size='21' font-weight='700' fill='white' text-anchor='middle'%3EOPSL%3C/text%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%232563eb'/%3E%3Ctext x='90' y='108' font-family='system-ui,sans-serif' font-size='56' font-weight='700' fill='white' text-anchor='middle'%3EOPSL%3C/text%3E%3C/svg%3E">
-<title>Quiz OPSL — Operations &amp; Supply Chain Management</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='42' font-family='system-ui,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EFT%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%232563eb'/%3E%3Ctext x='90' y='112' font-family='system-ui,sans-serif' font-size='76' font-weight='700' fill='white' text-anchor='middle'%3EFT%3C/text%3E%3C/svg%3E">
+<title>Quiz Fisica Tecnica — Raccolta Completa</title>
 <style>
 :root{
   --bg:#f6f7f9;
@@ -79,6 +79,7 @@ h2{font-size:17px;margin:0 0 8px}
 h3{font-size:14px;margin:0 0 6px}
 .sub{color:var(--m);font-size:13px;margin-bottom:14px}
 
+/* Top bar & Profile pill */
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .prof-pill{
   display:flex;align-items:center;gap:10px;
@@ -103,6 +104,7 @@ h3{font-size:14px;margin:0 0 6px}
 }
 .icon-btn:hover{border-color:var(--p)}
 
+/* Cards & Buttons */
 .card{
   background:var(--c);border:1px solid var(--b);border-radius:12px;
   padding:14px;margin-bottom:10px;box-shadow:var(--shadow);
@@ -125,88 +127,81 @@ button.btn:disabled{opacity:.45;cursor:default}
 .grid2 .btn{margin-bottom:0;flex-direction:column;align-items:flex-start;gap:3px;padding:11px 12px}
 .grid2 .btn .b-title{font-size:14px;font-weight:700}
 .grid2 .btn .b-sub{font-size:12px;color:var(--m);font-weight:500}
+.grid2 .btn.pri{align-items:center;justify-content:center;text-align:center}
 .grid2 .btn.pri .b-sub{color:rgba(255,255,255,.85)}
 
-.badge{font-size:12px;color:var(--m);font-weight:500}
-.tag{
-  display:inline-block;font-size:11px;font-weight:600;
-  padding:2px 8px;border-radius:99px;background:var(--p-soft);color:var(--p);
-}
-.lbl{
-  font-size:12px;font-weight:700;color:var(--m);
-  text-transform:uppercase;letter-spacing:.04em;margin:16px 0 8px;
-}
-.stat{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
-  text-align:center;margin-bottom:14px;
-}
-.stat div{
-  background:var(--c);border:1px solid var(--b);border-radius:10px;
-  padding:10px 4px;box-shadow:var(--shadow);
-}
-.stat b{font-size:18px;display:block;letter-spacing:-0.01em}
-.stat span{font-size:11px;color:var(--m)}
-
-.topic-btn{
-  width:100%;padding:11px 14px;border-radius:12px;
-  border:1px solid var(--b);background:var(--c);color:var(--t);
-  cursor:pointer;margin-bottom:8px;text-align:left;
-  box-shadow:var(--shadow);transition:border-color .15s;
-}
-.topic-btn:hover{border-color:var(--p)}
-.topic-top{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14.5px;gap:8px}
-.topic-sub{display:flex;justify-content:space-between;font-size:11.5px;color:var(--m);margin-top:4px}
-.mini-bar{height:5px;background:var(--c2);border-radius:3px;overflow:hidden;margin-top:6px}
-.mini-bar i{display:block;height:100%;background:var(--p);border-radius:3px;transition:width .3s}
-.mini-bar i.good{background:var(--ok)}
-.mini-bar i.mid{background:var(--warn)}
-.mini-bar i.low{background:var(--ko)}
-
-.row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--m);margin-bottom:8px;gap:8px}
-.bar{height:6px;background:var(--b);border-radius:3px;overflow:hidden;margin-bottom:14px}
-.bar i{display:block;height:100%;background:var(--p);transition:width .25s}
-.q{font-size:16.5px;font-weight:600;margin:8px 0 14px;line-height:1.42;white-space:pre-line}
-
-button.opt{
-  width:100%;padding:12px 13px;border-radius:10px;
+/* Option buttons */
+.opt{
+  width:100%;padding:13px 14px;border-radius:12px;
   border:1.5px solid var(--b);background:var(--c);color:var(--t);
-  font-size:14.5px;text-align:left;cursor:pointer;margin-bottom:8px;
-  display:flex;gap:10px;align-items:flex-start;min-height:48px;
-  transition:border-color .12s,background .12s;
+  font-size:15px;cursor:pointer;margin-bottom:9px;text-align:left;
+  display:flex;gap:11px;align-items:flex-start;line-height:1.4;
+  min-height:50px;transition:border-color .15s,background .15s;
 }
-button.opt:hover:not(:disabled){border-color:var(--p);background:var(--p-soft)}
-button.opt b{
-  min-width:22px;height:22px;border-radius:6px;background:var(--c2);
+.opt:hover:not(:disabled){border-color:var(--p);background:var(--p-soft)}
+.opt:disabled{cursor:default}
+.opt b{
+  min-width:24px;height:24px;border-radius:6px;background:var(--c2);
   display:inline-flex;align-items:center;justify-content:center;
-  font-size:12px;color:var(--m);flex-shrink:0;margin-top:1px;
+  font-size:13px;color:var(--p);flex-shrink:0;margin-top:1px;
 }
-button.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
-button.opt.ok b{background:var(--ok);color:#fff}
-button.opt.ko{border-color:var(--ko);background:var(--ko-bg)}
-button.opt.ko b{background:var(--ko);color:#fff}
-button.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok b{background:var(--ok);color:#fff}
+.opt.ko{border-color:var(--ko);background:var(--ko-bg)}
+.opt.ko b{background:var(--ko);color:#fff}
 
+/* Explanation box */
 .exp-box{
-  margin-top:12px;padding:12px 13px;border-radius:10px;
-  border-left:4px solid var(--p);background:var(--c2);font-size:13.5px;
+  border-radius:12px;padding:13px 14px;margin-top:6px;margin-bottom:12px;
+  border:1px solid var(--b);background:var(--c);font-size:14px;line-height:1.5;
 }
-.exp-box.is-ok{border-left-color:var(--ok);background:var(--ok-bg)}
-.exp-box.is-ko{border-left-color:var(--ko);background:var(--ko-bg)}
-.exp-head{font-weight:700;margin-bottom:4px;font-size:13.5px}
+.exp-box.is-ok{border-left:4px solid var(--ok);background:var(--ok-bg)}
+.exp-box.is-ko{border-left:4px solid var(--ko);background:var(--ko-bg)}
+.exp-head{font-weight:700;font-size:14.5px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
 .exp-box.is-ok .exp-head{color:var(--ok)}
 .exp-box.is-ko .exp-head{color:var(--ko)}
-.exp-body{color:var(--t);line-height:1.48}
-.exp-src{margin-top:6px;font-size:11.5px;color:var(--m);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.exp-body{color:var(--t)}
+.exp-src{margin-top:8px;font-size:11.5px;color:var(--m);display:flex;justify-content:space-between;align-items:center}
 
+/* Progress & Badges */
+.bar{height:6px;background:var(--b);border-radius:99px;overflow:hidden;margin:8px 0 14px}
+.bar>i{display:block;height:100%;background:var(--p);transition:width .25s}
+.mini-bar{height:5px;background:var(--b);border-radius:99px;overflow:hidden;margin-top:6px}
+.mini-bar>i{display:block;height:100%;background:var(--p);transition:width .25s}
+.mini-bar>i.good{background:var(--ok)}
+.mini-bar>i.mid{background:var(--warn)}
+.mini-bar>i.low{background:var(--ko)}
+
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--m)}
+.tag{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11.5px;color:var(--p);background:var(--p-soft);
+  padding:3px 9px;border-radius:99px;font-weight:600;
+}
+.badge{font-size:12px;color:var(--m);font-weight:600}
+.q{font-size:17px;font-weight:600;margin:10px 0 14px;line-height:1.42}
+
+.nav{display:flex;gap:8px;margin-top:8px}
+.nav .btn{justify-content:center;text-align:center}
+
+/* Stats KPIs */
+.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px;text-align:center}
+@media(max-width:440px){.stat{grid-template-columns:repeat(2,1fr)}}
+.stat>div{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:10px 6px}
+.stat b{font-size:20px;display:block;letter-spacing:-0.02em}
+.stat span{font-size:11.5px;color:var(--m)}
+
+.lbl{font-size:12px;font-weight:700;color:var(--m);text-transform:uppercase;letter-spacing:.4px;margin:16px 0 8px}
+
+/* Star button */
 .star-btn{
   background:none;border:1px solid var(--b);border-radius:8px;
   padding:4px 9px;font-size:13px;cursor:pointer;color:var(--m);
+  display:inline-flex;align-items:center;gap:4px;font-weight:600;
 }
-.star-btn.active{border-color:var(--warn);color:var(--warn);background:var(--warn-bg)}
+.star-btn.active{color:var(--warn);border-color:var(--warn);background:var(--warn-bg)}
 
-.nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.nav .btn{margin:0;justify-content:center}
-
+/* Search & Filters */
 .inp{
   width:100%;padding:10px 12px;border-radius:10px;
   border:1px solid var(--b);background:var(--c);color:var(--t);
@@ -216,73 +211,107 @@ button.opt:disabled{cursor:default}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .chip{
   padding:6px 11px;border-radius:99px;border:1px solid var(--b);
-  background:var(--c);color:var(--t);font-size:12.5px;font-weight:600;cursor:pointer;
+  background:var(--c);color:var(--m);font-size:12.5px;font-weight:600;
+  cursor:pointer;
 }
 .chip.active{background:var(--p);color:#fff;border-color:var(--p)}
 
-#toast{
-  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);
-  background:#1f2937;color:#fff;padding:10px 16px;border-radius:99px;
-  font-size:13px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25);
-  opacity:0;transition:transform .25s,opacity .25s;z-index:999;pointer-events:none;
+/* Toast notification */
+.toast{
+  position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;
+  transform:translateX(-50%);background:#1f2937;color:#fff;
+  padding:9px 16px;border-radius:99px;font-size:13px;font-weight:600;
+  box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:999;opacity:0;
+  pointer-events:none;transition:opacity .2s;
 }
-#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.show{opacity:1}
+
+/* Topic row in home */
+.topic-btn{
+  width:100%;padding:11px 13px;border-radius:12px;
+  border:1px solid var(--b);background:var(--c);color:var(--t);
+  cursor:pointer;margin-bottom:7px;text-align:left;display:block;
+}
+.topic-btn:hover{border-color:var(--p)}
+.topic-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px;font-weight:600}
+.topic-sub{display:flex;justify-content:space-between;font-size:12px;color:var(--m);margin-top:2px}
 </style>
 </head>
 <body>
 <div class="w" id="app"></div>
-<div id="toast"></div>
+<div class="toast" id="toast"></div>
+
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbxRGC8U7sx0PfIxKDchXpzyKkCgDdhdyYCh5nUyXjdgqc6xlNBquDpSyJ1epEGCV9jG2w/exec";
+let cloudStatus = "syncing"; // "syncing" | "ok" | "offline"
 let syncTimer = null;
-let cloudStatus = "offline";
 
 function updateCloudBadge() {
   const el = document.getElementById("cloud-badge");
   if (!el) return;
-  if (cloudStatus === "syncing") {
-    el.textContent = "☁️ Salvataggio...";
-    el.style.color = "var(--warn)";
-  } else if (cloudStatus === "ok") {
-    el.textContent = "☁️ Sincronizzato";
+  if (cloudStatus === "ok") {
+    el.textContent = "☁️ Sync OK";
     el.style.color = "var(--ok)";
+  } else if (cloudStatus === "syncing") {
+    el.textContent = "☁️ Sync...";
+    el.style.color = "var(--warn)";
   } else {
-    el.textContent = "☁️ Solo locale";
+    el.textContent = "☁️ Offline";
     el.style.color = "var(--m)";
   }
 }
 
-async function salvaProgressi(dati) {
+// Salva i progressi sia in locale sia su Google Sheets
+async function salvaProgressi(statoApp) {
+  const serialized = JSON.stringify(statoApp);
+  localStorage.setItem(STORE_KEY, serialized);
+  localStorage.setItem("app_progressi", serialized);
+
   cloudStatus = "syncing";
   updateCloudBadge();
+
   try {
     const res = await fetch(API_URL, {
       method: "POST",
+      // text/plain evita il preflight CORS non supportato da Apps Script
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ chiave: "progressi", valore: dati })
+      body: JSON.stringify({
+        chiave: "progressi",
+        valore: statoApp
+      })
     });
-    const out = await res.json();
-    cloudStatus = out && out.status === "saved" ? "ok" : "offline";
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    cloudStatus = "ok";
   } catch (err) {
     cloudStatus = "offline";
+    console.warn("Offline o errore di rete, salvato solo in locale:", err);
   }
   updateCloudBadge();
 }
 
+// Carica i progressi da Google Sheets all'avvio (con fallback locale)
 async function caricaProgressi() {
+  cloudStatus = "syncing";
+  updateCloudBadge();
   try {
-    const res = await fetch(API_URL + "?t=" + Date.now());
+    const res = await fetch(API_URL);
     const json = await res.json();
-    if (json && json.status === "ok") {
-      cloudStatus = "ok";
-      updateCloudBadge();
-      return json.data && json.data.progressi ? json.data.progressi : null;
+    cloudStatus = "ok";
+    updateCloudBadge();
+    if (json && json.status === "ok" && json.data && json.data.progressi) {
+      const serialized = JSON.stringify(json.data.progressi);
+      localStorage.setItem(STORE_KEY, serialized);
+      localStorage.setItem("app_progressi", serialized);
+      return json.data.progressi;
     }
+    return null;
   } catch (err) {
     cloudStatus = "offline";
+    updateCloudBadge();
+    console.warn("Caricamento da cache locale:", err);
   }
-  updateCloudBadge();
-  return null;
+  const locale = localStorage.getItem(STORE_KEY) || localStorage.getItem("app_progressi");
+  return locale ? JSON.parse(locale) : null;
 }
 
 const TOPICS = [
@@ -481,20 +510,22 @@ const Q = [
   {"id":165,"t":5,"src":"Area I · Domanda 165","q":"(Esercizio su Total Cost of Ownership - TCO) Per l'acquisto di 1.000 tonnellate di materia prima, il Fornitore X offre un prezzo unitario netto di 100 €/t, costi logistici pari a 12.000 €, costi accessori di smaltimento impurità pari a 5.000 € e un coefficiente di difettosità del prodotto finito pari al 104% (+4% difetti). Il Fornitore Y offre un prezzo unitario netto di 105 €/t, costi logistici pari a 10.000 €, costi accessori nulli e un coefficiente di qualità ottimo pari al 100%. Quale fornitore risulta più conveniente secondo il TCO e a quanto ammonta il suo costo totale?","opts":["Fornitore X con TCO = 117.000 €","Fornitore Y con TCO = 115.000 €","Fornitore X con TCO = 121.680 €","Fornitore Y con TCO = 119.600 €","Nessuna delle precedenti"],"ans":1,"exp":"Calcolando il Total Cost of Ownership per entrambe le offerte: per il Fornitore X il costo diretto e accessorio è (1.000 × 100) + 12.000 + 5.000 = 117.000 €, che moltiplicato per il coefficiente di difettosità 1,04 sale a TCO_X = 121.680 €; per il Fornitore Y si ha TCO_Y = [(1.000 × 105) + 10.000 + 0] × 1,00 = 115.000 €. Nonostante il prezzo unitario più alto, risulta più conveniente il Fornitore Y con TCO = 115.000 €."}
 ];
 
-const AVATAR_COLORS = ["#2563eb","#16a34a","#d97706","#7c3aed","#db2777","#0891b2"];
-const STORE_KEY = "opsl_quiz_app_v2";
 
-function defaultProfile(name = "Studente OPSL", color = "#2563eb") {
+  
+const AVATAR_COLORS = ["#2563eb","#16a34a","#d97706","#7c3aed","#db2777","#0891b2"];
+const STORE_KEY = "ft_quiz_app_v2";
+
+function defaultProfile(name = "Studente FT", color = "#2563eb") {
   return {
     id: "p_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
     name,
     color,
     targetGrade: 28,
     examDate: "",
-    qStats: {},
-    wrongIds: [],
-    starredIds: [],
-    sessions: [],
+    qStats: {},      // { [qId]: { ok: number, ko: number, last: 'ok'|'ko', ts: number } }
+    wrongIds: [],    // array of qId currently needing review
+    starredIds: [],  // array of qId bookmarked
+    sessions: [],    // [{ date, mode, score, total, secs }]
     streak: { count: 0, lastDay: "" }
   };
 }
@@ -510,7 +541,25 @@ function loadStore() {
     }
   } catch (e) {}
 
+  // Migrate legacy v1 data if present
   const prof = defaultProfile("Diego", "#2563eb");
+  try {
+    const oldStats = JSON.parse(localStorage.getItem("ft_stats") || "{}");
+    const oldWrong = JSON.parse(localStorage.getItem("ft_wrong") || "[]");
+    if (Array.isArray(oldWrong)) {
+      prof.wrongIds = oldWrong.filter(id => id >= 1 && id <= Q.length);
+    }
+    if (oldStats && oldStats.tot > 0) {
+      prof.sessions.push({
+        date: new Date().toLocaleDateString("it-IT"),
+        mode: "Sessioni precedenti importate",
+        score: oldStats.ok || 0,
+        total: oldStats.tot || 0,
+        secs: 0
+      });
+    }
+  } catch (e) {}
+
   return {
     activeId: prof.id,
     theme: "auto",
@@ -525,13 +574,14 @@ function saveStore(immediate = false) {
   try {
     const serialized = JSON.stringify(store);
     localStorage.setItem(STORE_KEY, serialized);
-    localStorage.setItem("app_progressi_opsl", serialized);
+    localStorage.setItem("app_progressi", serialized);
   } catch (e) {}
 
   clearTimeout(syncTimer);
   if (immediate) {
     salvaProgressi(store);
   } else {
+    // Attende 600 ms per accorpare eventuali click ravvicinati prima di inviare a Google Sheets
     syncTimer = setTimeout(() => salvaProgressi(store), 600);
   }
 }
@@ -562,6 +612,7 @@ async function initCloudSync(forcePull = false) {
       return;
     }
   }
+  // Se su Google Sheets non c'è ancora nulla (o il dispositivo locale è più aggiornato), carica i dati locali sul cloud
   if (countTotalAnswers(store) > 0 || !remote) {
     await salvaProgressi(store);
   }
@@ -599,6 +650,7 @@ function showToast(msg) {
   window._toastT = setTimeout(() => el.classList.remove("show"), 2600);
 }
 
+// Check URL hash for #sync=... profile import on load
 (function checkUrlSync() {
   try {
     const h = window.location.hash || "";
@@ -634,12 +686,12 @@ function encodeProfileCode(prof) {
   const bytes = new TextEncoder().encode(jsonStr);
   let bin = "";
   bytes.forEach(b => bin += String.fromCharCode(b));
-  return "QOPSL2:" + btoa(bin);
+  return "QFT2:" + btoa(bin);
 }
 
 function decodeProfileCode(raw) {
   const s = (raw || "").trim();
-  const b64 = s.startsWith("QOPSL2:") ? s.slice(7) : (s.startsWith("QFT2:") ? s.slice(5) : s);
+  const b64 = s.startsWith("QFT2:") ? s.slice(5) : s;
   const bin = atob(b64);
   const bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -693,6 +745,7 @@ function computeAnalytics(prof) {
   const totalAttempts = totalOk + totalKo;
   const accuracy = totalAttempts > 0 ? Math.round((totalOk / totalAttempts) * 100) : 0;
   const coverage = Math.round((seenCount / Q.length) * 100);
+  // Readiness index: 60% accuracy + 40% coverage (when at least 1 answer given)
   const readiness = totalAttempts === 0 ? 0 : Math.min(100, Math.round(accuracy * 0.65 + coverage * 0.35));
   const estGrade = totalAttempts === 0 ? "—" : Math.max(12, Math.round((accuracy / 100) * 30)) + "/30";
 
@@ -755,812 +808,823 @@ function toggleStar(qId) {
   const idx = prof.starredIds.indexOf(qId);
   if (idx >= 0) {
     prof.starredIds.splice(idx, 1);
-    showToast("Rimossa dalle salvate");
+    showToast("Rimossa dai preferiti");
   } else {
     prof.starredIds.push(qId);
-    showToast("Aggiunta alle salvate ⭐");
+    showToast("Salvata nei preferiti ★");
   }
   saveStore();
-  if (cur) renderQuiz();
-  else home();
 }
 
-let homeBrowseTab = "topics";
-
-function setHomeBrowseTab(tab) {
-  homeBrowseTab = tab;
-  home();
-}
-
-function daysToExam(examDate) {
-  if (!examDate) return null;
-  const target = new Date(examDate + "T09:00:00");
-  if (isNaN(target.getTime())) return null;
-  const diff = Math.ceil((target.getTime() - Date.now()) / 86400000);
-  return diff;
-}
-
-function home() {
-  cur = null;
+function start(list, label, opts = {}) {
   clearQuizTimer();
-  const prof = getActiveProfile();
-  const an = computeAnalytics(prof);
-  const initials = (prof.name || "S").trim().split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
-  const themeIcons = { auto: "🌓", light: "☀️", dark: "🌙" };
-  const themeIcon = themeIcons[store.theme || "auto"] || "🌓";
-  const dLeft = daysToExam(prof.examDate);
-  const examTag = dLeft === null ? "" : (dLeft > 0 ? ` · Esame tra ${dLeft}g` : (dLeft === 0 ? " · Esame oggi!" : ""));
-  const streakTag = prof.streak && prof.streak.count > 0 ? ` · 🔥 ${prof.streak.count}g` : "";
-  const unseenQs = Q.filter(q => {
-    const st = prof.qStats[q.id];
-    return !st || (st.ok === 0 && st.ko === 0);
-  });
-
-  let browseHtml = "";
-  if (homeBrowseTab === "topics") {
-    browseHtml = an.byTopic.map(t => {
-      const barCls = t.acc === null ? "" : (t.acc >= 80 ? "good" : (t.acc >= 55 ? "mid" : "low"));
-      const badgeTxt = t.acc === null ? "Da iniziare" : `${t.acc}% esatte`;
-      return `
-        <button class="topic-btn" onclick="startTopic(${t.idx})">
-          <div class="topic-top">
-            <span>${esc(t.name)}</span>
-            <span class="tag">${badgeTxt}</span>
-          </div>
-          <div class="topic-sub">
-            <span>Viste: ${t.seen}/${t.total} (${t.cov}%)</span>
-            <span>✓ ${t.ok} · ✗ ${t.ko}</span>
-          </div>
-          <div class="mini-bar"><i class="${barCls}" style="width:${t.cov}%"></i></div>
-        </button>`;
-    }).join("");
-  } else {
-    browseHtml = SECTIONS.map(sec => {
-      const qs = Q.filter(q => sec.match(q.src));
-      let seen = 0, ok = 0, ko = 0;
-      qs.forEach(q => {
-        const st = prof.qStats[q.id];
-        if (st && (st.ok > 0 || st.ko > 0)) {
-          seen++;
-          ok += st.ok;
-          ko += st.ko;
-        }
-      });
-      const att = ok + ko;
-      const acc = att > 0 ? Math.round((ok / att) * 100) : null;
-      const cov = qs.length > 0 ? Math.round((seen / qs.length) * 100) : 0;
-      const barCls = acc === null ? "" : (acc >= 80 ? "good" : (acc >= 55 ? "mid" : "low"));
-      return `
-        <button class="topic-btn" onclick="startSection('${sec.id}')">
-          <div class="topic-top">
-            <span>${esc(sec.label)}</span>
-            <span class="tag">${acc === null ? qs.length + " dom." : acc + "%"}</span>
-          </div>
-          <div class="topic-sub">
-            <span>Viste: ${seen}/${qs.length} (${cov}%)</span>
-            <span>✓ ${ok} · ✗ ${ko}</span>
-          </div>
-          <div class="mini-bar"><i class="${barCls}" style="width:${cov}%"></i></div>
-        </button>`;
-    }).join("");
-  }
-
-  const sessionsHtml = (prof.sessions && prof.sessions.length > 0) ? `
-    <div class="lbl">Ultime sessioni</div>
-    <div class="card">
-      ${prof.sessions.slice(0, 5).map(s => `
-        <div class="row" style="margin-bottom:6px">
-          <span style="color:var(--t);font-weight:600">${esc(s.title)}</span>
-          <span><b>${s.ok}/${s.total}</b> (${s.grade}/30) · ${esc(s.date)}</span>
-        </div>
-      `).join("")}
-    </div>` : "";
-
-  app.innerHTML = `
-    <div class="topbar">
-      <div class="prof-pill" onclick="openProfiles()" title="Gestisci profilo e backup">
-        <div class="avatar" style="background:${esc(prof.color)}">${esc(initials)}</div>
-        <div class="prof-info">
-          <div class="prof-name">${esc(prof.name)}</div>
-          <div class="prof-meta">Target: ${prof.targetGrade}/30${examTag}${streakTag}</div>
-        </div>
-        <span class="badge">Profilo ▾</span>
-      </div>
-      <button class="icon-btn" onclick="cycleTheme()" title="Cambia tema">${themeIcon}</button>
-      <button class="icon-btn" onclick="initCloudSync(true)" title="Sincronizza ora">☁️</button>
-    </div>
-
-    <h1>Quiz OPSL</h1>
-    <div class="sub">Operations &amp; Supply Chain Management · ${Q.length} domande · <span id="cloud-badge"></span></div>
-
-    <div class="stat">
-      <div><b>${an.readiness}%</b><span>Readiness</span></div>
-      <div><b>${an.accuracy}%</b><span>Accuratezza</span></div>
-      <div><b>${an.seenCount}/${Q.length}</b><span>Copertura</span></div>
-      <div><b>${an.estGrade}</b><span>Voto stimato</span></div>
-    </div>
-
-    <div class="lbl">Modalità di allenamento</div>
-    <div class="grid2">
-      <button class="btn pri" onclick="startExamSim()">
-        <span class="b-title">🎓 Simulazione Esame</span>
-        <span class="b-sub">30 domande · 45 min · /30</span>
-      </button>
-      <button class="btn soft" onclick="startQuickPractice()">
-        <span class="b-title">⚡ Quiz Rapido</span>
-        <span class="b-sub">15 domande miste casuali</span>
-      </button>
-      <button class="btn" onclick="startWrongReview()" ${prof.wrongIds.length === 0 ? "disabled" : ""}>
-        <span class="b-title">🔁 Ripasso Errori (${prof.wrongIds.length})</span>
-        <span class="b-sub">Domande sbagliate da fissare</span>
-      </button>
-      <button class="btn" onclick="startStarredReview()" ${prof.starredIds.length === 0 ? "disabled" : ""}>
-        <span class="b-title">⭐ Salvate (${prof.starredIds.length})</span>
-        <span class="b-sub">Preferite e dubbi d'esame</span>
-      </button>
-    </div>
-
-    <div class="grid2">
-      <button class="btn" onclick="startUnseen()" ${unseenQs.length === 0 ? "disabled" : ""}>
-        <span class="b-title">🆕 Mai viste (${unseenQs.length})</span>
-        <span class="b-sub">Completa il 100% del database</span>
-      </button>
-      <button class="btn" onclick="startAllOrdered()">
-        <span class="b-title">📚 Tutte le 165</span>
-        <span class="b-sub">Sequenza completa 1 → 165</span>
-      </button>
-    </div>
-
-    <div class="lbl">Studia per capitolo o area</div>
-    <div class="chips">
-      <button class="chip ${homeBrowseTab === "topics" ? "active" : ""}" onclick="setHomeBrowseTab('topics')">8 Macro-Argomenti</button>
-      <button class="chip ${homeBrowseTab === "sections" ? "active" : ""}" onclick="setHomeBrowseTab('sections')">14 Sezioni e Aree</button>
-    </div>
-    ${browseHtml}
-
-    ${sessionsHtml}
-  `;
-  updateCloudBadge();
-}
-
-function startQuiz({ mode, title, questions, timeLimit = 0, shuffleOpts = true }) {
-  if (!questions || questions.length === 0) {
-    showToast("Nessuna domanda disponibile per questa modalità");
+  if (!list.length) {
+    showToast("Nessuna domanda disponibile per questa selezione");
     return;
   }
-  clearQuizTimer();
   cur = {
-    mode,
-    title,
-    items: questions.map(q => {
-      const indices = q.opts.map((_, i) => i);
+    list: list.map(q => {
+      const idx = shuffle([0, 1, 2]);
       return {
-        q,
-        order: shuffleOpts ? shuffle(indices) : indices,
+        ...q,
+        sOpts: idx.map(i => q.opts[i]),
+        sAns: idx.indexOf(q.ans),
         picked: null
       };
     }),
-    idx: 0,
-    timeLimit,
-    secsLeft: timeLimit,
-    startedAt: Date.now()
+    i: 0,
+    ok: 0,
+    label,
+    isExam: !!opts.isExam,
+    secsLeft: opts.secsLimit || 0,
+    elapsed: 0
   };
 
-  if (timeLimit > 0) {
+  if (cur.isExam && cur.secsLeft > 0) {
     timerInterval = setInterval(() => {
       if (!cur) return clearQuizTimer();
       cur.secsLeft--;
-      const el = document.getElementById("quiz-timer");
-      if (el) {
-        el.textContent = "⏱ " + fmtTime(Math.max(0, cur.secsLeft));
-        if (cur.secsLeft <= 180) el.style.color = "var(--ko)";
+      cur.elapsed++;
+      const tEl = document.getElementById("quiz-timer");
+      if (tEl) {
+        tEl.textContent = "⏱ " + fmtTime(Math.max(0, cur.secsLeft));
+        if (cur.secsLeft <= 120) tEl.style.color = "var(--ko)";
       }
       if (cur.secsLeft <= 0) {
         clearQuizTimer();
-        showToast("Tempo scaduto! Sessione terminata.");
-        finishQuiz();
+        showToast("Tempo scaduto! Simulazione terminata.");
+        end();
       }
+    }, 1000);
+  } else {
+    timerInterval = setInterval(() => {
+      if (!cur) return clearQuizTimer();
+      cur.elapsed++;
     }, 1000);
   }
 
-  renderQuiz();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  render();
+}
+
+function startSmart(count = 20) {
+  const prof = getActiveProfile();
+  const scored = Q.map(q => {
+    const st = prof.qStats[q.id];
+    let priority = 0;
+    if (!st || (st.ok + st.ko === 0)) {
+      priority = 100 + Math.random() * 20; // unseen gets top priority
+    } else {
+      const errRate = st.ko / (st.ok + st.ko);
+      const lastPenalty = st.last === "ko" ? 40 : 0;
+      priority = errRate * 80 + lastPenalty + Math.random() * 15;
+    }
+    return { q, priority };
+  });
+  scored.sort((a, b) => b.priority - a.priority);
+  start(shuffle(scored.slice(0, count).map(x => x.q)), "Allenamento Smart (" + count + ")");
 }
 
 function startExamSim() {
-  startQuiz({
-    mode: "exam",
-    title: "Simulazione Esame",
-    questions: shuffle(Q).slice(0, 30),
-    timeLimit: 45 * 60,
-    shuffleOpts: true
+  // Balanced 20-question exam simulation across all topics
+  const perTopic = Math.floor(20 / TOPICS.length); // 2 per topic = 18 + 2 random
+  let pool = [];
+  TOPICS.forEach((_, tIdx) => {
+    const tQs = shuffle(Q.filter(q => q.t === tIdx));
+    pool = pool.concat(tQs.slice(0, perTopic));
   });
+  const usedIds = new Set(pool.map(q => q.id));
+  const rem = shuffle(Q.filter(q => !usedIds.has(q.id)));
+  pool = shuffle(pool.concat(rem.slice(0, 20 - pool.length)));
+  start(pool, "Simulazione Esame (20 dom.)", { isExam: true, secsLimit: 30 * 60 });
 }
 
-function startQuickPractice() {
-  startQuiz({
-    mode: "practice",
-    title: "Quiz Rapido",
-    questions: shuffle(Q).slice(0, 15),
-    shuffleOpts: true
-  });
-}
-
-function startWrongReview() {
+function home() {
+  clearQuizTimer();
+  cur = null;
   const prof = getActiveProfile();
-  const qs = Q.filter(q => prof.wrongIds.includes(q.id));
-  startQuiz({
-    mode: "practice",
-    title: "Ripasso Errori",
-    questions: shuffle(qs),
-    shuffleOpts: true
-  });
-}
+  const an = computeAnalytics(prof);
+  const thIcon = store.theme === "dark" ? "🌙" : store.theme === "light" ? "☀️" : "🌓";
 
-function startStarredReview() {
-  const prof = getActiveProfile();
-  const qs = Q.filter(q => prof.starredIds.includes(q.id));
-  startQuiz({
-    mode: "practice",
-    title: "Domande Salvate",
-    questions: qs,
-    shuffleOpts: false
-  });
-}
-
-function startUnseen() {
-  const prof = getActiveProfile();
-  const qs = Q.filter(q => {
-    const st = prof.qStats[q.id];
-    return !st || (st.ok === 0 && st.ko === 0);
-  });
-  startQuiz({
-    mode: "practice",
-    title: "Domande Mai Viste",
-    questions: shuffle(qs).slice(0, 25),
-    shuffleOpts: true
-  });
-}
-
-function startAllOrdered() {
-  startQuiz({
-    mode: "practice",
-    title: "Database Completo (1–165)",
-    questions: Q.slice(),
-    shuffleOpts: false
-  });
-}
-
-function startTopic(topicIdx) {
-  const qs = Q.filter(q => q.t === topicIdx);
-  startQuiz({
-    mode: "practice",
-    title: TOPICS[topicIdx],
-    questions: shuffle(qs),
-    shuffleOpts: true
-  });
-}
-
-function startSection(secId) {
-  const sec = SECTIONS.find(s => s.id === secId);
-  if (!sec) return;
-  const qs = Q.filter(q => sec.match(q.src));
-  startQuiz({
-    mode: "practice",
-    title: sec.label,
-    questions: qs,
-    shuffleOpts: false
-  });
-}
-
-function recordAnswer(qId, isOk) {
-  const prof = getActiveProfile();
-  if (!prof.qStats[qId]) prof.qStats[qId] = { ok: 0, ko: 0, last: 0 };
-  if (isOk) {
-    prof.qStats[qId].ok++;
-    prof.wrongIds = prof.wrongIds.filter(id => id !== qId);
-  } else {
-    prof.qStats[qId].ko++;
-    if (!prof.wrongIds.includes(qId)) prof.wrongIds.push(qId);
-  }
-  prof.qStats[qId].last = Date.now();
-  updateStreak(prof);
-  saveStore();
-}
-
-function pickOption(displayIdx) {
-  if (!cur) return;
-  const item = cur.items[cur.idx];
-  const origIdx = item.order[displayIdx];
-
-  if (cur.mode === "exam") {
-    item.picked = origIdx;
-    renderQuiz();
-    return;
+  let examCountdown = "";
+  if (prof.examDate) {
+    const diff = Math.ceil((new Date(prof.examDate).getTime() - Date.now()) / 86400000);
+    if (diff > 0) examCountdown = ` · Esame tra ${diff}g`;
+    else if (diff === 0) examCountdown = ` · Esame oggi!`;
   }
 
-  if (item.picked !== null) return;
-  item.picked = origIdx;
-  const isOk = origIdx === item.q.ans;
-  recordAnswer(item.q.id, isOk);
-  renderQuiz();
+  app.innerHTML = `
+    <div class="topbar">
+      <div class="prof-pill" onclick="openProfileModal()" title="Gestisci profilo e sincronizzazione">
+        <div class="avatar" style="background:${esc(prof.color)}">${esc(prof.name.charAt(0).toUpperCase())}</div>
+        <div class="prof-info">
+          <div class="prof-name">${esc(prof.name)} ${prof.streak.count > 0 ? `<span style="font-size:12px;color:var(--warn)">🔥${prof.streak.count}</span>` : ""}</div>
+          <div class="prof-meta">Prep. ${an.readiness}% · Viste ${an.seenCount}/${Q.length}${examCountdown}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:12px;color:var(--p);font-weight:700">Profilo ▾</div>
+          <div id="cloud-badge" style="font-size:10.5px;font-weight:600;color:var(--m)">☁️ Sync...</div>
+        </div>
+      </div>
+      <button class="icon-btn" onclick="openStats()" title="Statistiche dettagliate">📊</button>
+      <button class="icon-btn" onclick="openBrowse()" title="Cerca nell'archivio">🔍</button>
+      <button class="icon-btn" onclick="cycleTheme()" title="Cambia tema">${thIcon}</button>
+    </div>
+
+    <h1>Quiz OPSL</h1>
+    <div class="sub">${Q.length} quesiti completi con commento didattico · Ottimizzato PC & Smartphone</div>
+
+    <div class="stat">
+      <div><b>${an.readiness}%</b><span>Preparazione</span></div>
+      <div><b>${an.accuracy}%</b><span>Precisione</span></div>
+      <div><b>${an.seenCount}/${Q.length}</b><span>Domande viste</span></div>
+      <div><b>${prof.wrongIds.length}</b><span>Errori attivi</span></div>
+    </div>
+
+    <div class="grid2">
+      <button class="btn pri" onclick="startExamSim()">
+        <span class="b-title">🎓 Simulazione Esame</span>
+        <span class="b-sub">20 domande · 30 min · Voto /30</span>
+      </button>
+      <button class="btn soft" onclick="startSmart(20)">
+        <span class="b-title">🧠 Allenamento Smart</span>
+        <span class="b-sub">Priorità a mai viste ed errori</span>
+      </button>
+    </div>
+
+    <button class="btn" onclick="start(shuffle(Q).slice(0,20),'Quiz misto (20)')">
+      <span>🎲 Quiz misto rapido (20 domande)</span><span class="badge">→</span>
+    </button>
+    <button class="btn" onclick="start(shuffle(Q),'Maratona completa (${Q.length})')">
+      <span>📚 Tutte le domande mescolate</span><span class="badge">${Q.length}</span>
+    </button>
+    <button class="btn" onclick="start(shuffle(Q.filter(q=>getActiveProfile().wrongIds.includes(q.id))),'Ripasso errori')" ${prof.wrongIds.length ? "" : "disabled"}>
+      <span>❌ Ripassa errori da correggere</span><span class="badge">${prof.wrongIds.length}</span>
+    </button>
+    <button class="btn" onclick="start(shuffle(Q.filter(q=>getActiveProfile().starredIds.includes(q.id))),'Domande preferite')" ${prof.starredIds.length ? "" : "disabled"}>
+      <span>★ Domande salvate / preferite</span><span class="badge">${prof.starredIds.length}</span>
+    </button>
+
+    <div class="lbl">Per argomento (${TOPICS.length} aree)</div>
+    ${an.byTopic.map(t => {
+      const barCls = t.acc === null ? "" : t.acc >= 75 ? "good" : t.acc >= 55 ? "mid" : "low";
+      const accTxt = t.acc === null ? "Mai provato" : `Precisione ${t.acc}%`;
+      return `
+        <button class="topic-btn" onclick="start(shuffle(Q.filter(q=>q.t===${t.idx})),'${esc(t.name)}')">
+          <div class="topic-top">
+            <span>${esc(t.name)}</span>
+            <span class="badge">${t.seen}/${t.total}</span>
+          </div>
+          <div class="topic-sub">
+            <span>${accTxt}</span>
+            <span>Copertura ${t.cov}%</span>
+          </div>
+          <div class="mini-bar"><i class="${barCls}" style="width:${t.cov}%"></i></div>
+        </button>
+      `;
+    }).join("")}
+
+    <div class="lbl">Per sezione della raccolta PDF</div>
+    ${SECTIONS.map(sec => {
+      const items = Q.filter(q => sec.match(q.src));
+      return `
+        <button class="btn" onclick="start(shuffle(Q.filter(q=>SECTIONS.find(s=>s.id==='${sec.id}').match(q.src))),'${esc(sec.label)}')">
+          <span>${esc(sec.label)}</span><span class="badge">${items.length}</span>
+        </button>
+      `;
+    }).join("")}
+
+    <div class="grid2" style="margin-top:12px">
+      <button class="btn" onclick="openProfileModal()">
+        <span class="b-title">👤 Profilo & Sync</span>
+        <span class="b-sub">Trasferisci su smartphone</span>
+      </button>
+      <button class="btn" onclick="openMobileGuide()">
+        <span class="b-title">📱 Usa su Telefono</span>
+        <span class="b-sub">Installa come App su Home</span>
+      </button>
+    </div>
+  `;
 }
 
-function prevQuestion() {
-  if (!cur || cur.idx <= 0) return;
-  cur.idx--;
-  renderQuiz();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function nextQuestion() {
-  if (!cur) return;
-  if (cur.idx < cur.items.length - 1) {
-    cur.idx++;
-    renderQuiz();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  } else {
-    finishQuiz();
-  }
-}
-
-function jumpQuestion(i) {
-  if (!cur || i < 0 || i >= cur.items.length) return;
-  cur.idx = i;
-  renderQuiz();
-}
-
-function abortQuiz() {
-  const answered = cur ? cur.items.filter(x => x.picked !== null).length : 0;
-  if (answered > 0 && !confirm("Vuoi uscire dalla sessione? I progressi già registrati sono salvati.")) {
-    return;
-  }
-  home();
-}
-
-function renderQuiz() {
-  if (!cur) return home();
+function render() {
   const prof = getActiveProfile();
-  const item = cur.items[cur.idx];
-  const q = item.q;
-  const isExam = cur.mode === "exam";
-  const answered = item.picked !== null;
+  const q = cur.list[cur.i];
+  const pct = (cur.i / cur.list.length) * 100;
   const isStarred = prof.starredIds.includes(q.id);
-  const pct = Math.round(((cur.idx + 1) / cur.items.length) * 100);
-
-  const optsHtml = item.order.map((origIdx, dIdx) => {
-    let cls = "";
-    if (isExam) {
-      if (item.picked === origIdx) cls = "ok";
-    } else if (answered) {
-      if (origIdx === q.ans) cls = "ok";
-      else if (origIdx === item.picked) cls = "ko";
-    }
-    const letter = String.fromCharCode(65 + dIdx);
-    const disabled = !isExam && answered ? "disabled" : "";
-    return `
-      <button class="opt ${cls}" ${disabled} onclick="pickOption(${dIdx})">
-        <b>${letter}</b>
-        <span>${esc(q.opts[origIdx])}</span>
-      </button>`;
-  }).join("");
+  const timerHtml = cur.isExam && cur.secsLeft > 0
+    ? `<span id="quiz-timer" style="font-weight:700">⏱ ${fmtTime(cur.secsLeft)}</span>`
+    : `<span>${cur.ok} esatte</span>`;
 
   let expHtml = "";
-  if (!isExam && answered) {
-    const isOk = item.picked === q.ans;
+  if (q.picked !== null) {
+    const isRight = q.picked === q.sAns;
+    const chosenLetter = String.fromCharCode(65 + q.picked);
+    const rightLetter = String.fromCharCode(65 + q.sAns);
     expHtml = `
-      <div class="exp-box ${isOk ? "is-ok" : "is-ko"}">
-        <div class="exp-head">${isOk ? "✓ Risposta corretta!" : "✗ Risposta errata"}</div>
+      <div class="exp-box ${isRight ? "is-ok" : "is-ko"}">
+        <div class="exp-head">
+          ${isRight
+            ? `✓ Risposta corretta! (${rightLetter})`
+            : `✗ Risposta errata — Hai scelto ${chosenLetter}, quella corretta era ${rightLetter}`}
+        </div>
         <div class="exp-body">${esc(q.exp)}</div>
         <div class="exp-src">
-          <span>${esc(q.src)} · ID #${q.id}</span>
-          <span>${esc(TOPICS[q.t])}</span>
+          <span>Fonte: ${esc(q.src)}</span>
+          <span>Quesito #${q.id}</span>
         </div>
-      </div>`;
-  }
-
-  let examNavGrid = "";
-  if (isExam) {
-    examNavGrid = `
-      <div class="card" style="margin-top:12px;padding:10px">
-        <div class="badge" style="margin-bottom:6px">Mappa domande (modalità esame: correzione alla consegna)</div>
-        <div class="chips" style="margin-bottom:0">
-          ${cur.items.map((it, i) => {
-            const active = i === cur.idx ? "active" : "";
-            const mark = it.picked !== null ? "●" : "";
-            return `<button class="chip ${active}" style="padding:4px 9px;font-size:11.5px" onclick="jumpQuestion(${i})">${i + 1}${mark}</button>`;
-          }).join("")}
-        </div>
-      </div>`;
+      </div>
+    `;
   }
 
   app.innerHTML = `
     <div class="row">
-      <button class="star-btn" onclick="abortQuiz()">← Home</button>
-      <span style="font-weight:600;color:var(--t);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(cur.title)}</span>
-      <span id="quiz-timer" style="font-weight:700">${cur.timeLimit ? "⏱ " + fmtTime(Math.max(0, cur.secsLeft)) : (cur.idx + 1) + "/" + cur.items.length}</span>
+      <span>${esc(cur.label)} · <b>${cur.i + 1}/${cur.list.length}</b></span>
+      ${timerHtml}
     </div>
-
     <div class="bar"><i style="width:${pct}%"></i></div>
 
     <div class="card">
-      <div class="row" style="margin-bottom:4px">
-        <span class="tag">${esc(q.src)} · #${q.id}</span>
-        <button class="star-btn ${isStarred ? "active" : ""}" onclick="toggleStar(${q.id})">
+      <div class="row">
+        <span class="tag">${esc(TOPICS[q.t])}</span>
+        <button class="star-btn ${isStarred ? "active" : ""}" onclick="toggleStar(${q.id});render()">
           ${isStarred ? "★ Salvata" : "☆ Salva"}
         </button>
       </div>
       <div class="q">${esc(q.q)}</div>
-      ${optsHtml}
+      ${q.sOpts.map((o, k) => {
+        let cls = "opt";
+        if (q.picked !== null) {
+          if (k === q.sAns) cls += " ok";
+          else if (k === q.picked) cls += " ko";
+        }
+        return `<button class="${cls}" ${q.picked !== null ? "disabled" : ""} onclick="pick(${k})"><b>${String.fromCharCode(65 + k)}</b><span>${esc(o)}</span></button>`;
+      }).join("")}
       ${expHtml}
     </div>
 
     <div class="nav">
-      <button class="btn" onclick="prevQuestion()" ${cur.idx === 0 ? "disabled" : ""}>← Precedente</button>
-      <button class="btn pri" onclick="nextQuestion()">
-        ${cur.idx === cur.items.length - 1 ? (isExam ? "Consegna Esame ✓" : "Vedi Riepilogo") : "Successiva →"}
+      <button class="btn" onclick="if(cur.i>0){cur.i--;render()}else home()">← Indietro</button>
+      <button class="btn pri" onclick="next()">${cur.i + 1 < cur.list.length ? "Avanti →" : "Fine quiz"}</button>
+    </div>
+  `;
+}
+
+function pick(k) {
+  const q = cur.list[cur.i];
+  if (q.picked !== null) return;
+  q.picked = k;
+
+  const prof = getActiveProfile();
+  updateStreak(prof);
+  if (!prof.qStats[q.id]) {
+    prof.qStats[q.id] = { ok: 0, ko: 0, last: "", ts: 0 };
+  }
+  const st = prof.qStats[q.id];
+  st.ts = Date.now();
+
+  if (k === q.sAns) {
+    cur.ok++;
+    st.ok++;
+    st.last = "ok";
+    prof.wrongIds = prof.wrongIds.filter(x => x !== q.id);
+  } else {
+    st.ko++;
+    st.last = "ko";
+    if (!prof.wrongIds.includes(q.id)) {
+      prof.wrongIds.push(q.id);
+    }
+  }
+  saveStore();
+  render();
+}
+
+function next() {
+  if (cur.i + 1 < cur.list.length) {
+    cur.i++;
+    render();
+  } else {
+    end();
+  }
+}
+
+let reviewOnlyErrors = false;
+
+function end() {
+  clearQuizTimer();
+  const prof = getActiveProfile();
+  const tot = cur.list.length;
+  const answered = cur.list.filter(x => x.picked !== null).length;
+  const pct = tot > 0 ? Math.round((cur.ok / tot) * 100) : 0;
+  const grade30 = Math.round((cur.ok / tot) * 30);
+  const passed = grade30 >= 18;
+
+  if (answered > 0) {
+    prof.sessions.unshift({
+      date: new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }),
+      mode: cur.label,
+      score: cur.ok,
+      total: tot,
+      secs: cur.elapsed || 0
+    });
+    prof.sessions = prof.sessions.slice(0, 20);
+    saveStore();
+  }
+
+  reviewOnlyErrors = false;
+  renderSummary(pct, grade30, passed);
+}
+
+function renderSummary(pct, grade30, passed) {
+  const tot = cur.list.length;
+  const prof = getActiveProfile();
+  const wrongInSession = cur.list.filter(x => x.picked !== x.sAns);
+  const itemsToShow = reviewOnlyErrors ? wrongInSession : cur.list;
+
+  app.innerHTML = `
+    <div class="card" style="text-align:center;padding:20px 16px">
+      <div class="tag" style="margin-bottom:8px">${esc(cur.label)}</div>
+      <div style="font-size:38px;font-weight:800;letter-spacing:-0.02em">${cur.ok} / ${tot}</div>
+      <div style="font-size:15px;font-weight:700;color:${passed ? "var(--ok)" : "var(--ko)"};margin:4px 0">
+        ${pct}% · Voto equivalente: ${grade30}/30 ${cur.isExam ? (passed ? "(Superato ✓)" : "(Non sufficiente)") : ""}
+      </div>
+      <div class="sub" style="margin-bottom:0">Tempo impiegato: ${fmtTime(cur.elapsed || 0)}</div>
+    </div>
+
+    ${wrongInSession.length > 0 ? `
+      <button class="btn soft" onclick="start(shuffle(cur.list.filter(x=>x.picked!==x.sAns)),'Ripeti errori della sessione')">
+        <span>🔁 Ripeti subito i ${wrongInSession.length} errori di questa sessione</span><span class="badge">→</span>
+      </button>
+    ` : ""}
+
+    <div class="nav" style="margin-bottom:14px">
+      <button class="btn" onclick="home()">🏠 Home</button>
+      <button class="btn pri" onclick="openStats()">📊 Statistiche</button>
+    </div>
+
+    <div class="row" style="margin-bottom:8px">
+      <span class="lbl" style="margin:0">Revisione domande e commenti</span>
+      <button class="chip ${reviewOnlyErrors ? "active" : ""}" onclick="reviewOnlyErrors=!reviewOnlyErrors;renderSummary(${pct},${grade30},${passed})">
+        ${reviewOnlyErrors ? "Mostra tutte" : `Solo errori (${wrongInSession.length})`}
       </button>
     </div>
 
-    ${examNavGrid}
+    ${itemsToShow.map((q, idx) => {
+      const ok = q.picked === q.sAns;
+      const skipped = q.picked === null;
+      const isStar = prof.starredIds.includes(q.id);
+      return `
+        <div class="card">
+          <div class="row">
+            <span style="font-weight:700;color:${ok ? "var(--ok)" : "var(--ko)"}">
+              ${ok ? "✓ Corretta" : skipped ? "○ Non risposta" : "✗ Errata"} · ${esc(TOPICS[q.t])}
+            </span>
+            <button class="star-btn ${isStar ? "active" : ""}" onclick="toggleStar(${q.id});renderSummary(${pct},${grade30},${passed})">
+              ${isStar ? "★" : "☆"}
+            </button>
+          </div>
+          <div style="font-weight:600;margin:6px 0;font-size:15px">${esc(q.q)}</div>
+          ${!ok && !skipped ? `<div style="font-size:13px;color:var(--ko);margin-bottom:3px">La tua risposta: <b>${esc(q.sOpts[q.picked])}</b></div>` : ""}
+          <div style="font-size:13px;color:var(--ok);margin-bottom:8px">Risposta esatta: <b>${esc(q.sOpts[q.sAns])}</b></div>
+          <div style="font-size:13.5px;color:var(--t);background:var(--c2);padding:10px 12px;border-radius:8px;line-height:1.45">
+            ${esc(q.exp)}
+          </div>
+        </div>
+      `;
+    }).join("")}
   `;
 }
 
-let resultsFilter = "all";
-
-function setResultsFilter(f) {
-  resultsFilter = f;
-  if (window._lastSessionReport) renderResults(window._lastSessionReport);
-}
-
-function finishQuiz() {
-  if (!cur) return home();
+/* --- STATISTICS SCREEN --- */
+function openStats() {
   clearQuizTimer();
   const prof = getActiveProfile();
-  const isExam = cur.mode === "exam";
-  let ok = 0, ko = 0, skipped = 0;
-
-  cur.items.forEach(item => {
-    if (item.picked === null) {
-      skipped++;
-      if (isExam) recordAnswer(item.q.id, false);
-    } else {
-      const isOk = item.picked === item.q.ans;
-      if (isOk) ok++;
-      else ko++;
-      if (isExam) recordAnswer(item.q.id, isOk);
-    }
-  });
-
-  const total = cur.items.length;
-  const elapsed = Math.max(1, Math.round((Date.now() - cur.startedAt) / 1000));
-  const pct = Math.round((ok / total) * 100);
-  const gradeNum = Math.round((ok / total) * 30);
-  const gradeLabel = (ok === total && total >= 15) ? "30 e Lode" : `${gradeNum}/30`;
-
-  prof.sessions.unshift({
-    title: cur.title,
-    ok,
-    total,
-    grade: gradeNum,
-    date: new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit" })
-  });
-  prof.sessions = prof.sessions.slice(0, 30);
-  saveStore(true);
-
-  const report = {
-    title: cur.title,
-    mode: cur.mode,
-    items: cur.items,
-    ok,
-    ko,
-    skipped,
-    total,
-    pct,
-    gradeNum,
-    gradeLabel,
-    elapsed
-  };
-  window._lastSessionReport = report;
-  resultsFilter = "all";
-  cur = null;
-  renderResults(report);
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function retrySessionErrors() {
-  const rep = window._lastSessionReport;
-  if (!rep) return;
-  const errQs = rep.items.filter(it => it.picked !== it.q.ans).map(it => it.q);
-  startQuiz({
-    mode: "practice",
-    title: "Errori: " + rep.title,
-    questions: errQs,
-    shuffleOpts: true
-  });
-}
-
-function retrySameSession() {
-  const rep = window._lastSessionReport;
-  if (!rep) return;
-  startQuiz({
-    mode: rep.mode,
-    title: rep.title,
-    questions: shuffle(rep.items.map(it => it.q)),
-    timeLimit: rep.mode === "exam" ? 45 * 60 : 0,
-    shuffleOpts: true
-  });
-}
-
-function renderResults(rep) {
-  const passed = rep.gradeNum >= 18;
-  const errCount = rep.items.filter(it => it.picked !== it.q.ans).length;
-
-  const filtered = rep.items.filter(it => {
-    const isOk = it.picked === it.q.ans;
-    if (resultsFilter === "ko") return !isOk;
-    if (resultsFilter === "ok") return isOk;
-    return true;
-  });
-
-  const reviewHtml = filtered.map((it, idx) => {
-    const q = it.q;
-    const isOk = it.picked === q.ans;
-    const userTxt = it.picked === null ? "Non risposta" : q.opts[it.picked];
-    const rightTxt = q.opts[q.ans];
-    return `
-      <div class="card">
-        <div class="row" style="margin-bottom:4px">
-          <span class="tag">${esc(q.src)} · #${q.id}</span>
-          <span style="font-weight:700;color:${isOk ? "var(--ok)" : "var(--ko)"}">${isOk ? "✓ Corretta" : "✗ Errata"}</span>
-        </div>
-        <div class="q" style="font-size:15px;margin-bottom:10px">${esc(q.q)}</div>
-        <div style="font-size:13.5px;margin-bottom:4px">
-          <b>La tua risposta:</b> <span style="color:${isOk ? "var(--ok)" : "var(--ko)"}">${esc(userTxt)}</span>
-        </div>
-        ${!isOk ? `<div style="font-size:13.5px;margin-bottom:6px"><b>Risposta corretta:</b> <span style="color:var(--ok)">${esc(rightTxt)}</span></div>` : ""}
-        <div class="exp-box ${isOk ? "is-ok" : "is-ko"}">
-          <div class="exp-body">${esc(q.exp)}</div>
-        </div>
-      </div>`;
-  }).join("");
+  const an = computeAnalytics(prof);
+  const attemptedTopics = an.byTopic.filter(t => t.acc !== null).sort((a, b) => a.acc - b.acc);
+  const weakTopics = attemptedTopics.filter(t => t.acc < 70);
+  const strongTopics = attemptedTopics.filter(t => t.acc >= 75).reverse();
 
   app.innerHTML = `
     <div class="topbar">
-      <button class="icon-btn" onclick="home()">← Torna alla Home</button>
-      <span class="badge">Tempo: ${fmtTime(rep.elapsed)}</span>
-    </div>
-
-    <div class="card" style="text-align:center;padding:18px 14px">
-      <div class="tag" style="margin-bottom:6px">${esc(rep.title)}</div>
-      <h1 style="font-size:28px;color:${passed ? "var(--ok)" : "var(--ko)"};margin:4px 0">${esc(rep.gradeLabel)}</h1>
-      <div class="sub" style="margin-bottom:0">${passed ? "Esame superato! Ottimo lavoro." : "Sotto la soglia del 18: rivedi gli errori e riprova."}</div>
+      <button class="icon-btn" onclick="home()">← Home</button>
+      <h2 style="margin:0">Statistiche · ${esc(prof.name)}</h2>
+      <button class="icon-btn" onclick="openProfileModal()">👤</button>
     </div>
 
     <div class="stat">
-      <div><b>${rep.ok}/${rep.total}</b><span>Esatte</span></div>
-      <div><b>${rep.pct}%</b><span>Punteggio</span></div>
-      <div><b>${errCount}</b><span>Errori</span></div>
-      <div><b>${fmtTime(rep.elapsed)}</b><span>Durata</span></div>
+      <div><b>${an.readiness}%</b><span>Preparazione</span></div>
+      <div><b>${an.estGrade}</b><span>Voto stimato</span></div>
+      <div><b>${an.totalOk}/${an.totalAttempts}</b><span>Risposte esatte</span></div>
+      <div><b>🔥 ${prof.streak.count}g</b><span>Serie studio</span></div>
     </div>
 
-    ${errCount > 0 ? `<button class="btn pri" onclick="retrySessionErrors()">🔁 Riprova solo i ${errCount} errori di questa sessione</button>` : ""}
-    <button class="btn soft" onclick="retrySameSession()">🔄 Ripeti sessione con domande mescolate</button>
-
-    <div class="lbl">Revisione dettagliata</div>
-    <div class="chips">
-      <button class="chip ${resultsFilter === "all" ? "active" : ""}" onclick="setResultsFilter('all')">Tutte (${rep.total})</button>
-      <button class="chip ${resultsFilter === "ko" ? "active" : ""}" onclick="setResultsFilter('ko')">Solo Errori (${errCount})</button>
-      <button class="chip ${resultsFilter === "ok" ? "active" : ""}" onclick="setResultsFilter('ok')">Corrette (${rep.ok})</button>
+    <div class="card">
+      <h3>Analisi punti di forza e aree critiche</h3>
+      ${attemptedTopics.length === 0 ? `
+        <div class="sub" style="margin:0">Completa qualche quiz per sbloccare l'analisi personalizzata dei tuoi punti di forza e degli argomenti da ripassare!</div>
+      ` : `
+        ${strongTopics.length > 0 ? `<div style="font-size:13px;margin-bottom:6px">💪 <b>Punti di forza:</b> ${strongTopics.map(t => `${esc(t.name)} (${t.acc}%)`).join(", ")}</div>` : ""}
+        ${weakTopics.length > 0 ? `
+          <div style="font-size:13px;margin-bottom:10px;color:var(--ko)">⚠️ <b>Da rinforzare:</b> ${weakTopics.map(t => `${esc(t.name)} (${t.acc}%)`).join(", ")}</div>
+          <button class="btn soft" style="margin-bottom:0" onclick="start(shuffle(Q.filter(q=>[${weakTopics.map(w=>w.idx).join(",")}].includes(q.t))).slice(0,20),'Rinforzo aree critiche')">
+            <span>🎯 Allenati sugli argomenti deboli (20 dom.)</span><span class="badge">→</span>
+          </button>
+        ` : `<div style="font-size:13px;color:var(--ok)">Ottimo lavoro! Tutti gli argomenti affrontati hanno precisione ≥ 70%.</div>`}
+      `}
     </div>
 
-    ${reviewHtml}
+    <div class="lbl">Dettaglio per argomento</div>
+    ${an.byTopic.map(t => {
+      const barCls = t.acc === null ? "" : t.acc >= 75 ? "good" : t.acc >= 55 ? "mid" : "low";
+      const val = t.acc === null ? 0 : t.acc;
+      return `
+        <div class="card" style="padding:11px 13px;margin-bottom:8px">
+          <div class="topic-top">
+            <span>${esc(t.name)}</span>
+            <span style="font-weight:700;color:${t.acc === null ? "var(--m)" : t.acc >= 75 ? "var(--ok)" : t.acc >= 55 ? "var(--warn)" : "var(--ko)"}">
+              ${t.acc === null ? "—" : t.acc + "%"}
+            </span>
+          </div>
+          <div class="topic-sub">
+            <span>Corrette: ${t.ok} · Errate: ${t.ko}</span>
+            <span>Viste: ${t.seen}/${t.total} (${t.cov}%)</span>
+          </div>
+          <div class="mini-bar"><i class="${barCls}" style="width:${val}%"></i></div>
+        </div>
+      `;
+    }).join("")}
+
+    <div class="lbl">Ultime sessioni svolte (${prof.sessions.length})</div>
+    ${prof.sessions.length === 0 ? `<div class="card sub">Nessuna sessione completata finora.</div>` : prof.sessions.map(s => {
+      const p = s.total > 0 ? Math.round((s.score / s.total) * 100) : 0;
+      return `
+        <div class="card" style="padding:10px 13px;margin-bottom:7px">
+          <div class="topic-top">
+            <span style="font-size:13.5px">${esc(s.mode)}</span>
+            <span style="font-weight:700;color:${p >= 60 ? "var(--ok)" : "var(--ko)"}">${s.score}/${s.total} (${p}%)</span>
+          </div>
+          <div class="topic-sub">
+            <span>${esc(s.date)}</span>
+            <span>${s.secs ? "Tempo: " + fmtTime(s.secs) : ""}</span>
+          </div>
+        </div>
+      `;
+    }).join("")}
   `;
 }
 
-function openProfiles() {
-  cur = null;
+/* --- BROWSE & SEARCH ARCHIVE --- */
+let browseState = { query: "", topic: -1, filter: "all" };
+
+function openBrowse() {
   clearQuizTimer();
   const prof = getActiveProfile();
-  const syncCode = encodeProfileCode(prof);
-  const shareUrl = window.location.origin + window.location.pathname + "#sync=" + encodeURIComponent(syncCode);
+  const qLower = browseState.query.trim().toLowerCase();
 
-  const profListHtml = store.profiles.map(p => {
-    const active = p.id === prof.id;
-    const ini = (p.name || "S").trim().split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
-    const ansCount = Object.values(p.qStats || {}).reduce((s, x) => s + (x.ok || 0) + (x.ko || 0), 0);
-    return `
-      <div class="prof-pill" style="margin-bottom:8px;border-color:${active ? "var(--p)" : "var(--b)"}" onclick="switchProfile('${p.id}')">
-        <div class="avatar" style="background:${esc(p.color)}">${esc(ini)}</div>
-        <div class="prof-info">
-          <div class="prof-name">${esc(p.name)} ${active ? "(Attivo)" : ""}</div>
-          <div class="prof-meta">Target ${p.targetGrade || 28}/30 · ${ansCount} risposte registrate</div>
-        </div>
-        ${active ? '<span class="tag">Attivo</span>' : '<span class="badge">Seleziona</span>'}
-      </div>`;
-  }).join("");
-
-  const colorChips = AVATAR_COLORS.map(c => `
-    <button class="chip ${prof.color === c ? "active" : ""}" style="background:${c};border-color:${c};color:#fff;width:30px;height:30px;padding:0" onclick="updateProfileColor('${c}')">
-      ${prof.color === c ? "✓" : ""}
-    </button>
-  `).join("");
+  const filtered = Q.filter(q => {
+    if (browseState.topic >= 0 && q.t !== browseState.topic) return false;
+    if (browseState.filter === "wrong" && !prof.wrongIds.includes(q.id)) return false;
+    if (browseState.filter === "star" && !prof.starredIds.includes(q.id)) return false;
+    if (browseState.filter === "unseen") {
+      const st = prof.qStats[q.id];
+      if (st && (st.ok + st.ko > 0)) return false;
+    }
+    if (qLower) {
+      const hay = (q.q + " " + q.opts.join(" ") + " " + q.exp + " " + q.src).toLowerCase();
+      if (!hay.includes(qLower)) return false;
+    }
+    return true;
+  });
 
   app.innerHTML = `
     <div class="topbar">
-      <button class="icon-btn" onclick="home()">← Indietro</button>
-      <h2 style="margin:0">Profilo &amp; Sync</h2>
-      <div style="width:70px"></div>
+      <button class="icon-btn" onclick="home()">← Home</button>
+      <h2 style="margin:0">Archivio Quesiti (${filtered.length})</h2>
+      <button class="icon-btn" onclick="start(shuffle(filtered),'Quiz da ricerca (${filtered.length})')" ${filtered.length ? "" : "disabled"}>▶ Quiz</button>
     </div>
 
-    <div class="lbl">Profili salvati</div>
-    ${profListHtml}
-    <button class="btn soft" onclick="createNewProfile()">+ Crea nuovo profilo</button>
+    <input class="inp" type="search" placeholder="Cerca formula, parola chiave (es. Carnot, Fourier, entropia, psicrometrico)..."
+      value="${esc(browseState.query)}" oninput="browseState.query=this.value;openBrowse()">
 
-    <div class="lbl">Impostazioni profilo attivo</div>
-    <div class="card">
-      <h3>Nome studente</h3>
-      <input id="inp-prof-name" class="inp" type="text" value="${esc(prof.name)}" placeholder="Es. Diego">
-
-      <h3>Voto obiettivo (18–30)</h3>
-      <input id="inp-prof-target" class="inp" type="number" min="18" max="30" value="${prof.targetGrade || 28}">
-
-      <h3>Data appello d'esame</h3>
-      <input id="inp-prof-date" class="inp" type="date" value="${esc(prof.examDate || "")}">
-
-      <h3>Colore avatar</h3>
-      <div class="chips">${colorChips}</div>
-
-      <button class="btn pri" style="margin-bottom:0" onclick="saveProfileEdits()">Salva modifiche profilo</button>
+    <div class="chips">
+      <button class="chip ${browseState.filter === "all" ? "active" : ""}" onclick="browseState.filter='all';openBrowse()">Tutte (${Q.length})</button>
+      <button class="chip ${browseState.filter === "unseen" ? "active" : ""}" onclick="browseState.filter='unseen';openBrowse()">Mai viste</button>
+      <button class="chip ${browseState.filter === "wrong" ? "active" : ""}" onclick="browseState.filter='wrong';openBrowse()">Errori (${prof.wrongIds.length})</button>
+      <button class="chip ${browseState.filter === "star" ? "active" : ""}" onclick="browseState.filter='star';openBrowse()">Preferite (${prof.starredIds.length})</button>
     </div>
 
-    <div class="lbl">Sincronizzazione &amp; Backup</div>
-    <div class="card">
-      <h3>Google Sheets Cloud Sync</h3>
-      <p class="badge" style="margin:0 0 8px">Stato attuale: <span id="cloud-badge"></span></p>
-      <div class="grid2" style="margin-bottom:0">
-        <button class="btn" onclick="initCloudSync(true)">
-          <span class="b-title">⬇️ Scarica da Cloud</span>
-          <span class="b-sub">Aggiorna da Google Sheets</span>
-        </button>
-        <button class="btn" onclick="saveStore(true);showToast('Invio al cloud avviato...')">
-          <span class="b-title">⬆️ Salva su Cloud</span>
-          <span class="b-sub">Forza backup immediato</span>
-        </button>
-      </div>
-    </div>
+    <select class="inp" onchange="browseState.topic=Number(this.value);openBrowse()">
+      <option value="-1" ${browseState.topic === -1 ? "selected" : ""}>Tutti gli argomenti</option>
+      ${TOPICS.map((t, i) => `<option value="${i}" ${browseState.topic === i ? "selected" : ""}>${esc(t)}</option>`).join("")}
+    </select>
 
-    <div class="card">
-      <h3>Esporta o Importa Codice Profilo</h3>
-      <p class="badge" style="margin:0 0 8px">Copia il codice o il link diretto per trasferire i progressi su un altro dispositivo.</p>
-      <textarea id="sync-code-box" class="inp" rows="3" readonly style="font-size:11.5px;font-family:monospace">${esc(syncCode)}</textarea>
-      <div class="grid2">
-        <button class="btn" onclick="copyTextValue('sync-code-box','Codice profilo copiato!')">
-          <span class="b-title">📋 Copia Codice</span>
-          <span class="b-sub">Stringa QOPSL2</span>
-        </button>
-        <button class="btn" onclick="copyDirectLink('${esc(shareUrl)}')">
-          <span class="b-title">🔗 Copia Link Sync</span>
-          <span class="b-sub">Apri su altro browser</span>
-        </button>
-      </div>
-
-      <h3 style="margin-top:10px">Importa da codice</h3>
-      <textarea id="import-code-box" class="inp" rows="2" placeholder="Incolla qui un codice QOPSL2:..."></textarea>
-      <button class="btn soft" style="margin-bottom:0" onclick="importProfileFromBox()">Importa profilo</button>
-    </div>
-
-    <div class="lbl">Zona pericolosa</div>
-    <button class="btn" style="border-color:var(--ko);color:var(--ko)" onclick="resetActiveProfile()">
-      <span>🗑️ Azzera statistiche di ${esc(prof.name)}</span>
-      <span>Reset</span>
-    </button>
+    ${filtered.slice(0, 60).map(q => {
+      const isStar = prof.starredIds.includes(q.id);
+      return `
+        <div class="card">
+          <div class="row">
+            <span class="tag">#${q.id} · ${esc(TOPICS[q.t])}</span>
+            <button class="star-btn ${isStar ? "active" : ""}" onclick="toggleStar(${q.id});openBrowse()">
+              ${isStar ? "★" : "☆"}
+            </button>
+          </div>
+          <div style="font-weight:600;margin:8px 0;font-size:15px">${esc(q.q)}</div>
+          <div style="font-size:13.5px;color:var(--ok);font-weight:600;margin-bottom:6px">✓ ${esc(q.opts[q.ans])}</div>
+          <div style="font-size:13px;color:var(--t);background:var(--c2);padding:9px 11px;border-radius:8px;line-height:1.45">
+            ${esc(q.exp)}
+          </div>
+          <div class="exp-src"><span>${esc(q.src)}</span></div>
+        </div>
+      `;
+    }).join("")}
+    ${filtered.length > 60 ? `<div class="sub" style="text-align:center">Mostrati i primi 60 risultati su ${filtered.length}. Affina la ricerca per filtrare ulteriormente.</div>` : ""}
   `;
-  updateCloudBadge();
 }
 
-function switchProfile(id) {
-  store.activeId = id;
-  saveStore();
-  showToast("Profilo attivo cambiato");
-  home();
-}
-
-function createNewProfile() {
-  const name = prompt("Nome del nuovo profilo:");
-  if (!name || !name.trim()) return;
-  const color = AVATAR_COLORS[store.profiles.length % AVATAR_COLORS.length];
-  const p = defaultProfile(name.trim(), color);
-  store.profiles.push(p);
-  store.activeId = p.id;
-  saveStore(true);
-  showToast("Profilo '" + p.name + "' creato!");
-  openProfiles();
-}
-
-function updateProfileColor(c) {
+/* --- PROFILE & CROSS-DEVICE SYNC --- */
+function openProfileModal() {
+  clearQuizTimer();
   const prof = getActiveProfile();
-  prof.color = c;
-  saveStore();
-  openProfiles();
+  const syncCode = encodeProfileCode(prof);
+
+  app.innerHTML = `
+    <div class="topbar">
+      <button class="icon-btn" onclick="home()">← Home</button>
+      <h2 style="margin:0">Profilo & Sincronizzazione</h2>
+      <div style="width:42px"></div>
+    </div>
+
+    <div class="card">
+      <h3>Modifica profilo attivo</h3>
+      <label class="badge">Nome / Nickname</label>
+      <input class="inp" id="p-name" value="${esc(prof.name)}" placeholder="Il tuo nome">
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div>
+          <label class="badge">Obiettivo voto (/30)</label>
+          <input class="inp" id="p-goal" type="number" min="18" max="30" value="${prof.targetGrade || 28}">
+        </div>
+        <div>
+          <label class="badge">Data esame (opzionale)</label>
+          <input class="inp" id="p-date" type="date" value="${esc(prof.examDate || "")}">
+        </div>
+      </div>
+
+      <label class="badge">Colore avatar</label>
+      <div style="display:flex;gap:8px;margin:6px 0 12px">
+        ${AVATAR_COLORS.map(c => `
+          <div onclick="getActiveProfile().color='${c}';saveStore();openProfileModal()"
+            style="width:30px;height:30px;border-radius:50%;background:${c};cursor:pointer;border:${prof.color === c ? "3px solid var(--t)" : "2px solid transparent"}">
+          </div>
+        `).join("")}
+      </div>
+
+      <button class="btn pri" style="margin-bottom:0" onclick="saveProfileEdits()">💾 Salva modifiche profilo</button>
+    </div>
+
+    <div class="card">
+      <h3>📱 Sincronizza tra PC e Smartphone</h3>
+      <button class="btn pri" onclick="saveStore(true);showToast('Salvataggio su Google Sheets avviato...')">
+        <span>☁️ Salva ora su Google Sheets</span><span class="badge">Invia</span>
+      </button>
+      <button class="btn soft" onclick="initCloudSync(true)">
+        <span>🔄 Scarica ora da Google Sheets</span><span class="badge">Aggiorna</span>
+      </button>
+      
+      <div class="sub" style="margin-bottom:10px">
+        Poiché l'app funziona anche offline senza server, puoi trasferire i tuoi progressi tra computer e telefono in 1 click:
+      </div>
+
+      <button class="btn soft" onclick="copySyncCode()">
+        <span>📋 Copia Codice Progresso (per WhatsApp / Note)</span><span class="badge">Copia</span>
+      </button>
+      <button class="btn" onclick="copySyncLink()">
+        <span>🔗 Copia Link con Profilo Incorporato</span><span class="badge">Link</span>
+      </button>
+      <button class="btn" onclick="downloadProfileJson()">
+        <span>⬇️ Scarica file backup (.json)</span><span class="badge">File</span>
+      </button>
+
+      <div class="lbl" style="margin-top:12px">Importa progressi da un altro dispositivo</div>
+      <textarea class="inp" id="import-box" rows="3" placeholder="Incolla qui il Codice Progresso (QFT2:...) ricevuto dall'altro dispositivo..."></textarea>
+      <div class="grid2" style="margin-bottom:0">
+        <button class="btn pri" onclick="importFromCode()">📥 Importa da Codice</button>
+        <label class="btn" style="justify-content:center;cursor:pointer;margin-bottom:0">
+          <span>📂 Carica file .json</span>
+          <input type="file" accept=".json,application/json" style="display:none" onchange="importFromFile(event)">
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Cambia o crea profilo locale (${store.profiles.length})</h3>
+      ${store.profiles.map(p => {
+        const isAct = p.id === prof.id;
+        return `
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--b)">
+            <div style="display:flex;align-items:center;gap:9px;cursor:pointer;flex:1" onclick="store.activeId='${p.id}';saveStore();openProfileModal();showToast('Profilo attivo: ${esc(p.name)}')">
+              <div class="avatar" style="width:28px;height:28px;font-size:12px;background:${esc(p.color)}">${esc(p.name.charAt(0).toUpperCase())}</div>
+              <div>
+                <div style="font-weight:600;font-size:14px">${esc(p.name)} ${isAct ? '<span class="tag">Attivo</span>' : ""}</div>
+                <div style="font-size:11.5px;color:var(--m)">${Object.keys(p.qStats || {}).length} quesiti svolti</div>
+              </div>
+            </div>
+            ${store.profiles.length > 1 ? `<button class="chip" style="color:var(--ko)" onclick="deleteProfile('${p.id}')">Elimina</button>` : ""}
+          </div>
+        `;
+      }).join("")}
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <input class="inp" id="new-prof-name" style="margin-bottom:0" placeholder="Nome nuovo profilo...">
+        <button class="icon-btn" style="white-space:nowrap;background:var(--p);color:#fff;border-color:var(--p)" onclick="createNewProfile()">+ Crea</button>
+      </div>
+
+      <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--b)">
+        <button class="chip" style="color:var(--ko)" onclick="resetActiveProgress()">🗑️ Azzera statistiche di "${esc(prof.name)}"</button>
+      </div>
+    </div>
+  `;
 }
 
 function saveProfileEdits() {
   const prof = getActiveProfile();
-  const nameEl = document.getElementById("inp-prof-name");
-  const targetEl = document.getElementById("inp-prof-target");
-  const dateEl = document.getElementById("inp-prof-date");
-
-  const newName = (nameEl && nameEl.value || "").trim();
-  if (newName) prof.name = newName;
-  const tg = parseInt(targetEl && targetEl.value, 10);
-  if (!isNaN(tg) && tg >= 18 && tg <= 30) prof.targetGrade = tg;
-  prof.examDate = dateEl ? dateEl.value : "";
-
-  saveStore(true);
+  const n = document.getElementById("p-name").value.trim();
+  const g = parseInt(document.getElementById("p-goal").value, 10);
+  const d = document.getElementById("p-date").value;
+  if (n) prof.name = n;
+  if (g >= 18 && g <= 30) prof.targetGrade = g;
+  prof.examDate = d;
+  saveStore();
   showToast("Profilo aggiornato!");
   home();
 }
 
-function copyTextValue(elId, toastMsg) {
-  const el = document.getElementById(elId);
-  if (!el) return;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(el.value).then(() => showToast(toastMsg)).catch(() => {
-      el.select();
-      document.execCommand("copy");
-      showToast(toastMsg);
-    });
-  } else {
-    el.select();
-    document.execCommand("copy");
-    showToast(toastMsg);
-  }
+function copySyncCode() {
+  const code = encodeProfileCode(getActiveProfile());
+  navigator.clipboard.writeText(code).then(() => {
+    showToast("Codice progresso copiato negli appunti!");
+  }).catch(() => {
+    prompt("Copia manualmente questo codice:", code);
+  });
 }
 
-function copyDirectLink(url) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(url).then(() => showToast("Link di sincronizzazione copiato!"));
-  } else {
-    prompt("Copia questo link:", url);
-  }
+function copySyncLink() {
+  const code = encodeProfileCode(getActiveProfile());
+  const base = window.location.href.split("#")[0];
+  const full = base + "#sync=" + encodeURIComponent(code);
+  navigator.clipboard.writeText(full).then(() => {
+    showToast("Link con profilo copiato!");
+  }).catch(() => {
+    prompt("Copia questo link:", full);
+  });
 }
 
-function importProfileFromBox() {
-  const box = document.getElementById("import-code-box");
-  if (!box || !box.value.trim()) {
-    showToast("Incolla prima un codice valido");
-    return;
-  }
+function downloadProfileJson() {
+  const prof = getActiveProfile();
+  const blob = new Blob([JSON.stringify(prof, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "profilo_fisica_tecnica_" + prof.name.toLowerCase().replace(/[^a-z0-9]/g, "_") + ".json";
+  a.click();
+  showToast("Backup JSON scaricato!");
+}
+
+function importFromCode() {
+  const raw = document.getElementById("import-box").value;
   try {
-    const imported = decodeProfileCode(box.value);
+    const imported = decodeProfileCode(raw);
+    imported.id = "p_" + Date.now();
     store.profiles.push(imported);
     store.activeId = imported.id;
-    saveStore(true);
+    saveStore();
     showToast("Profilo '" + imported.name + "' importato!");
-    home();
+    openProfileModal();
   } catch (e) {
-    showToast("Codice non valido o corrotto");
+    showToast("Codice non valido: controlla di averlo incollato per intero.");
   }
 }
 
-function resetActiveProfile() {
+function importFromFile(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(reader.result);
+      const p = defaultProfile(obj.name || "Importato", obj.color || "#2563eb");
+      p.targetGrade = obj.targetGrade || 28;
+      p.examDate = obj.examDate || "";
+      p.qStats = obj.qStats || {};
+      p.wrongIds = obj.wrongIds || [];
+      p.starredIds = obj.starredIds || [];
+      p.sessions = obj.sessions || [];
+      p.streak = obj.streak || { count: 0, lastDay: "" };
+      store.profiles.push(p);
+      store.activeId = p.id;
+      saveStore();
+      showToast("Backup '" + p.name + "' caricato!");
+      openProfileModal();
+    } catch (e) {
+      showToast("File JSON non valido.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function createNewProfile() {
+  const inp = document.getElementById("new-prof-name");
+  const name = (inp.value || "").trim();
+  if (!name) return showToast("Inserisci un nome per il profilo");
+  const color = AVATAR_COLORS[store.profiles.length % AVATAR_COLORS.length];
+  const p = defaultProfile(name, color);
+  store.profiles.push(p);
+  store.activeId = p.id;
+  saveStore();
+  showToast("Profilo '" + name + "' creato!");
+  openProfileModal();
+}
+
+function deleteProfile(id) {
+  if (store.profiles.length <= 1) return;
+  if (!confirm("Eliminare definitivamente questo profilo?")) return;
+  store.profiles = store.profiles.filter(p => p.id !== id);
+  if (store.activeId === id) store.activeId = store.profiles[0].id;
+  saveStore();
+  openProfileModal();
+}
+
+function resetActiveProgress() {
   const prof = getActiveProfile();
-  if (!confirm("Vuoi davvero cancellare tutte le risposte, gli errori e lo storico di '" + prof.name + "'?")) {
-    return;
-  }
+  if (!confirm("Azzerare tutte le statistiche, gli errori e la cronologia di " + prof.name + "?")) return;
   prof.qStats = {};
   prof.wrongIds = [];
   prof.starredIds = [];
   prof.sessions = [];
   prof.streak = { count: 0, lastDay: "" };
-  saveStore(true);
+  saveStore();
   showToast("Statistiche azzerate");
-  home();
+  openProfileModal();
 }
 
+/* --- SMARTPHONE GUIDE --- */
+function openMobileGuide() {
+  clearQuizTimer();
+  app.innerHTML = `
+    <div class="topbar">
+      <button class="icon-btn" onclick="home()">← Home</button>
+      <h2 style="margin:0">Usare l'App su Telefono</h2>
+      <div style="width:42px"></div>
+    </div>
+
+    <div class="card">
+      <h3>1. Come aprirla sul tuo Smartphone</h3>
+      <p style="font-size:14px;margin:6px 0">
+        Questa applicazione è un singolo file HTML autonomo che funziona <b>anche senza connessione Internet</b> su Android e iPhone:
+      </p>
+      <ul style="font-size:13.5px;padding-left:18px;margin:6px 0;line-height:1.55">
+        <li><b>Metodo rapido (Offline):</b> invia questo file <code>Quiz_Fisica_Tecnica.html</code> su Telegram, WhatsApp, Google Drive o email e aprilo sul telefono con <b>Chrome</b> (Android) o <b>Safari</b> (iPhone).</li>
+        <li><b>Metodo Web (Consigliato per sync istantaneo):</b> puoi caricare gratis questo file su <b>GitHub Pages</b> o <b>Netlify Drop</b> per avere un link fisso sempre accessibile da qualsiasi dispositivo.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>2. Installala come App nella schermata Home</h3>
+      <ul style="font-size:13.5px;padding-left:18px;margin:6px 0;line-height:1.55">
+        <li><b>Su Android (Chrome):</b> tocca i tre puntini <b>⋮</b> in alto a destra → <b>"Aggiungi a schermata Home"</b> (o <i>Installa app</i>).</li>
+        <li><b>Su iPhone / iPad (Safari):</b> tocca l'icona <b>Condividi</b> in basso → scorri e seleziona <b>"Aggiungi alla schermata Home"</b>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>3. Salvare e sincronizzare i progressi</h3>
+      <p style="font-size:13.5px;margin:6px 0;line-height:1.5">
+        I tuoi progressi vengono salvati automaticamente nella memoria del dispositivo. Quando passi dal PC al telefono (o viceversa), vai su <b>Profilo & Sync</b> → <b>Copia Codice Progresso</b> e incollalo sull'altro dispositivo per avere sempre statistiche, errori e preferiti allineati.
+      </p>
+      <button class="btn pri" style="margin-top:8px;margin-bottom:0" onclick="openProfileModal()">Vai a Profilo & Sync →</button>
+    </div>
+  `;
+}
+
+// Keyboard shortcuts for desktop users
+document.addEventListener("keydown", e => {
+  if (!cur) return;
+  const k = e.key.toLowerCase();
+  if (k === "1" || k === "a") pick(0);
+  else if (k === "2" || k === "b") pick(1);
+  else if (k === "3" || k === "c") pick(2);
+  else if (k === "enter" || k === " ") {
+    if (cur.list[cur.i].picked !== null) {
+      e.preventDefault();
+      next();
+    }
+  } else if (k === "s") {
+    toggleStar(cur.list[cur.i].id);
+    render();
+  }
+});
+
 home();
-initCloudSync(false);
+updateCloudBadge();
+initCloudSync();
 </script>
 </body>
 </html>
