@@ -1295,50 +1295,28 @@ function openBrowse() {
     return true;
   });
 
-  app.innerHTML = `
-    <div class="topbar">
-      <button class="icon-btn" onclick="home()">← Home</button>
-      <h2 style="margin:0">Archivio Quesiti (${filtered.length})</h2>
-      <button class="icon-btn" onclick="start(shuffle(filtered),'Quiz da ricerca (${filtered.length})')" ${filtered.length ? "" : "disabled"}>▶ Quiz</button>
-    </div>
+  // 1. Crea la struttura solo la prima volta che si apre la schermata di ricerca
+  if (!document.getElementById("browse-search")) {
+    app.innerHTML = `
+      <div class="topbar">
+        <button class="icon-btn" onclick="home()">← Home</button>
+        <h2 id="browse-title" style="margin:0"></h2>
+        <button id="browse-quiz-btn" class="icon-btn">▶ Quiz</button>
+      </div>
 
-    <input class="inp" type="search" placeholder="Cerca formula, parola chiave (es. Carnot, Fourier, entropia, psicrometrico)..."
-      value="${esc(browseState.query)}" oninput="browseState.query=this.value;openBrowse()">
+      <input id="browse-search" class="inp" type="search" placeholder="Cerca formula, parola chiave (es. Carnot, Fourier, entropia, psicrometrico)..."
+        oninput="browseState.query=this.value;openBrowse()">
 
-    <div class="chips">
-      <button class="chip ${browseState.filter === "all" ? "active" : ""}" onclick="browseState.filter='all';openBrowse()">Tutte (${Q.length})</button>
-      <button class="chip ${browseState.filter === "unseen" ? "active" : ""}" onclick="browseState.filter='unseen';openBrowse()">Mai viste</button>
-      <button class="chip ${browseState.filter === "wrong" ? "active" : ""}" onclick="browseState.filter='wrong';openBrowse()">Errori (${prof.wrongIds.length})</button>
-      <button class="chip ${browseState.filter === "star" ? "active" : ""}" onclick="browseState.filter='star';openBrowse()">Preferite (${prof.starredIds.length})</button>
-    </div>
+      <div id="browse-chips" class="chips"></div>
 
-    <select class="inp" onchange="browseState.topic=Number(this.value);openBrowse()">
-      <option value="-1" ${browseState.topic === -1 ? "selected" : ""}>Tutti gli argomenti</option>
-      ${TOPICS.map((t, i) => `<option value="${i}" ${browseState.topic === i ? "selected" : ""}>${esc(t)}</option>`).join("")}
-    </select>
+      <select id="browse-topic" class="inp" onchange="browseState.topic=Number(this.value);openBrowse()">
+        <option value="-1">Tutti gli argomenti</option>
+        ${TOPICS.map((t, i) => `<option value="${i}">${esc(t)}</option>`).join("")}
+      </select>
 
-    ${filtered.slice(0, 60).map(q => {
-      const isStar = prof.starredIds.includes(q.id);
-      return `
-        <div class="card">
-          <div class="row">
-            <span class="tag">#${q.id} · ${esc(TOPICS[q.t])}</span>
-            <button class="star-btn ${isStar ? "active" : ""}" onclick="toggleStar(${q.id});openBrowse()">
-              ${isStar ? "★" : "☆"}
-            </button>
-          </div>
-          <div style="font-weight:600;margin:8px 0;font-size:15px">${esc(q.q)}</div>
-          <div style="font-size:13.5px;color:var(--ok);font-weight:600;margin-bottom:6px">✓ ${esc(q.opts[q.ans])}</div>
-          <div style="font-size:13px;color:var(--t);background:var(--c2);padding:9px 11px;border-radius:8px;line-height:1.45">
-            ${esc(q.exp)}
-          </div>
-          <div class="exp-src"><span>${esc(q.src)}</span></div>
-        </div>
-      `;
-    }).join("")}
-    ${filtered.length > 60 ? `<div class="sub" style="text-align:center">Mostrati i primi 60 risultati su ${filtered.length}. Affina la ricerca per filtrare ulteriormente.</div>` : ""}
-  `;
-
+      <div id="browse-results"></div>
+    `;
+  }
 
   // 2. Sincronizza l'input solo se modificato dall'esterno (senza toccare focus e cursore mentre scrivi)
   const searchInp = document.getElementById("browse-search");
