@@ -1302,21 +1302,45 @@ function openBrowse() {
       <button class="icon-btn" onclick="start(shuffle(filtered),'Quiz da ricerca (${filtered.length})')" ${filtered.length ? "" : "disabled"}>▶ Quiz</button>
     </div>
 
-    <input class="inp" type="search" placeholder="Cerca formula, parola chiave (es. Carnot, Fourier, entropia, psicrometrico)..."
-      value="${esc(browseState.query)}" oninput="browseState.query=this.value;openBrowse()">
+    <input id="browse-search" class="inp" type="search"
+        placeholder="Cerca formula, parola chiave (es. EOQ, Kanban, MRP, lead time, scorte)..."
+        value="${esc(browseState.query)}"
+        oninput="browseState.query=this.value;openBrowse()">
 
-    <div class="chips">
-      <button class="chip ${browseState.filter === "all" ? "active" : ""}" onclick="browseState.filter='all';openBrowse()">Tutte (${Q.length})</button>
-      <button class="chip ${browseState.filter === "unseen" ? "active" : ""}" onclick="browseState.filter='unseen';openBrowse()">Mai viste</button>
-      <button class="chip ${browseState.filter === "wrong" ? "active" : ""}" onclick="browseState.filter='wrong';openBrowse()">Errori (${prof.wrongIds.length})</button>
-      <button class="chip ${browseState.filter === "star" ? "active" : ""}" onclick="browseState.filter='star';openBrowse()">Preferite (${prof.starredIds.length})</button>
-    </div>
+      <div id="browse-chips" class="chips"></div>
 
-    <select class="inp" onchange="browseState.topic=Number(this.value);openBrowse()">
-      <option value="-1" ${browseState.topic === -1 ? "selected" : ""}>Tutti gli argomenti</option>
-      ${TOPICS.map((t, i) => `<option value="${i}" ${browseState.topic === i ? "selected" : ""}>${esc(t)}</option>`).join("")}
-    </select>
+      <select id="browse-topic" class="inp" onchange="browseState.topic=Number(this.value);openBrowse()">
+        <option value="-1">Tutti gli argomenti</option>
+        ${TOPICS.map((t, i) => `<option value="${i}">${esc(t)}</option>`).join("")}
+      </select>
 
+      <div id="browse-results"></div>
+    `;
+  }
+
+  // 2. Sincronizza l'input solo se modificato dall'esterno (senza toccare focus e cursore mentre scrivi)
+  const searchInp = document.getElementById("browse-search");
+  if (searchInp.value !== browseState.query) {
+    searchInp.value = browseState.query;
+  }
+
+  // 3. Aggiorna contatore e pulsante Quiz nella topbar
+  document.getElementById("browse-title").textContent = `Archivio Quesiti (${filtered.length})`;
+  const quizBtn = document.getElementById("browse-quiz-btn");
+  quizBtn.disabled = !filtered.length;
+  quizBtn.onclick = () => start(shuffle(filtered), `Quiz da ricerca (${filtered.length})`);
+
+  // 4. Aggiorna i filtri (chips) e l'argomento selezionato
+  document.getElementById("browse-chips").innerHTML = `
+    <button class="chip ${browseState.filter === "all" ? "active" : ""}" onclick="browseState.filter='all';openBrowse()">Tutte (${Q.length})</button>
+    <button class="chip ${browseState.filter === "unseen" ? "active" : ""}" onclick="browseState.filter='unseen';openBrowse()">Mai viste</button>
+    <button class="chip ${browseState.filter === "wrong" ? "active" : ""}" onclick="browseState.filter='wrong';openBrowse()">Errori (${prof.wrongIds.length})</button>
+    <button class="chip ${browseState.filter === "star" ? "active" : ""}" onclick="browseState.filter='star';openBrowse()">Preferite (${prof.starredIds.length})</button>
+  `;
+  document.getElementById("browse-topic").value = String(browseState.topic);
+
+  // 5. Aggiorna SOLO l'elenco delle schede risultato
+  document.getElementById("browse-results").innerHTML = `
     ${filtered.slice(0, 60).map(q => {
       const isStar = prof.starredIds.includes(q.id);
       return `
